@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CATATAN GURU</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Crect x='6' y='4' width='15' height='22' rx='2' fill='white'/%3E%3Cpath d='M9 10h9M9 14h9M9 18h6' stroke='%234f46e5' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='rotate(40 22 18)'%3E%3Crect x='19.5' y='6' width='5' height='17' rx='1' fill='%23f59e0b'/%3E%3Cpath d='M19.5 23h5l-2.5 5z' fill='%23fde68a'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--p:#4f46e5;--t:#06b6d4;--o:#f59e0b;--g:#10b981;--r:#ef4444;--bg:#f0f7ff}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1e293b}
+header{background:linear-gradient(90deg,var(--p),var(--t),var(--g));color:#fff;padding:12px 16px;font-weight:700;font-size:18px;position:sticky;top:0;z-index:5;height:46px}
+.wrap{display:flex}nav{width:215px;background:#fff;padding:10px;min-height:100vh;box-shadow:2px 0 8px #0001;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;margin:2px 0;border-radius:10px;font-size:14px;cursor:pointer}
+nav button.on,nav button:hover{background:linear-gradient(90deg,#e0e7ff,#cffafe);color:var(--p);font-weight:600}
+main{flex:1;padding:14px;min-width:0}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px #0001;border-top:4px solid var(--t)}
+h3{margin:0 0 10px;color:var(--p)}h4{margin:12px 0 6px;color:#0e7490}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:8px}
+label{font-size:12px;font-weight:600;color:#475569;display:block;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:70px}
+.b{border:0;border-radius:8px;padding:8px 14px;color:#fff;background:var(--p);cursor:pointer;font-weight:600;margin:6px 4px 0 0}
+.b.g2{background:var(--g)}.b.o{background:var(--o)}.b.r{background:var(--r)}.b.s{padding:4px 9px;font-size:12px;margin:0 2px}
+.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#e0f2fe;text-align:left}td,th{padding:6px 8px;border-bottom:1px solid #e2e8f0}
+.chip{display:inline-block;padding:6px 12px;margin:3px;border-radius:20px;background:#e0e7ff;cursor:pointer;user-select:none}.chip.on{background:var(--p);color:#fff}
+.st{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.st span{padding:6px 12px;border-radius:10px;color:#fff;font-weight:600;font-size:13px}
+.seg label{display:inline-block;margin:0 4px;font-size:13px}
+.hs-box{position:relative;margin-bottom:8px}
+.hs-sug{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 6px 16px #0002;max-height:190px;overflow-y:auto;z-index:12;display:none}
+.hs-sug div{padding:7px 10px;font-size:13px;cursor:pointer;border-bottom:1px solid #f1f5f9}
+.hs-sug div:hover{background:#e0e7ff;color:var(--p);font-weight:600}
+.hs-pg{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.hs-pg button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.hs-pg button:hover:not(:disabled){background:#e0e7ff;color:var(--p);border-color:var(--p)}
+.hs-pg button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.hs-pg button:disabled{opacity:.45;cursor:not-allowed}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:9}
+@media(max-width:760px){.wrap{display:block}nav{width:100%;min-height:0;display:flex;overflow-x:auto;position:sticky;top:46px;z-index:4;padding:6px}nav button{white-space:nowrap;width:auto}}
+header{padding:8px 16px;display:flex;align-items:center;gap:8px}header svg{flex-shrink:0}
+#burger{display:none;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+#nbk{display:none}
+@media(max-width:760px){#burger{display:block}nav{display:none;position:fixed;top:46px;left:0;bottom:0;width:78%;max-width:300px;min-height:0;overflow-y:auto;flex-direction:column;z-index:20;padding:10px;box-shadow:4px 0 16px #0004}nav.open{display:flex}nav button{width:100%;white-space:normal;font-size:15px;padding:12px}#nbk.open{display:block;position:fixed;inset:46px 0 0 0;background:#0005;z-index:15}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><button id="burger" onclick="tgNav()" aria-label="Menu">☰</button><svg viewBox="0 0 32 32" width="30" height="30" aria-label="Logo Catatan Guru"><rect x="4" y="3" width="17" height="24" rx="2.5" fill="#fff"/><path d="M8 10h9M8 14h9M8 18h6" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(40 22 18)"><rect x="19.5" y="6" width="5" height="17" rx="1" fill="#f59e0b"/><rect x="19.5" y="6" width="5" height="3" fill="#ef4444"/><path d="M19.5 23h5l-2.5 5z" fill="#fde68a"/><path d="M21.2 26.2h1.6L22 28z" fill="#334155"/></g></svg><span>CATATAN GURU</span></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"><div class="card">Memuat data dari Supabase…</div></main></div>
+<div id="toast"></div><div id="nbk" onclick="tgNav(false)"></div>
+<script>
+/* =========================================================================
+   KONFIGURASI SUPABASE
+   ========================================================================= */
+const SUPABASE_URL = 'https://jghloekbchmqqfbdrbzo.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_MRFl_p6UPpOwa0mXhiub-w_w41QKogB';
+const BUCKET_NAME = 'catatan-guru-files';
+
+const TABLES = ['Identitas','Grade','Kelas','Siswa','Absen','Nilai','KonfigNilai','MateriTP','Jurnal','Catatan','WaliKelas','Ekskul','Link','Pembina'];
+const sb = (SUPABASE_URL.startsWith('http') && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+const strObj = o => {
+  const r = {};
+  for (const k in o) r[k] = (o[k] !== null && typeof o[k] === 'object') ? JSON.stringify(o[k]) : (o[k] == null ? '' : String(o[k]));
+  return r;
+};
+const b64ToBlob = (b64, mime) => {
+  const bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
+  for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+};
+
+/* Adapter Backend Pengganti google.script.run -> Supabase */
+const fmtErr = (ctx, e) => `${ctx}: ${e.message}${e.details ? ' (' + e.details + ')' : ''}${e.hint ? ' — ' + e.hint : ''}`;
+const BACKEND = {
+  async fetchTable(k) {
+    const { data, error } = await sb.from(k).select('*');
+    if (error) throw new Error(fmtErr(`Baca ${k}`, error));
+    return (data || []).map(strObj);
+  },
+  async api_all() {
+    if (!sb) throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di dalam file index.html.');
+    const entries = await Promise.all(TABLES.map(async k => [k, await this.fetchTable(k)]));
+    return Object.fromEntries(entries);
+  },
+  async api_save(k, o) {
+    const row = strObj(o);
+    if (!row.id) row.id = uid();
+    const { error } = await sb.from(k).upsert(row, { onConflict: 'id' });
+    if (error) throw new Error(fmtErr(`Simpan ${k}`, error));
+    return await this.fetchTable(k);
+  },
+  async api_del(k, id) {
+    const { error } = await sb.from(k).delete().eq('id', String(id));
+    if (error) throw new Error(fmtErr(`Hapus ${k}`, error));
+    return await this.fetchTable(k);
+  },
+  async api_bulk(k, list) {
+    if (list && list.length) {
+      const rows = list.map(o => {
+        const r = strObj(o);
+        if (!r.id) r.id = uid();
+        return r;
+      });
+      const { error } = await sb.from(k).insert(rows);
+      if (error) throw new Error(fmtErr(`Simpan massal ${k}`, error));
+    }
+    return await this.fetchTable(k);
+  },
+  async api_saveMany(k, list) {
+    if (list && list.length) {
+      const rows = list.map(o => {
+        const r = strObj(o);
+        if (!r.id) r.id = uid();
+        return r;
+      });
+      const { error } = await sb.from(k).upsert(rows, { onConflict: 'id' });
+      if (error) throw new Error(fmtErr(`Simpan banyak ${k}`, error));
+    }
+    return await this.fetchTable(k);
+  },
+  async api_saveAbsen(tgl, kelas, list) {
+    const { error: delErr } = await sb.from('Absen').delete().eq('tanggal', tgl).eq('kelas', kelas);
+    if (delErr) throw new Error(fmtErr('Hapus Absen lama', delErr));
+    if (list && list.length) {
+      const rows = list.map(x => strObj({
+        id: uid(), tanggal: tgl, kelas: kelas,
+        siswaId: x.siswaId, nama: x.nama, status: x.status, ket: x.ket || ''
+      }));
+      const { error: insErr } = await sb.from('Absen').insert(rows);
+      if (insErr) throw new Error(fmtErr('Simpan Absen', insErr));
+    }
+    return await this.fetchTable('Absen');
+  },
+  async api_saveAbsenRange(kelas, dates, list) {
+    if (dates && dates.length) {
+      const { error: delErr } = await sb.from('Absen').delete().eq('kelas', kelas).in('tanggal', dates);
+      if (delErr) throw new Error(delErr.message);
+      const rows = [];
+      dates.forEach(d => list.forEach(x => rows.push(strObj({
+        id: uid(), tanggal: d, kelas: kelas,
+        siswaId: x.siswaId, nama: x.nama, status: x.status, ket: ''
+      }))));
+      if (rows.length) {
+        const { error: insErr } = await sb.from('Absen').insert(rows);
+        if (insErr) throw new Error(insErr.message);
+      }
+    }
+    return await this.fetchTable('Absen');
+  },
+  async api_upload(name, mime, b64) {
+    const path = `dokumentasi/${Date.now()}_${name}`;
+    const blob = b64ToBlob(b64, mime || 'image/jpeg');
+    const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
+      contentType: mime || 'image/jpeg', upsert: true
+    });
+    if (error) throw new Error(error.message);
+    const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(path);
+    return { id: path, url: data.publicUrl };
+  },
+  async api_uploadHtml(name, text, oldPath) {
+    if (oldPath) {
+      try { await sb.storage.from(BUCKET_NAME).remove([oldPath]); } catch (e) {}
+    }
+    const cleanName = name.replace(/[^\w.-]+/g, '_');
+    const path = `apps/${Date.now()}_${cleanName}`;
+    const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+    const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
+      contentType: 'text/html', upsert: true
+    });
+    if (error) throw new Error(error.message);
+    return { id: path };
+  },
+  async api_delMany(k, ids) {
+    if (ids && ids.length) {
+      const strIds = ids.map(String);
+      for (let i = 0; i < strIds.length; i += 200) {
+        const chunk = strIds.slice(i, i + 200);
+        const { error } = await sb.from(k).delete().in('id', chunk);
+        if (error) throw new Error(fmtErr(`Hapus massal ${k}`, error));
+      }
+    }
+    return await this.fetchTable(k);
+  }
+};
+
+let DB={},cur='Kelas',EDIT=null,LK='';
+const $=i=>document.getElementById(i),
+esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+pj=(s,d=[])=>{try{return JSON.parse(s)||d}catch(e){return d}},
+run=(f,...a)=>BACKEND[f](...a).catch(e=>{toast('Gagal: '+e.message,7000);throw e}),
+today=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10),
+O=(a,sel)=>a.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${v==sel?'selected':''}>${esc(l)}</option>`}).join(''),
+KL=()=>DB.Kelas.map(k=>k.kelas).sort((a,b)=>a.localeCompare(b,'id',{numeric:true})),
+SIS=k=>DB.Siswa.filter(s=>s.kelas==k).sort((a,b)=>a.nama.localeCompare(b.nama,'id')),
+F=(l,h)=>`<div><label>${l}</label>${h}</div>`,
+KS=(id,sel)=>`<select id="${id}">${O(KL(),sel||LK)}</select>`,
+RG=()=>`<div class="g">${F('Dari tanggal','<input type="date" id="p1" value="'+today().slice(0,8)+'01">')}${F('Sampai tanggal','<input type="date" id="p2" value="'+today()+'">')}</div><button class="b" id="pb">🖨️ Pratinjau Cetak A4</button>`,
+inR=r=>r.tanggal>=$('p1').value&&r.tanggal<=$('p2').value,
+AC=(p,k,id)=>`<button class="b o s" onclick="ed('${p}','${k}','${id}')">Edit</button><button class="b r s" onclick="dl('${k}','${id}')">Hapus</button>`,
+TB=(h,r)=>`<table><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr>${r.map(x=>'<tr>'+x.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table>`,
+take=()=>{const e=EDIT;EDIT=null;return e},
+need=()=>{if(!DB.Kelas.length){$('main').innerHTML='<div class="card">Isi <b>Data Kelas</b> dan <b>Data Siswa</b> terlebih dahulu.</div>';return 1}};
+function HS(id,h,rows,ph='Cari riwayat input...'){
+  const el=$(id);if(!el)return;
+  const tmp=document.createElement('div');
+  const txt=html=>{tmp.innerHTML=String(html??'');return(tmp.textContent||'').replace(/\s+/g,' ').trim()};
+  const dataCols=h.map((x,i)=>x?i:-1).filter(i=>i>=0&&!/^no$/i.test(h[i].trim()));
+  const parsed=rows.map(r=>{
+    const vals=dataCols.map(i=>txt(r[i])).filter(v=>v&&v!=='-');
+    return{r,vals,search:vals.join(' ').toLowerCase()};
+  });
+  const suggs=[...new Set(parsed.flatMap(p=>p.vals))].filter(v=>v.length>=2&&v.length<=70);
+  const perPage=10,hasNo=h.length&&/^no$/i.test(h[0].trim());
+  let q='',page=1;
+  el.innerHTML=`<div class="hs-box"><input type="search" class="hs-inp" placeholder="🔍 ${esc(ph)}" autocomplete="off"><div class="hs-sug"></div></div><div class="hs-body tw"></div><div class="hs-ft" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"></div>`;
+  const inp=el.querySelector('.hs-inp'),sug=el.querySelector('.hs-sug'),body=el.querySelector('.hs-body'),ft=el.querySelector('.hs-ft');
+  const renderSug=()=>{
+    const kw=q.trim().toLowerCase();
+    const m=(kw?suggs.filter(s=>s.toLowerCase().includes(kw)):suggs).slice(0,12);
+    if(!m.length){sug.style.display='none';return}
+    sug.innerHTML=m.map(s=>`<div data-v="${esc(s)}">${esc(s)}</div>`).join('');
+    sug.style.display='block';
+  };
+  const renderTbl=()=>{
+    const kw=q.trim().toLowerCase();
+    const flt=kw?parsed.filter(p=>p.search.includes(kw)):parsed;
+    const totalPages=Math.max(1,Math.ceil(flt.length/perPage));
+    if(page>totalPages)page=totalPages;
+    if(page<1)page=1;
+    const start=(page-1)*perPage;
+    const lim=flt.slice(start,start+perPage).map((p,idx)=>{
+      if(!hasNo)return p.r;
+      const rowCopy=p.r.slice();
+      rowCopy[0]=start+idx+1;
+      return rowCopy;
+    });
+    body.innerHTML=lim.length?TB(h,lim):'<p style="color:#64748b;font-size:13px;margin:6px 0">Tidak ada riwayat yang cocok.</p>';
+    const from=flt.length?start+1:0,to=Math.min(start+perPage,flt.length);
+    const info=`<small style="color:#64748b">Menampilkan ${from}–${to} dari ${flt.length} riwayat${kw?' (hasil pencarian)':''} · Halaman ${page} dari ${totalPages}</small>`;
+    let nav='';
+    if(totalPages>1){
+      const pages=[];
+      for(let i=1;i<=totalPages;i++){
+        if(i===1||i===totalPages||Math.abs(i-page)<=1)pages.push(i);
+        else if(pages[pages.length-1]!=='...')pages.push('...');
+      }
+      nav=`<div class="hs-pg"><button type="button" data-p="${page-1}" ${page===1?'disabled':''}>◀ Sebelumnya</button>${pages.map(p=>p==='...'?'<span style="color:#64748b;padding:0 2px">…</span>':`<button type="button" data-p="${p}" class="${p===page?'on':''}">${p}</button>`).join('')}<button type="button" data-p="${page+1}" ${page===totalPages?'disabled':''}>Berikutnya ▶</button></div>`;
+    }
+    ft.innerHTML=info+nav;
+    ft.querySelectorAll('button[data-p]').forEach(btn=>btn.onclick=()=>{page=+btn.dataset.p;renderTbl()});
+  };
+  inp.onfocus=renderSug;
+  inp.oninput=()=>{q=inp.value;page=1;renderSug();renderTbl()};
+  sug.onmousedown=e=>{const d=e.target.closest('[data-v]');if(!d)return;e.preventDefault();inp.value=d.dataset.v;q=inp.value;page=1;sug.style.display='none';renderTbl()};
+  inp.onblur=()=>setTimeout(()=>sug.style.display='none',150);
+  renderTbl();
+}
+let _toastTmr=null;
+function toast(m,ms=2800){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(_toastTmr);_toastTmr=setTimeout(()=>t.style.display='none',ms)}
+async function sv(k,o){DB[k]=await run('api_save',k,o);toast('Tersimpan ✔')}
+async function dl(k,id){DB[k]=await run('api_del',k,id);toast('Terhapus ✔');go(cur)}
+function ed(p,k,id){EDIT=DB[k].find(x=>x.id==id);go(p);scrollTo(0,0)}
+/* Pindahkan baris judul kolom (semua sel <th>) ke <thead> agar otomatis berulang di setiap halaman cetak */
+function fixT(h){const d=new DOMParser().parseFromString('<body>'+h+'</body>','text/html');d.querySelectorAll('table').forEach(t=>{if(t.tHead)return;const hd=[];for(const r of t.rows){if([...r.cells].every(c=>c.tagName=='TH'))hd.push(r);else break}if(hd.length){const th=t.createTHead();hd.forEach(r=>th.appendChild(r))}});return d.body.innerHTML}
+function prt(title,body,land,sign='Guru Mata Pelajaran'){const I=DB.Identitas[0]||{};const w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser');return}
+body=fixT(body);
+w.document.write(`<html><head><title>${title}</title><style>@page{size:A4 ${land?'landscape':'portrait'};margin:12mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial;font-size:11px}h2,h3{text-align:center;margin:3px}table{border-collapse:collapse;width:100%;margin-top:8px}td,th{border:1px solid #000;padding:3px 5px;vertical-align:top}th{background:#ddd}thead{display:table-header-group}tr{page-break-inside:avoid}h4{page-break-after:avoid}.c{text-align:center}.bar{background:#4f46e5;color:#fff;padding:8px;text-align:center;margin-bottom:8px}@media print{.bar{display:none}}</style></head><body><div class="bar">Pratinjau A4 — <button onclick="print()">🖨️ Cetak / Simpan PDF</button></div><h2>${esc(I.sekolah||'')}</h2><h3>${title}</h3><div class="c">${I.tahun?'Tahun Pelajaran '+esc(I.tahun)+' · Semester '+esc(I.semester):''}</div>${body}<p style="text-align:right;margin-top:30px">${esc(sign)}<br><br><br>(${esc(I.guru||'............................')})</p></body></html>`);w.document.close()}
+
+const M=[['Identitas','⚙️ Identitas'],['Kelas','🏫 Data Kelas'],['Siswa','👨‍🎓 Data Siswa'],['Absen','📅 Absen Kelas'],['Nilai','📝 Nilai'],['Grade','🏅 Grade A–D'],['Jurnal','📖 Jurnal Mengajar'],['Catatan','🗒️ Catatan Khusus'],['Wali','👩‍🏫 Guru Wali Kelas'],['Pembina','🤝 Guru Wali'],['Ekskul','⚽ Pembina Ekskul'],['Link','🔗 Link Penting'],['Backup','💾 Backup & Hapus']];
+const P={};document.addEventListener('change',e=>{if(e.target.id=='k')LK=e.target.value});
+function tgNav(f){const n=$('nav'),o=f==null?!n.classList.contains('open'):f;n.classList.toggle('open',o);$('nbk').classList.toggle('open',o)}
+function go(p){tgNav(false);cur=p;$('nav').innerHTML=M.map(m=>`<button class="${m[0]==p?'on':''}" onclick="go('${m[0]}')">${m[1]}</button>`).join('');$('main').innerHTML='';P[p]()}
+
+/* ===== IDENTITAS ===== */
+P.Identitas=()=>{const I=DB.Identitas[0]||{};
+$('main').innerHTML=`<div class="card"><h3>Identitas</h3><div class="g">${F('Nama Sekolah','<input id="sk">')}${F('Tahun Pelajaran (mis. 2026/2027)','<input id="th">')}${F('Semester','<select id="sm">'+O(['Ganjil','Genap'],I.semester)+'</select>')}${F('Nama Guru','<input id="gr">')}</div><button class="b g2" id="sv">💾 Simpan</button><p style="font-size:12px;color:#64748b">Identitas ini otomatis tampil pada semua hasil cetak.</p></div>`;
+$('sk').value=I.sekolah||'';$('th').value=I.tahun||'';$('gr').value=I.guru||'';
+$('sv').onclick=async()=>{await sv('Identitas',{id:I.id||'1',sekolah:$('sk').value.trim(),tahun:$('th').value.trim(),semester:$('sm').value,guru:$('gr').value.trim()});go('Identitas')}};
+
+/* ===== DATA KELAS ===== */
+P.Kelas=()=>{const JJ=new Set(),R=new Set();
+$('main').innerHTML=`<div class="card"><h3>Input Kelas Sekaligus</h3><label>Jenjang</label><div id="cj">${[7,8,9].map(j=>`<span class="chip" data-v="${j}">Kelas ${j}</span>`).join('')}</div><label>Rombel (A–Z)</label><div id="cr">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(r=>`<span class="chip" data-v="${r}">${r}</span>`).join('')}</div><button class="b g2" id="gen">Buat Kelas</button></div><div class="card"><h3>Daftar Kelas</h3><div id="kl"></div></div>`;
+const tg=(id,S)=>$(id).onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.has(v)?S.delete(v):S.add(v);e.target.classList.toggle('on')};
+tg('cj',JJ);tg('cr',R);
+$('kl').innerHTML=KL().map(k=>`<span class="chip on">${k} <b onclick="dl('Kelas','${DB.Kelas.find(x=>x.kelas==k).id}')">✕</b></span>`).join('')||'Belum ada kelas';
+$('gen').onclick=async()=>{const ex=KL(),n=[];[...JJ].sort().forEach(j=>[...R].sort().forEach(r=>{if(!ex.includes(j+r))n.push({kelas:j+r})}));if(!n.length)return toast('Pilih jenjang & rombel yang belum ada');DB.Kelas=await run('api_bulk','Kelas',n);toast(n.length+' kelas dibuat');go('Kelas')}};
+
+/* ===== DATA SISWA ===== */
+P.Siswa=()=>{if(need())return;
+$('main').innerHTML=`<div class="card"><h3>Input Siswa Sekaligus</h3><div class="g">${F('Kelas',KS('k'))}</div><label>Satu siswa per baris: Nama, L/P (contoh: Budi Santoso, L)</label><textarea id="ta" rows="6"></textarea><button class="b g2" id="sv">Simpan</button></div><div class="card"><h3>Daftar Siswa</h3><div class="st" id="stt"></div><div class="tw" id="tb"></div></div>`;
+const r=()=>{const L=SIS($('k').value),l=L.filter(s=>s.jk=='L').length;
+$('stt').innerHTML=`<span style="background:#4f46e5">Total ${L.length}</span><span style="background:#06b6d4">Laki-laki ${l}</span><span style="background:#ec4899">Perempuan ${L.length-l}</span>`;
+$('tb').innerHTML=TB(['No','Nama','JK',''],L.map((s,i)=>[i+1,esc(s.nama),s.jk,`<button class="b o s" onclick="eds('${s.id}')">Edit</button><button class="b r s" onclick="dl('Siswa','${s.id}')">Hapus</button>`]))};
+$('k').onchange=r;r();
+$('sv').onclick=async()=>{const k=$('k').value,n=$('ta').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const p=x.split(/[,;\t]/);return{kelas:k,nama:p[0].trim(),jk:/^p/i.test((p[1]||'').trim())?'P':'L'}});if(!n.length)return;DB.Siswa=await run('api_bulk','Siswa',n);$('ta').value='';toast(n.length+' siswa disimpan');r()}};
+async function eds(id){const s=DB.Siswa.find(x=>x.id==id),n=prompt('Nama',s.nama);if(n==null)return;const j=prompt('JK (L/P)',s.jk);await sv('Siswa',{...s,nama:n,jk:/^p/i.test(j)?'P':'L'});go('Siswa')}
+
+/* ===== ABSEN ===== */
+P.Absen=()=>{if(need())return;
+$('main').innerHTML=`<div class="card"><h3>Absen Kelas</h3><div class="g">${F('Kelas',KS('k'))}${F('Tanggal','<input type="date" id="d" value="'+today()+'">')}</div><div class="st" id="stt"></div><div class="tw" id="tb"></div><button class="b g2" id="sv">💾 Simpan Absen</button><button class="b r" id="cl">🗑️ Kosongkan Absen Tanggal Ini</button></div><div class="card"><h3>Isi Absen Per Pekan</h3><div class="g">${F('Dari tanggal','<input type="date" id="w1" value="'+today()+'">')}${F('Sampai tanggal','<input type="date" id="w2" value="'+today()+'">')}<div><label>Hari</label><label style="font-weight:400"><input type="checkbox" id="wk" style="width:auto" checked> Lewati Sabtu & Minggu</label></div></div><div class="tw" id="wt"></div><button class="b g2" id="sw">💾 Simpan Per Pekan</button></div><div class="card"><h3>Cetak Rekap (A4)</h3><div class="g">${F('Bulan (rekap 1 bulan)','<input type="month" id="bl" value="'+today().slice(0,7)+'">')}</div><button class="b" id="pb">🖨️ Rekap 1 Bulan</button><div class="g" style="margin-top:14px">${F('Mulai hitung rekap dari bulan','<input type="month" id="bm" value="'+today().slice(0,7)+'">')}</div><button class="b o" id="p3">🖨️ Rekap 3 Bulan</button><button class="b o" id="p6">🖨️ Rekap 6 Bulan</button></div>`;
+const C={H:'#10b981',I:'#06b6d4',S:'#f59e0b',A:'#ef4444'},NM={H:'Hadir',I:'Izin',S:'Sakit',A:'Alfa'};
+const cnt=()=>{const c={H:0,I:0,S:0,A:0};document.querySelectorAll('#tb input[type=radio]:checked').forEach(i=>c[i.value]++);
+document.querySelectorAll('#tb .kt').forEach(i=>{const x=document.querySelector('input[name="r'+i.dataset.id+'"]:checked');i.style.display=x&&(x.value=='I'||x.value=='S')?'':'none'});
+$('stt').innerHTML=Object.keys(c).map(x=>`<span style="background:${C[x]}">${NM[x]}: ${c[x]}</span>`).join('')};
+const r=()=>{const L=SIS($('k').value),ex=DB.Absen.filter(a=>a.tanggal==$('d').value&&a.kelas==$('k').value);
+$('tb').innerHTML=TB(['No','Nama','Status','Keterangan (Izin/Sakit)'],L.map((s,i)=>{const e=ex.find(a=>a.siswaId==s.id)||{},st=e.status||'H';return[i+1,esc(s.nama),'<span class="seg">'+['H','I','S','A'].map(x=>`<label><input type="radio" style="width:auto" name="r${s.id}" value="${x}" data-id="${s.id}" ${x==st?'checked':''}> ${x}</label>`).join('')+'</span>',`<input class="kt" data-id="${s.id}" value="${esc(e.ket||'')}" placeholder="Opsional" style="display:none">`]}));cnt()};
+$('k').onchange=r;$('d').onchange=r;$('tb').onchange=cnt;r();
+$('sv').onclick=async()=>{const l=[...document.querySelectorAll('#tb input[type=radio]:checked')].map(i=>{const s=DB.Siswa.find(x=>x.id==i.dataset.id),t=document.querySelector('.kt[data-id="'+s.id+'"]');return{siswaId:s.id,nama:s.nama,status:i.value,ket:(i.value=='I'||i.value=='S')&&t?t.value.trim():''}});if(!l.length)return;DB.Absen=await run('api_saveAbsen',$('d').value,$('k').value,l);toast('Absen tersimpan ✔')};
+$('pb').onclick=()=>{const k=$('k').value,b=$('bl').value,[y,mo]=b.split('-').map(Number),n=new Date(y,mo,0).getDate(),A=DB.Absen.filter(a=>a.kelas==k&&a.tanggal.startsWith(b)),dd=Array.from({length:n},(_,i)=>i+1);
+let h=`<h3>Kelas ${k} — Bulan ${b}</h3><table><tr><th rowspan=2>No</th><th rowspan=2>Nama</th><th colspan=${n}>Tanggal</th><th colspan=4>Jumlah</th></tr><tr>${dd.map(i=>`<th class=c>${i}</th>`).join('')}${['H','I','S','A'].map(x=>`<th class=c>${x}</th>`).join('')}</tr>`;
+SIS(k).forEach((s,i)=>{const q={},t={H:0,I:0,S:0,A:0};A.filter(a=>a.siswaId==s.id).forEach(a=>{q[+a.tanggal.slice(8)]=a.status});Object.values(q).forEach(v=>t[v]++);
+h+=`<tr><td class=c>${i+1}</td><td>${esc(s.nama)}</td>${dd.map(d=>`<td class=c>${q[d]||''}</td>`).join('')}${Object.values(t).map(v=>`<td class=c>${v}</td>`).join('')}</tr>`});
+h+='</table>';const kt=A.filter(a=>a.ket&&(a.status=='I'||a.status=='S')).sort((a,c)=>a.tanggal.localeCompare(c.tanggal));
+if(kt.length)h+='<h4>Keterangan Izin / Sakit</h4>'+TB(['Tanggal','Nama','Status','Keterangan'],kt.map(a=>[a.tanggal,esc(a.nama),a.status,esc(a.ket)]));
+prt('Rekap Absensi Bulanan',h,1)};
+const MK=(y,m)=>{const d=new Date(y,m,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const rn=n=>{const k=$('k').value,[y,mo]=$('bm').value.split('-').map(Number),ms=Array.from({length:n},(_,i)=>MK(y,mo-1+i)),A=DB.Absen.filter(a=>a.kelas==k&&ms.includes(a.tanggal.slice(0,7))),cl=t=>Object.values(t).map(v=>`<td class=c>${v}</td>`).join('');
+let h=`<h3>Kelas ${k} — Rekap ${n} Bulan (${ms[0]} s.d. ${ms[n-1]})</h3><table><tr><th rowspan=2>No</th><th rowspan=2>Nama</th>${ms.map(m=>`<th colspan=4 class=c>${m}</th>`).join('')}<th colspan=4 class=c>TOTAL</th></tr><tr>${[...ms,'T'].map(()=>['H','I','S','A'].map(x=>`<th class=c>${x}</th>`).join('')).join('')}</tr>`;
+SIS(k).forEach((s,i)=>{const T={H:0,I:0,S:0,A:0};let c='';ms.forEach(m=>{const t={H:0,I:0,S:0,A:0};A.filter(a=>a.siswaId==s.id&&a.tanggal.startsWith(m)).forEach(a=>{t[a.status]++;T[a.status]++});c+=cl(t)});
+h+=`<tr><td class=c>${i+1}</td><td>${esc(s.nama)}</td>${c}${cl(T).replace(/<td class=c>/g,'<td class=c><b>').replace(/<\/td>/g,'</b></td>')}</tr>`});
+prt('Rekap Absensi '+n+' Bulan',h+'</table>',1)};
+const rw=()=>{$('wt').innerHTML=TB(['No','Nama','Status'],SIS($('k').value).map((s,i)=>[i+1,esc(s.nama),'<span class="seg">'+['H','I','S','A'].map(x=>`<label><input type="radio" style="width:auto" name="w${s.id}" value="${x}" data-w="${s.id}" ${x=='H'?'checked':''}> ${x}</label>`).join('')+'</span>']))};
+rw();$('k').onchange=()=>{r();rw()};
+const dts=()=>{const a=$('w1').value,b=$('w2').value;if(!a||!b||a>b)return[];const o=[];for(let d=new Date(a+'T00:00:00Z');d<=new Date(b+'T00:00:00Z');d=new Date(d.getTime()+864e5)){const w=d.getUTCDay();if($('wk').checked&&(w==0||w==6))continue;o.push(d.toISOString().slice(0,10))}return o};
+$('sw').onclick=async()=>{const ds=dts();if(!ds.length)return toast('Rentang tanggal tidak valid atau tidak ada hari kerja');if(ds.length>31)return toast('Maksimal 31 hari');if(!confirm('Isi absen '+ds.length+' hari ('+ds[0]+' s.d. '+ds[ds.length-1]+') untuk kelas '+$('k').value+'? Isian pada tanggal tersebut akan ditimpa.'))return;
+const l=[...document.querySelectorAll('#wt input[type=radio]:checked')].map(i=>{const s=DB.Siswa.find(x=>x.id==i.dataset.w);return{siswaId:s.id,nama:s.nama,status:i.value}});if(!l.length)return;DB.Absen=await run('api_saveAbsenRange',$('k').value,ds,l);toast('Absen '+ds.length+' hari tersimpan ✔');r()};
+$('cl').onclick=async()=>{if(!confirm('Hapus absen kelas '+$('k').value+' tanggal '+$('d').value+'?'))return;DB.Absen=await run('api_saveAbsen',$('d').value,$('k').value,[]);toast('Absen tanggal tersebut dikosongkan');r()};
+$('p3').onclick=()=>rn(3);$('p6').onclick=()=>rn(6)};
+
+/* ===== NILAI ===== */
+const JN=['T','PH','RP','PTS','PAS'];
+function NM(R,k,so){const pc=pj(R[R.length-1].persen,{});
+const babOrder=[...new Set(R.map(r=>r.bab||''))];
+R=R.slice().sort((a,c)=>{const ba=babOrder.indexOf(a.bab||''),bc=babOrder.indexOf(c.bab||'');return (a.jenis=='PTS'||a.jenis=='PAS'?999:ba)-(c.jenis=='PTS'||c.jenis=='PAS'?999:bc)||JN.indexOf(a.jenis)-JN.indexOf(c.jenis)||a.kode.localeCompare(c.kode,'id',{numeric:true})});
+const multiBab=babOrder.filter(x=>x&&x!='Penilaian Semester').length>1;
+const D=R.map(r=>pj(r.data,{})),js=JN.filter(j=>R.some(r=>r.jenis==j));
+const colLbl=r=>multiBab&&r.bab&&r.jenis!='PTS'&&r.jenis!='PAS'?`${r.kode} (${r.bab})`:r.kode;
+const head=['No','Nama',...R.map(colLbl),...js.map(j=>'Rata² '+j),'Nilai Akhir (Rapor)','Peringkat'];
+const rows=SIS(k).map((s,i)=>{const av={};R.forEach((r,x)=>{const v=D[x][s.id];if(v!=null)(av[r.jenis]=av[r.jenis]||[]).push(v)});let t=0,w=0;
+const rj=js.map(j=>{if(!av[j])return '';const m=av[j].reduce((a,c)=>a+c,0)/av[j].length,p=+pc[j]||0;t+=m*p;w+=p;return +m.toFixed(1)});
+return[i+1,s.nama,...D.map(d=>d[s.id]??''),...rj,w?+(t/w).toFixed(1):'']});
+const fv=rows.map(r=>r[r.length-1]),rs=rows.map((r,i)=>[...r,fv[i]===''?'':1+fv.filter(v=>v!==''&&v>fv[i]).length]);
+if(so=='rank')rs.sort((a,b)=>(a[a.length-1]||999)-(b[b.length-1]||999)||a[1].localeCompare(b[1]));
+rs.forEach((r,i)=>r[0]=i+1);return{head,rows:rs,pc}}
+function xls(t,n){const I=DB.Identitas[0]||{},a=[[I.sekolah||''],['Tahun Pelajaran '+(I.tahun||'')+' Semester '+(I.semester||'')],['Guru: '+(I.guru||'')],[t],[],n.head,...n.rows,[],['Bobot: '+Object.entries(n.pc).map(([x,y])=>x+' '+y+'%').join(', ')]],fn=t.replace(/[^\w]+/g,'_')+'.xlsx';
+if(window.XLSX){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),'Nilai');XLSX.writeFile(wb,fn)}
+else{const u=URL.createObjectURL(new Blob(['<table>'+a.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>'],{type:'application/vnd.ms-excel'})),l=document.createElement('a');l.href=u;l.download=fn.replace('.xlsx','.xls');l.click()}}
+function out(m,x){const [k,a,c]=($(m?'rm':'rb').value||'').split('||'),R=DB.Nilai.filter(r=>r.kelas==k&&(m?r.mapel==a&&r.kodeMapel==c:r.bab==a));if(!R.length)return toast('Belum ada data');
+const n=NM(R,k,$('so').value),t=m?`${a}${c?' ('+c+')':''} — Kelas ${k}`:`${a} — Kelas ${k}`;if(x==2){$('pv').innerHTML=`<h4>${esc(t)}</h4><div class="tw">`+TB(n.head,n.rows.map(r=>r.map(esc)))+'</div>';return}if(x)return xls(t,n);
+prt(m?'Rekap Nilai per Mata Pelajaran':'Rekap Nilai per Materi',`<h3>${esc(t)}</h3>`+TB(n.head,n.rows.map(r=>r.map(esc)))+'<p>Bobot nilai akhir: '+Object.entries(n.pc).map(([a,b])=>a+' '+b+'%').join(', ')+'</p>',1)}
+function colLetter(n){let s='';while(n>=0){s=String.fromCharCode(n%26+65)+s;n=Math.floor(n/26)-1}return s}
+P.Nilai=()=>{if(need())return;const E=take(),eid=E?E.id:'',last=DB.Nilai.slice(-1)[0]||{},src=E||last,pp=pj(src.persen,{T:20,PH:20,RP:10,PTS:25,PAS:25});
+$('main').innerHTML=`
+<div class="card">
+  <h3>1. Input Awal & Buat Template Excel Nilai</h3>
+  <p style="font-size:12px;color:#64748b;margin-top:0">Atur struktur materi/BAB, jumlah elemen penilaian, dan bobot per jenjang untuk mengunduh format Excel siap isi.</p>
+  <div class="g">
+    ${F('Jenjang','<select id="t_jj">'+O([['7','Kelas 7'],['8','Kelas 8'],['9','Kelas 9']],LK?LK[0]:'7')+'</select>')}
+    ${F('Mata Pelajaran','<input id="t_mp" placeholder="mis. Matematika" value="'+esc(src.mapel||'')+'">')}
+    ${F('Kode Mapel','<input id="t_km" placeholder="mis. MTK" value="'+esc(src.kodeMapel||'')+'">')}
+    ${F('Jumlah Materi / BAB','<div style="display:flex;gap:6px"><input type="number" id="t_jb" min="1" max="15" value="2"><button type="button" class="b o" id="t_mkb" style="margin:0;white-space:nowrap">Buat Baris</button></div>')}
+  </div>
+  <div id="t_babs" class="tw"></div>
+  <div class="g">
+    ${F('Penilaian Tengah Semester (PTS)','<label style="font-weight:400;margin-top:6px"><input type="checkbox" id="t_pts" style="width:auto" checked> Sertakan kolom PTS</label>')}
+    ${F('Penilaian Akhir Semester (PAS)','<label style="font-weight:400;margin-top:6px"><input type="checkbox" id="t_pas" style="width:auto" checked> Sertakan kolom PAS</label>')}
+    ${F('Target Unduh Template','<select id="t_kls"></select>')}
+  </div>
+  <label>Persentase Elemen Penilaian (%) <span id="t_totp" style="color:#4f46e5"></span></label>
+  <div class="g">${JN.map(x=>F(x+' (%)',`<input type="number" min="0" max="100" id="tp_${x}" value="${pp[x]??0}">`)).join('')}</div>
+  <button class="b" id="t_svcfg">💾 Simpan Pengaturan</button>
+  <button class="b g2" id="t_dl">⬇️ Unduh Template Excel (.xlsx)</button>
+</div>
+
+<div class="card">
+  <h3>2. Upload Format Excel dari Template</h3>
+  <p style="font-size:12px;color:#64748b;margin-top:0">Unggah file Excel yang telah diisi nilai. Mendukung 1 kelas maupun banyak sheet kelas sekaligus dalam 1 file.</p>
+  <div class="g">
+    ${F('Pilih File Excel (.xlsx / .xls)','<input type="file" id="u_file" accept=".xlsx,.xls">')}
+  </div>
+  <button class="b g2" id="u_btn">⬆️ Upload & Simpan Semua Nilai</button>
+  <div id="u_res"></div>
+</div>
+
+<div class="card">
+  <h3>3. Input / Edit Nilai Manual (Per Item)</h3>
+  <div class="g">${F('Mata Pelajaran','<input id="mp">')}${F('Kode Mapel','<input id="km">')}${F('Kelas',KS('k'))}${F('Jenis Nilai','<select id="j">'+O([['T','Tugas'],['PH','Penilaian Harian (PH)'],['RP','Remedial/Pengayaan'],['PTS','PTS'],['PAS','PAS']])+'</select>')}<div id="kd"></div>${F('Judul BAB / Materi','<input id="bab">')}</div>
+  <label>Persentase untuk nilai akhir (%)</label>
+  <div class="g">${JN.map(x=>F(x,`<input type="number" id="p${x}" value="${pp[x]||0}">`)).join('')}</div>
+  <div class="tw" id="tb"></div>
+  <button class="b g2" id="sv">💾 Simpan Nilai</button>
+</div>
+
+<div class="card"><h3>Riwayat Input</h3><div id="hs"></div></div>
+<div class="card">
+  <h3>4. Cetak (A4 Landscape) & Unduh Excel</h3>
+  <div class="g">${F('Per Materi (BAB)','<select id="rb"></select>')}${F('Per Mata Pelajaran + Kode','<select id="rm"></select>')}${F('Urutkan Siswa','<select id="so"><option value="abjad">Abjad (A–Z)</option><option value="rank">Peringkat (Rank)</option></select>')}</div>
+  <button class="b" id="b1">🖨️ Cetak Per Materi</button><button class="b g2" id="x1">⬇️ Excel Per Materi</button>
+  <button class="b o" id="b2">🖨️ Cetak Per Mapel</button><button class="b g2" id="x2">⬇️ Excel Per Mapel</button>
+  <button class="b" style="background:#0ea5e9" id="v1">👁️ Lihat Materi</button><button class="b" style="background:#0ea5e9" id="v2">👁️ Lihat Mapel</button>
+  <div id="pv"></div>
+</div>`;
+
+let babList=[{nama:'BAB 1',t:2,ph:1,rp:1},{nama:'BAB 2',t:2,ph:1,rp:1}];
+const updTotP=()=>{const tot=JN.reduce((a,x)=>a+(+$('tp_'+x).value||0),0);$('t_totp').textContent=`(Total: ${tot}%)`;$('t_totp').style.color=tot===100?'#10b981':'#ef4444'};
+JN.forEach(x=>$('tp_'+x).oninput=updTotP);updTotP();
+
+const syncBabDom=()=>{document.querySelectorAll('#t_babs tr[data-idx]').forEach(tr=>{const i=+tr.dataset.idx,bn=tr.querySelector('.bn');if(!bn)return;babList[i]={nama:bn.value.trim()||('BAB '+(i+1)),t:Math.max(0,+tr.querySelector('.bt').value||0),ph:Math.max(0,+tr.querySelector('.bph').value||0),rp:Math.max(0,+tr.querySelector('.brp').value||0)}})};
+const renderBabs=()=>{const n=Math.min(15,Math.max(1,+$('t_jb').value||1));
+  $('t_jb').value=n;
+  while(babList.length<n)babList.push({nama:'BAB '+(babList.length+1),t:2,ph:1,rp:1});
+  babList=babList.slice(0,n);
+  $('t_babs').innerHTML=TB(['No','Nama Materi / BAB','Jml Tugas (T)','Jml PH','Jml Remedial/Pengayaan (RP)'],babList.map((b,i)=>[
+    i+1,
+    `<input class="bn" value="${esc(b.nama)}" placeholder="Nama BAB / Materi">`,
+    `<input type="number" class="bt" min="0" max="10" style="width:80px" value="${b.t}">`,
+    `<input type="number" class="bph" min="0" max="10" style="width:80px" value="${b.ph}">`,
+    `<input type="number" class="brp" min="0" max="10" style="width:80px" value="${b.rp}">`
+  ]));
+  document.querySelectorAll('#t_babs tr:not(:first-child)').forEach((tr,i)=>tr.dataset.idx=i);
+};
+const updTargetKls=()=>{const jj=$('t_jj').value,ks=KL().filter(k=>k.startsWith(jj));
+  $('t_kls').innerHTML=O([...(ks.length?[['ALL_'+jj,`Semua Kelas Jenjang ${jj} (${ks.join(', ')})`]]:[]),...KL().map(k=>[k,`Kelas ${k}`])])};
+const loadCfg=()=>{const jj=$('t_jj').value,mp=$('t_mp').value.trim().toLowerCase();
+  const cfg=(DB.KonfigNilai||[]).slice().reverse().find(c=>c.jenjang==jj&&(!mp||c.mapel.toLowerCase()==mp));
+  if(cfg){if(!$('t_mp').value.trim())$('t_mp').value=cfg.mapel||'';if(!$('t_km').value.trim())$('t_km').value=cfg.kodeMapel||'';
+    const m=pj(cfg.materi,[]);if(m.length){babList=m;$('t_jb').value=m.length}
+    const p=pj(cfg.persen,null);if(p)JN.forEach(x=>$('tp_'+x).value=p[x]??0);
+    $('t_pts').checked=cfg.pts!=='0'&&cfg.pts!=='false';$('t_pas').checked=cfg.pas!=='0'&&cfg.pas!=='false';updTotP()}
+  renderBabs();updTargetKls()};
+const applyBabRows=()=>{syncBabDom();renderBabs()};
+$('t_mkb').onclick=()=>{applyBabRows();toast($('t_jb').value+' baris materi siap diisi')};
+$('t_jb').onchange=applyBabRows;
+$('t_jb').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyBabRows()}};
+$('t_jj').onchange=loadCfg;
+loadCfg();
+
+const getCfgObj=()=>{syncBabDom();return{
+  jenjang:$('t_jj').value,
+  mapel:$('t_mp').value.trim(),
+  kodeMapel:$('t_km').value.trim(),
+  persen:Object.fromEntries(JN.map(x=>[x,+$('tp_'+x).value||0])),
+  materi:babList,
+  pts:$('t_pts').checked?'1':'0',
+  pas:$('t_pas').checked?'1':'0'
+}};
+
+const saveCfgFast=async(c,silent)=>{
+  DB.KonfigNilai=DB.KonfigNilai||[];
+  const ex=DB.KonfigNilai.find(x=>x.jenjang==c.jenjang&&x.mapel.toLowerCase()==c.mapel.toLowerCase()&&(x.kodeMapel||'').toLowerCase()==c.kodeMapel.toLowerCase());
+  const payload={id:ex?ex.id:'',...c};
+  const localRec={...payload,id:payload.id||('tmp_'+Date.now()),persen:JSON.stringify(c.persen),materi:JSON.stringify(c.materi)};
+  if(ex)Object.assign(ex,localRec);else DB.KonfigNilai.push(localRec);
+  if(!silent)toast('Pengaturan tersimpan ✔');
+  try{DB.KonfigNilai=await run('api_save','KonfigNilai',payload)}catch(e){}
+};
+
+$('t_svcfg').onclick=async()=>{const c=getCfgObj();if(!c.mapel)return toast('Isi Mata Pelajaran terlebih dahulu');
+  const btn=$('t_svcfg');btn.disabled=true;btn.textContent='⏳ Menyimpan...';
+  await saveCfgFast(c,false);
+  btn.disabled=false;btn.textContent='💾 Simpan Pengaturan'};
+
+$('t_dl').onclick=async()=>{if(!window.XLSX)return toast('Library Excel belum termuat, periksa koneksi internet');
+  const c=getCfgObj();if(!c.mapel)return toast('Isi Mata Pelajaran terlebih dahulu');
+  const tgt=$('t_kls').value,targetClasses=tgt.startsWith('ALL_')?KL().filter(k=>k.startsWith(tgt.slice(4))):[tgt];
+  if(!targetClasses.length)return toast('Belum ada kelas pada jenjang tersebut');
+  saveCfgFast(c,true);
+
+  const I=DB.Identitas[0]||{},wb=XLSX.utils.book_new();
+  const cols=[];
+  let phSeq=1,rpSeq=1;
+  c.materi.forEach(b=>{
+    for(let i=1;i<=b.t;i++)cols.push({bab:b.nama,jenis:'T',kode:'T'+i});
+    for(let i=1;i<=b.ph;i++)cols.push({bab:b.nama,jenis:'PH',kode:'PH'+(phSeq++)});
+    for(let i=1;i<=b.rp;i++)cols.push({bab:b.nama,jenis:'RP',kode:'RP'+(rpSeq++)});
+  });
+  if(c.pts==='1')cols.push({bab:'Penilaian Semester',jenis:'PTS',kode:'PTS'});
+  if(c.pas==='1')cols.push({bab:'Penilaian Semester',jenis:'PAS',kode:'PAS'});
+  if(!cols.length)return toast('Minimal harus ada 1 elemen penilaian');
+
+  targetClasses.forEach(kls=>{
+    const siswa=SIS(kls);
+    const aoa=[
+      ['TEMPLATE INPUT NILAI - ADMINISTRASI GURU SMP'],
+      ['Sekolah',I.sekolah||'','Tahun/Semester',`${I.tahun||''} (${I.semester||''})`,'Guru',I.guru||''],
+      ['Mata Pelajaran',c.mapel,'Kode Mapel',c.kodeMapel,'Kelas',kls,'Jenjang',c.jenjang],
+      ['Bobot (%)',...JN.map(x=>`${x}:${c.persen[x]||0}`)],
+      []
+    ];
+    const rBab=['','','MATERI / BAB'],rKode=['ID_SISWA','No','Nama Siswa'],merges=[];
+    let colIdx=3;
+    let i=0;
+    while(i<cols.length){
+      let j=i;while(j<cols.length&&cols[j].bab===cols[i].bab)j++;
+      const span=j-i;
+      for(let m=i;m<j;m++){rBab.push(cols[m].bab);rKode.push(cols[m].kode)}
+      if(span>1)merges.push({s:{r:5,c:colIdx},e:{r:5,c:colIdx+span-1}});
+      colIdx+=span;i=j;
+    }
+    const rekapStart=colIdx;
+    const sumHeaders=['Rata2 T','Rata2 PH','Rata2 RP','Rata2 PTS','Rata2 PAS','Nilai Akhir'];
+    sumHeaders.forEach((sh,si)=>{rBab.push(si===0?'REKAP OTOMATIS (TIDAK PERLU DIISI)':'');rKode.push(sh)});
+    merges.push({s:{r:5,c:rekapStart},e:{r:5,c:rekapStart+sumHeaders.length-1}});
+    aoa.push(rBab,rKode);
+
+    const existingMap=cols.map(col=>{
+      const rec=DB.Nilai.find(r=>r.kelas==kls&&r.mapel.toLowerCase()==c.mapel.toLowerCase()&&(r.kodeMapel||'')==c.kodeMapel&&r.bab==col.bab&&r.jenis==col.jenis&&r.kode==col.kode);
+      return rec?pj(rec.data,{}):{};
+    });
+
+    siswa.forEach((s,idx)=>{
+      const rowNum=8+idx;
+      const row=[s.id,idx+1,s.nama];
+      const byType={T:[],PH:[],RP:[],PTS:[],PAS:[]};
+      cols.forEach((col,ci)=>{
+        const cLet=colLetter(3+ci);
+        byType[col.jenis].push(`${cLet}${rowNum}`);
+        const val=existingMap[ci][s.id];
+        row.push(val!=null&&val!==''?+val:'');
+      });
+      const avgF=refs=>refs.length?`IFERROR(AVERAGE(${refs.join(',')}),"")`:'""';
+      JN.forEach(j=>row.push({f:avgF(byType[j])}));
+      const wParts=[];
+      JN.forEach((j,ji)=>{const w=+c.persen[j]||0;if(w>0&&byType[j].length){const refCell=`${colLetter(rekapStart+ji)}${rowNum}`;wParts.push(`IF(ISNUMBER(${refCell}),${refCell}*${w},0)`)}});
+      const wDenom=[];
+      JN.forEach((j,ji)=>{const w=+c.persen[j]||0;if(w>0&&byType[j].length){const refCell=`${colLetter(rekapStart+ji)}${rowNum}`;wDenom.push(`IF(ISNUMBER(${refCell}),${w},0)`)}});
+      row.push(wParts.length?{f:`IFERROR(ROUND((${wParts.join('+')})/(${wDenom.join('+')}),1),"")`}:'');
+      aoa.push(row);
+    });
+
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges']=merges;
+    ws['!cols']=[{wch:14},{wch:5},{wch:28},...cols.map(()=>({wch:8})),...sumHeaders.map(()=>({wch:11}))];
+    XLSX.utils.book_append_sheet(wb,ws,kls.slice(0,31));
+  });
+
+  const fname=`Template_Nilai_${c.mapel.replace(/[^\w]+/g,'_')}_Kelas_${tgt}.xlsx`;
+  XLSX.writeFile(wb,fname);
+  toast('Template Excel berhasil diunduh ✔');
+};
+
+$('u_btn').onclick=()=>{const inp=$('u_file');if(!inp.files||!inp.files[0])return toast('Pilih file Excel terlebih dahulu');
+  if(!window.XLSX)return toast('Library Excel belum termuat');
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const toSave=[],summary=[],notes=[];
+      wb.SheetNames.forEach(shName=>{
+        const aoa=XLSX.utils.sheet_to_json(wb.Sheets[shName],{header:1,defval:''});
+        if(aoa.length<4)return;
+        let mapel='',kodeMapel='',kls=shName.trim(),persen={T:20,PH:20,RP:10,PTS:25,PAS:25};
+        for(let r=0;r<Math.min(8,aoa.length);r++){
+          const row=aoa[r].map(x=>String(x??'').trim());
+          const low=row.map(x=>x.toLowerCase());
+          const im=low.indexOf('mata pelajaran');if(im>=0&&row[im+1])mapel=row[im+1];
+          const ikm=low.indexOf('kode mapel');if(ikm>=0)kodeMapel=row[ikm+1]||'';
+          const ik=low.indexOf('kelas');if(ik>=0&&row[ik+1])kls=row[ik+1];
+          if(low[0]&&low[0].startsWith('bobot')){
+            const pObj={};
+            row.slice(1).forEach(cell=>{const m=cell.match(/^(T|PH|RP|PTS|PAS)\s*:\s*(\d+)/i);if(m)pObj[m[1].toUpperCase()]=+m[2]});
+            if(Object.keys(pObj).length)persen=Object.assign(persen,pObj);
+          }
+        }
+        if(!mapel)mapel=$('t_mp').value.trim();
+        if(!kodeMapel)kodeMapel=$('t_km').value.trim();
+        let hdrIdx=-1;
+        for(let r=0;r<Math.min(15,aoa.length);r++){
+          const rowLow=aoa[r].map(x=>String(x??'').trim().toLowerCase());
+          const nc=rowLow.findIndex((c,ci)=>ci<=3&&c==='nama siswa');
+          if(nc>=0){
+            const hasCodes=rowLow.slice(nc+1).some(c=>/^(t\d+|ph\d+|rp\d+|pts|pas)$/.test(c.replace(/\s+/g,'')));
+            if(hasCodes||hdrIdx<0)hdrIdx=r;
+          }
+        }
+        if(hdrIdx<0){notes.push(`Sheet "${shName}": header "Nama Siswa" tidak ditemukan`);return}
+        const babRow=hdrIdx>0?aoa[hdrIdx-1]:[];
+        const codeRow=aoa[hdrIdx].map(x=>String(x??'').trim());
+        const idCol=codeRow.findIndex(c=>c.toUpperCase()==='ID_SISWA');
+        const nameCol=codeRow.findIndex(c=>c.toLowerCase()==='nama siswa');
+        const startCol=nameCol+1;
+
+        const matchedKls=KL().find(x=>x.toLowerCase()===kls.toLowerCase())||kls;
+        const siswaList=SIS(matchedKls);
+        if(!siswaList.length){notes.push(`Sheet "${shName}": data siswa kelas "${matchedKls}" belum ada di sistem`);return}
+        if(!mapel){notes.push(`Sheet "${shName}": nama Mata Pelajaran kosong (isi di form atau di Excel)`);return}
+
+        const assessCols=[];
+        let curBab='';
+        for(let c=startCol;c<codeRow.length;c++){
+          const rawBab=String(babRow[c]??'').trim();
+          if(rawBab.toUpperCase().startsWith('REKAP OTOMATIS'))break;
+          if(rawBab)curBab=rawBab;
+          const kode=codeRow[c].toUpperCase().replace(/\s+/g,'');
+          if(!kode||kode.startsWith('RATA')||kode.startsWith('NILAIAKHIR'))break;
+          let jenis='';
+          if(kode==='PTS')jenis='PTS';
+          else if(kode==='PAS')jenis='PAS';
+          else if(kode.startsWith('PH'))jenis='PH';
+          else if(kode.startsWith('RP'))jenis='RP';
+          else if(kode.startsWith('T'))jenis='T';
+          if(!jenis)continue;
+          const bab=(jenis==='PTS'||jenis==='PAS')?'Penilaian Semester':(curBab||'BAB 1');
+          assessCols.push({colIdx:c,bab,jenis,kode});
+        }
+        if(!assessCols.length){notes.push(`Sheet "${shName}": kolom kode nilai (T1/PH1/PTS/PAS) tidak ditemukan`);return}
+
+        let filledCells=0,updatedCols=0;
+        assessCols.forEach(ac=>{
+          const data={};
+          for(let r=hdrIdx+1;r<aoa.length;r++){
+            const sid=idCol>=0?String(aoa[r][idCol]??'').trim():'';
+            const snama=String(aoa[r][nameCol]??'').trim();
+            if(!sid&&!snama)continue;
+            const normNama=snama.toLowerCase().replace(/\s+/g,' ');
+            const sObj=(sid&&siswaList.find(s=>String(s.id).trim()===sid))||siswaList.find(s=>s.nama.toLowerCase().replace(/\s+/g,' ')===normNama);
+            if(!sObj)continue;
+            const rawCell=aoa[r][ac.colIdx];
+            if(rawCell===''||rawCell==null)continue;
+            const numVal=typeof rawCell==='number'?rawCell:Number(String(rawCell).trim().replace(',','.'));
+            if(!isNaN(numVal)&&isFinite(numVal)){
+              data[sObj.id]=Math.min(100,Math.max(0,numVal));
+              filledCells++;
+            }
+          }
+          const ex=DB.Nilai.find(x=>x.kelas==matchedKls&&x.mapel.toLowerCase()==mapel.toLowerCase()&&(x.kodeMapel||'')==kodeMapel&&x.bab==ac.bab&&x.jenis==ac.jenis&&x.kode==ac.kode);
+          if(Object.keys(data).length||ex){
+            toSave.push({id:ex?ex.id:'',kelas:matchedKls,jenis:ac.jenis,kode:ac.kode,bab:ac.bab,persen,data,mapel,kodeMapel});
+            if(Object.keys(data).length)updatedCols++;
+          }
+        });
+        if(filledCells>0){
+          summary.push(`Kelas <b>${esc(matchedKls)}</b> (${esc(mapel)}): ${updatedCols} kolom aktif, ${filledCells} nilai siswa terbaca`);
+        }else{
+          notes.push(`Sheet "${shName}" (Kelas ${esc(matchedKls)}): belum ada angka nilai yang terisi`);
+        }
+      });
+
+      if(!toSave.length){
+        const detail=notes.length?'<br><small>'+notes.join('<br>')+'</small>':'';
+        $('u_res').innerHTML=`<div style="margin-top:8px;padding:10px;background:#fef2f2;border:1px solid #ef4444;border-radius:8px;font-size:13px">⚠️ <b>Data nilai belum terbaca.</b>${detail}</div>`;
+        return toast('Tidak ada data nilai valid yang ditemukan');
+      }
+      DB.Nilai=await run('api_saveMany','Nilai',toSave);
+      toast(`Berhasil mengunggah ${toSave.length} kolom nilai ✔`);
+      inp.value='';
+      go('Nilai');
+      setTimeout(()=>{if($('u_res'))$('u_res').innerHTML=`<div style="margin-top:8px;padding:10px;background:#ecfdf5;border:1px solid #10b981;border-radius:8px;font-size:13px">✅ <b>Upload Berhasil!</b><br>${summary.join('<br>')}${notes.length?'<br><span style="color:#64748b;font-size:12px">'+notes.join(' · ')+'</span>':''}</div>`},80);
+    }catch(err){toast('Gagal membaca Excel: '+err.message)}
+  };
+  reader.readAsArrayBuffer(inp.files[0]);
+};
+
+/* --- Input Manual, Riwayat & Rekap --- */
+const kd=sel=>{const j=$('j').value;$('kd').innerHTML=(j=='PTS'||j=='PAS')?F('Ada '+j+'?','<label><input type="checkbox" id="ada" style="width:auto" checked> Ada</label>'):F('Kode Nilai','<select id="kode">'+O(Array.from({length:10},(_,i)=>j+(i+1)),sel)+'</select>');$('tb').style.display=''};
+const sc=(d={})=>{$('tb').innerHTML=TB(['No','Nama','Nilai'],SIS($('k').value).map((s,i)=>[i+1,esc(s.nama),`<input type="number" min=0 max=100 style="width:90px" data-id="${s.id}" value="${d[s.id]??''}">`]))};
+$('mp').value=src.mapel||'';$('km').value=src.kodeMapel||'';
+if(E){$('k').value=E.kelas;$('j').value=E.jenis;$('bab').value=E.bab}
+kd(E&&E.kode);sc(E?pj(E.data,{}):{});
+$('k').onchange=()=>sc();$('j').onchange=()=>kd();$('kd').onchange=()=>{const a=$('ada');$('tb').style.display=a&&!a.checked?'none':''};
+$('sv').onclick=async()=>{const j=$('j').value,ada=$('ada'),d={};document.querySelectorAll('#tb input').forEach(i=>{if(i.value!=='')d[i.dataset.id]=+i.value});
+const o={id:eid,mapel:$('mp').value.trim(),kodeMapel:$('km').value.trim(),kelas:$('k').value,jenis:j,kode:ada?j:$('kode').value,bab:$('bab').value.trim(),persen:Object.fromEntries(JN.map(x=>[x,+$('p'+x).value||0])),data:d};
+if(!o.mapel)return toast('Isi Mata Pelajaran');if(!o.bab)return toast('Isi judul BAB / Materi');if(ada&&!ada.checked)return toast('Centang jika '+j+' ada');await sv('Nilai',o);go('Nilai')};
+HS('hs',['Mapel','Kelas','Kode','BAB / Materi','Terisi',''],DB.Nilai.slice().reverse().map(r=>[esc(r.mapel)+(r.kodeMapel?' ('+esc(r.kodeMapel)+')':''),r.kelas,r.kode,esc(r.bab),Object.keys(pj(r.data,{})).length,AC('Nilai','Nilai',r.id)]),'Cari mapel, kelas, kode, atau BAB...');
+$('rb').innerHTML=O([...new Set(DB.Nilai.map(r=>r.kelas+'||'+r.bab))].map(v=>[v,v.replace('||',' — ')]));
+$('rm').innerHTML=O([...new Set(DB.Nilai.filter(r=>r.mapel).map(r=>r.kelas+'||'+r.mapel+'||'+r.kodeMapel))].map(v=>{const p=v.split('||');return[v,p[1]+(p[2]?' ('+p[2]+')':'')+' — '+p[0]]}));
+$('b1').onclick=()=>out(0,0);$('x1').onclick=()=>out(0,1);$('b2').onclick=()=>out(1,0);$('x2').onclick=()=>out(1,1);$('v1').onclick=()=>out(0,2);$('v2').onclick=()=>out(1,2)};
+
+/* ===== JURNAL MENGAJAR ===== */
+P.Jurnal=()=>{if(need())return;let E=take();const eid=E?E.id:'';
+$('main').innerHTML=`<div class="card"><h3>Data Base Materi & TP</h3><div class="g">${F('Jenjang','<select id="tj">'+O([7,8,9])+'</select>')}${F('Materi / BAB','<input id="tm">')}${F('Kode TP (mis. 7.I.a)','<input id="tc">')}</div>${F('Tujuan Pembelajaran','<textarea id="tt"></textarea>')}<button class="b g2" id="st1">Simpan TP</button><div class="tw" id="tl"></div></div>
+<div class="card"><h3>${E?'Edit Jurnal Mengajar':'Input Jurnal Mengajar'}</h3>
+${E?'':`<div class="g">${F('Mode Input','<select id="jm_mode"><option value="single">Satu Kelas</option><option value="multi">Beberapa Kelas (Sekaligus)</option></select>')}</div>`}
+<div id="jm_one">
+  <div class="g">${F('Tanggal','<input type="date" id="d" value="'+today()+'">')}${F('Kelas',KS('k'))}${F('Dari','<input type="time" id="a" value="07:00">')}${F('Sampai','<input type="time" id="z" value="08:20">')}</div>
+</div>
+<div id="jm_mul" style="display:none">
+  <div class="g">${F('Tanggal Bawaan','<input type="date" id="md" value="'+today()+'">')}${F('Jam Dari Bawaan','<input type="time" id="ma" value="07:00">')}${F('Jam Sampai Bawaan','<input type="time" id="mz" value="08:20">')}</div>
+  <label>Pilih Kelas (centang kelas yang diajar materi sama)</label>
+  <div id="jm_chips" style="margin-bottom:8px"></div>
+  <div id="jm_sched" class="tw"></div>
+</div>
+<div class="g">${F('Materi','<select id="m"></select>')}${F('Tujuan Pembelajaran','<select id="tp"></select>')}</div>
+${F('Kegiatan Pembelajaran','<textarea id="kg"></textarea>')}${F('Refleksi','<textarea id="rf"></textarea>')}${F('Keterangan (opsional)','<input id="ke">')}<button class="b g2" id="sv">💾 Simpan</button>${E?'<button class="b o" onclick="go(\'Jurnal\')">Batal Edit</button>':''}</div>
+<div class="card"><h3>Riwayat</h3><div id="hs"></div>${RG()}</div>`;
+
+const selMulti=new Map();
+const isMulti=()=>!E&&$('jm_mode')&&$('jm_mode').value==='multi';
+const activeJenjang=()=>{
+  if(!isMulti())return $('k').value[0];
+  const first=[...selMulti.keys()][0];
+  return first?first[0]:(LK?LK[0]:KL()[0][0]);
+};
+const ft=()=>{$('tp').innerHTML=O(DB.MateriTP.filter(t=>t.jenjang==activeJenjang()&&t.materi==$('m').value).map(t=>t.kodeTP+' – '+t.tp),E&&E.tp)};
+const fm=()=>{const prevM=$('m').value;$('m').innerHTML=O([...new Set(DB.MateriTP.filter(t=>t.jenjang==activeJenjang()).map(t=>t.materi))],(E&&E.materi)||prevM);ft()};
+
+const renderMulti=()=>{
+  const allK=KL();
+  const jenjangs=[...new Set(allK.map(k=>k[0]))];
+  $('jm_chips').innerHTML=(jenjangs.length>1?`<div style="margin-bottom:4px">${jenjangs.map(j=>`<button type="button" class="b s" style="background:#0ea5e9" data-pickj="${j}">+ Semua Kelas ${j}</button>`).join('')}<button type="button" class="b r s" id="jm_clr">Reset Pilihan</button></div>`:'')
+    +allK.map(k=>`<span class="chip ${selMulti.has(k)?'on':''}" data-mk="${k}">${k}</span>`).join('');
+  const sorted=[...selMulti.keys()].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+  $('jm_sched').innerHTML=sorted.length?TB(['Kelas','Tanggal','Dari','Sampai',''],sorted.map(k=>{
+    const v=selMulti.get(k);
+    return[`<b>${k}</b>`,
+      `<input type="date" class="ms-d" data-k="${k}" value="${v.d}" style="min-width:130px">`,
+      `<input type="time" class="ms-a" data-k="${k}" value="${v.a}" style="min-width:95px">`,
+      `<input type="time" class="ms-z" data-k="${k}" value="${v.z}" style="min-width:95px">`,
+      `<button type="button" class="b r s" data-rmk="${k}">✕</button>`];
+  })):'<p style="font-size:12px;color:#64748b;margin:4px 0">Klik chip kelas di atas untuk memilih beberapa kelas dan menyesuaikan waktunya.</p>';
+};
+
+if(!E&&$('jm_mode')){
+  $('jm_mode').onchange=()=>{
+    const m=isMulti();
+    $('jm_one').style.display=m?'none':'';
+    $('jm_mul').style.display=m?'':'none';
+    if(m&&!selMulti.size&&$('k').value)selMulti.set($('k').value,{d:$('md').value,a:$('ma').value,z:$('mz').value});
+    renderMulti();fm();
+  };
+  $('jm_chips').onclick=e=>{
+    const mk=e.target.dataset.mk,pjJ=e.target.dataset.pickj;
+    if(mk){
+      if(selMulti.has(mk))selMulti.delete(mk);
+      else selMulti.set(mk,{d:$('md').value,a:$('ma').value,z:$('mz').value});
+      renderMulti();fm();
+    }else if(pjJ){
+      KL().filter(k=>k.startsWith(pjJ)).forEach(k=>{if(!selMulti.has(k))selMulti.set(k,{d:$('md').value,a:$('ma').value,z:$('mz').value})});
+      renderMulti();fm();
+    }else if(e.target.id==='jm_clr'){
+      selMulti.clear();renderMulti();fm();
+    }
+  };
+  $('jm_sched').onclick=e=>{const rk=e.target.dataset.rmk;if(rk){selMulti.delete(rk);renderMulti();fm()}};
+  $('jm_sched').oninput=e=>{
+    const k=e.target.dataset.k;if(!k||!selMulti.has(k))return;
+    const obj=selMulti.get(k);
+    if(e.target.classList.contains('ms-d'))obj.d=e.target.value;
+    if(e.target.classList.contains('ms-a'))obj.a=e.target.value;
+    if(e.target.classList.contains('ms-z'))obj.z=e.target.value;
+  };
+  ['md','ma','mz'].forEach(id=>$(id).onchange=()=>{
+    selMulti.forEach(v=>{if(id==='md')v.d=$('md').value;if(id==='ma')v.a=$('ma').value;if(id==='mz')v.z=$('mz').value});
+    renderMulti();
+  });
+}
+
+if(E){['d','k','a','z','ke'].forEach(i=>$(i).value=E[{d:'tanggal',k:'kelas',a:'dari',z:'sampai',ke:'ket'}[i]]);$('kg').value=E.kegiatan;$('rf').value=E.refleksi}
+fm();E=null;$('k').onchange=fm;$('m').onchange=ft;
+$('tl').innerHTML=TB(['Jenjang','Materi','Kode','TP',''],DB.MateriTP.slice().sort((a,b)=>a.kodeTP.localeCompare(b.kodeTP,'id',{numeric:true})).map(t=>[t.jenjang,esc(t.materi),esc(t.kodeTP),esc(t.tp),`<button class="b r s" onclick="dl('MateriTP','${t.id}')">Hapus</button>`]));
+$('st1').onclick=async()=>{const o={jenjang:$('tj').value,materi:$('tm').value.trim(),kodeTP:$('tc').value.trim(),tp:$('tt').value.trim()};if(!o.materi||!o.kodeTP||!o.tp)return toast('Lengkapi data TP');await sv('MateriTP',o);go('Jurnal')};
+HS('hs',['Tanggal','Kelas','Jam','Materi',''],DB.Jurnal.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>[r.tanggal,r.kelas,r.dari+'-'+r.sampai,esc(r.materi),AC('Jurnal','Jurnal',r.id)]),'Cari tanggal, kelas, atau materi...');
+$('sv').onclick=async()=>{
+  if(!$('m').value)return toast('Isi Data Materi & TP dahulu');
+  if(isMulti()){
+    if(!selMulti.size)return toast('Pilih minimal 1 kelas terlebih dahulu');
+    const sorted=[...selMulti.keys()].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+    const list=sorted.map(k=>{
+      const v=selMulti.get(k);
+      return{tanggal:v.d||today(),kelas:k,dari:v.a||'07:00',sampai:v.z||'08:20',materi:$('m').value,tp:$('tp').value,kegiatan:$('kg').value,refleksi:$('rf').value,ket:$('ke').value};
+    });
+    DB.Jurnal=await run('api_bulk','Jurnal',list);
+    toast(list.length+' jurnal kelas tersimpan ✔');
+    go('Jurnal');
+    return;
+  }
+  await sv('Jurnal',{id:eid,tanggal:$('d').value,kelas:$('k').value,dari:$('a').value,sampai:$('z').value,materi:$('m').value,tp:$('tp').value,kegiatan:$('kg').value,refleksi:$('rf').value,ket:$('ke').value});
+  go('Jurnal');
+};
+$('pb').onclick=()=>prt('Jurnal Mengajar',`<p>Periode: ${$('p1').value} s.d. ${$('p2').value}</p>`+TB(['No','Tanggal','Kelas','Waktu','Materi','Tujuan Pembelajaran','Kegiatan','Refleksi','Ket'],DB.Jurnal.filter(inR).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).map((r,i)=>[i+1,r.tanggal,r.kelas,r.dari+'-'+r.sampai,esc(r.materi),esc(r.tp),esc(r.kegiatan),esc(r.refleksi),esc(r.ket)])),1)};
+
+/* ===== GRADE ===== */
+const gnum=v=>{const m={A:4,B:3,C:2,D:1};return m[v]!=null?m[v]:(+v||0)};
+const glet=v=>v>=3.5?'A':v>=2.5?'B':v>=1.5?'C':v>0?'D':'';
+const gcalc=arr=>{const nums=arr.map(gnum).filter(x=>x>0);if(!nums.length)return{avg:0,grade:''};const avg=nums.reduce((a,b)=>a+b,0)/nums.length;return{avg,grade:glet(avg)}};
+P.Grade=()=>{if(need())return;const E=take(),eid=E?E.id:'';
+const initPts=(()=>{if(E){const p=pj(E.aspek,null);if(Array.isArray(p)&&p.length)return p;if(typeof E.aspek==='string'&&E.aspek.trim())return[E.aspek.trim()]}return['','','','','']})();
+while(initPts.length<5)initPts.push('');
+$('main').innerHTML=`<div class="card"><h3>Rubrik Penilaian Grade (Skala 1–4)</h3>
+<div class="g">${F('Kelas',KS('k'))}${F('Tanggal','<input type="date" id="d" value="'+today()+'">')}${F('Topik / Kegiatan','<input id="tp" placeholder="mis. Praktik Diskusi Kelompok">')}${F('Mata Pelajaran (opsional)','<input id="mp">')}</div>
+<label>Poin yang Dinilai (isi 1 s.d. 5 judul elemen penilaian; kolom kosong otomatis disembunyikan)</label>
+<div class="g">${[0,1,2,3,4].map(i=>F('Poin '+(i+1),`<input class="pt" data-pi="${i}" placeholder="${i===0?'mis. Keaktifan':i===1?'mis. Kerja Sama':i===2?'mis. Tanggung Jawab':'Opsional'}" value="${esc(initPts[i]||'')}">`)).join('')}</div>
+<label>Keterangan untuk semua siswa (opsional, tetap bisa diedit per siswa)</label>
+<div class="g"><input id="ka" placeholder="Isi sekali, lalu terapkan"><div><button type="button" class="b o" id="ap" style="margin:0">Terapkan ke semua</button></div></div>
+<div class="st" id="stt"></div><div class="tw" id="tb"></div><button class="b g2" id="sv">💾 Simpan Grade</button></div>
+<div class="card"><h3>Riwayat</h3><div id="hs"></div></div>
+<div class="card"><h3>Cetak (A4 Landscape) & Unduh Excel</h3>
+<div class="g">${F('Per Topik / Kegiatan','<select id="rg"></select>')}${F('Rekap Semua Riwayat Kelas','<select id="rgk"></select>')}</div>
+<button class="b" id="b1">🖨️ Cetak Per Topik</button><button class="b g2" id="x1">⬇️ Excel Per Topik</button>
+<button class="b o" id="b2">🖨️ Cetak Semua Riwayat Kelas</button><button class="b g2" id="x2">⬇️ Excel Semua Riwayat</button></div>`;
+
+let curData=E?pj(E.data,{}):{};
+const getPts=()=>{const p=[...document.querySelectorAll('.pt')].map(i=>i.value.trim()).filter(Boolean);return p.length?p:['Poin 1']};
+const syncCurData=()=>{document.querySelectorAll('#tb tr[data-sid]').forEach(tr=>{const sid=tr.dataset.sid,vals=[...tr.querySelectorAll('.gr')].map(s=>+s.value||3),{avg,grade}=gcalc(vals),kInp=tr.querySelector('.kn');curData[sid]={p:vals,a:avg,g:grade,k:kInp?kInp.value.trim():''}})};
+const cnt=()=>{const allAvgs=[],c={A:0,B:0,C:0,D:0};document.querySelectorAll('#tb tr[data-sid]').forEach(tr=>{const vals=[...tr.querySelectorAll('.gr')].map(s=>+s.value||3),{avg,grade}=gcalc(vals);const cell=tr.querySelector('.avg-cell');if(cell)cell.innerHTML=avg?`<b>${avg.toFixed(2)} (${grade})</b>`:'-';if(avg>0){allAvgs.push(avg);if(c[grade]!=null)c[grade]++}});const clsAvg=allAvgs.length?allAvgs.reduce((a,b)=>a+b,0)/allAvgs.length:0;$('stt').innerHTML=`<span style="background:#4f46e5">Rata-rata Kelas: ${clsAvg?clsAvg.toFixed(2)+' ('+glet(clsAvg)+')':'-'}</span>`+Object.keys(c).map(x=>`<span style="background:#06b6d4">${x}: ${c[x]}</span>`).join('')};
+const rd=()=>{const pts=getPts(),L=SIS($('k').value);$('tb').innerHTML=TB(['No','Nama',...pts.map(esc),'Rata-rata','Keterangan'],L.map((s,i)=>{const o=curData[s.id]||{},prev=Array.isArray(o.p)?o.p:(o.g?[gnum(o.g)]:[]);const sels=pts.map((_,pi)=>{const val=prev[pi]||3;return`<select class="gr" style="width:68px">${O([['1','1'],['2','2'],['3','3'],['4','4']],String(val))}</select>`});return[i+1,esc(s.nama),...sels,'<span class="avg-cell"></span>',`<input class="kn" data-id="${s.id}" value="${esc(o.k||'')}" placeholder="Opsional">`]}));document.querySelectorAll('#tb tr:not(:first-child)').forEach((tr,i)=>{if(L[i])tr.dataset.sid=L[i].id});cnt()};
+if(E){$('k').value=E.kelas;$('d').value=E.tanggal;$('tp').value=E.topik;$('mp').value=E.mapel||'';$('ka').value=E.ket||''}
+rd();
+$('k').onchange=()=>{curData={};rd()};
+document.querySelectorAll('.pt').forEach(inp=>inp.oninput=()=>{syncCurData();rd()});
+$('tb').onchange=()=>{syncCurData();cnt()};
+$('tb').oninput=e=>{if(e.target.classList.contains('kn'))syncCurData()};
+$('ap').onclick=()=>{const v=$('ka').value;document.querySelectorAll('#tb .kn').forEach(i=>i.value=v);syncCurData();toast('Keterangan diterapkan ke semua siswa')};
+$('sv').onclick=async()=>{const pts=[...document.querySelectorAll('.pt')].map(i=>i.value.trim()).filter(Boolean);if(!$('tp').value.trim())return toast('Isi Topik / Kegiatan terlebih dahulu');if(!pts.length)return toast('Isi minimal 1 judul Poin yang Dinilai');syncCurData();const d={};document.querySelectorAll('#tb tr[data-sid]').forEach(tr=>{const sid=tr.dataset.sid,vals=[...tr.querySelectorAll('.gr')].map(s=>+s.value||3),{avg,grade}=gcalc(vals),k=tr.querySelector('.kn').value.trim();d[sid]={p:vals,a:+avg.toFixed(2),g:grade,k}});await sv('Grade',{id:eid,kelas:$('k').value,tanggal:$('d').value,aspek:pts,topik:$('tp').value.trim(),mapel:$('mp').value.trim(),ket:$('ka').value.trim(),data:d});go('Grade')};
+const fmtAsp=a=>{const p=pj(a,null);return Array.isArray(p)?p.join(', '):(a||'-')};
+HS('hs',['Tanggal','Kelas','Topik','Poin Penilaian','Rata-rata Kelas',''],DB.Grade.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>{const vals=Object.values(pj(r.data,{})).map(x=>x.a||gnum(x.g)).filter(x=>x>0);const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;return[r.tanggal,r.kelas,esc(r.topik)+(r.mapel?' ('+esc(r.mapel)+')':''),esc(fmtAsp(r.aspek)),avg?`${avg.toFixed(2)} (${glet(avg)})`:'-',AC('Grade','Grade',r.id)]}),'Cari tanggal, kelas, topik, atau poin penilaian...');
+$('rg').innerHTML=O(DB.Grade.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>[r.id,`${r.kelas} — ${r.topik} (${r.tanggal})`]));
+$('rgk').innerHTML=O([...new Set(DB.Grade.map(r=>r.kelas))].sort((a,b)=>a.localeCompare(b)).map(k=>[k,`Kelas ${k} (${DB.Grade.filter(r=>r.kelas==k).length} riwayat)`]));
+const outG=x=>{const r=DB.Grade.find(z=>z.id==$('rg').value);if(!r)return toast('Belum ada data');
+const pts=Array.isArray(pj(r.aspek,null))?pj(r.aspek,[]):[r.aspek||'Nilai'],D=pj(r.data,{}),S=SIS(r.kelas);
+const head=['No','Nama',...pts,'Skor Rata-rata','Predikat (A–D)','Keterangan'];
+const rows=S.map((s,i)=>{const o=D[s.id]||{},arr=Array.isArray(o.p)?o.p.map(gnum):(o.g?[gnum(o.g)]:[]),vals=pts.map((_,pi)=>arr[pi]||''),{avg,grade}=gcalc(vals);return[i+1,s.nama,...vals,avg?+avg.toFixed(2):'',o.g||grade,o.k||'']});
+const t=`Rubrik Grade — Kelas ${r.kelas} (${r.topik})`;
+if(x)return xls(t,{head,rows,pc:{}});
+prt('Rubrik Penilaian Grade (Skala 1–4)',`<h3>${esc(t)}</h3><p style="text-align:center;margin:2px 0">Tanggal: ${r.tanggal}${r.mapel?' · Mata Pelajaran: '+esc(r.mapel):''}</p>`+TB(head,rows.map(rw=>rw.map(esc)))+'<p>Skala Penilaian: 1–4. Konversi Rata-rata ke Predikat: ≥ 3,50 = A | ≥ 2,50 = B | ≥ 1,50 = C | &lt; 1,50 = D.</p>',1)};
+const outAllG=x=>{const k=$('rgk').value;if(!k)return toast('Belum ada data kelas');
+const R=DB.Grade.filter(r=>r.kelas==k).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+if(!R.length)return toast('Belum ada riwayat penilaian untuk kelas '+k);
+const D=R.map(r=>pj(r.data,{})),S=SIS(k);
+const head=['No','Nama',...R.map(r=>`${r.topik} (${r.tanggal.slice(5)})`),'Skor Akhir','Predikat Akhir (A–D)'];
+const rows=S.map((s,i)=>{
+  const skorPerTopik=R.map((r,ri)=>{
+    const o=D[ri][s.id];if(!o)return 0;
+    if(o.a!=null&&+o.a>0)return +o.a;
+    if(Array.isArray(o.p))return gcalc(o.p).avg;
+    return gnum(o.g);
+  });
+  const valid=skorPerTopik.filter(v=>v>0);
+  const akhir=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:0;
+  const pred=glet(akhir);
+  return[i+1,s.nama,...skorPerTopik.map(v=>v?`${v.toFixed(2)} (${glet(v)})`:''),akhir?+akhir.toFixed(2):'',pred];
+});
+const validAkhir=rows.map(r=>r[r.length-2]).filter(v=>v!=='');
+const clsAkhir=validAkhir.length?validAkhir.reduce((a,b)=>a+b,0)/validAkhir.length:0;
+rows.push(['','Rata-rata Kelas',...R.map((_,ri)=>{
+  const vs=S.map(s=>{const o=D[ri][s.id];return !o?0:(o.a!=null&&+o.a>0?+o.a:(Array.isArray(o.p)?gcalc(o.p).avg:gnum(o.g)))}).filter(v=>v>0);
+  const m=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0;
+  return m?`${m.toFixed(2)} (${glet(m)})`:'';
+}),clsAkhir?+clsAkhir.toFixed(2):'',glet(clsAkhir)]);
+const t=`Rekap Semua Penilaian Grade — Kelas ${k}`;
+if(x)return xls(t,{head,rows,pc:{}});
+prt('Rekapitulasi Penilaian Grade (Semua Riwayat)',`<h3>${esc(t)}</h3><p style="text-align:center;margin:2px 0">Total ${R.length} Kegiatan / Topik Penilaian</p>`+TB(head,rows.map(rw=>rw.map(esc)))+'<p>Skala Penilaian: 1–4. Nilai Akhir dihitung dari rata-rata seluruh kegiatan penilaian. Konversi Predikat: ≥ 3,50 = A | ≥ 2,50 = B | ≥ 1,50 = C | &lt; 1,50 = D.</p>',1)};
+$('b1').onclick=()=>outG(0);$('x1').onclick=()=>outG(1);
+$('b2').onclick=()=>outAllG(0);$('x2').onclick=()=>outAllG(1)};
+
+/* ===== CATATAN KHUSUS ===== */
+P.Catatan=()=>{if(need())return;let E=take();const eid=E?E.id:'';
+$('main').innerHTML=`<div class="card"><h3>Catatan Khusus</h3><div class="g">${F('Tanggal','<input type="date" id="d" value="'+today()+'">')}${F('Kelas',KS('k'))}</div>${F('Pilih Siswa (opsional, centang yang diberi catatan)','<div id="s" style="max-height:200px;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px"></div>')}${F('Catatan','<textarea id="c"></textarea>')}${F('Keterangan','<input id="ke">')}<button class="b g2" id="sv">💾 Simpan</button></div><div class="card"><h3>Riwayat</h3><div id="hs"></div>${RG()}</div>`;
+const fs=()=>{const sel=E?pj(E.siswa):[];$('s').innerHTML=SIS($('k').value).map(s=>`<div><label style="font-weight:400"><input type="checkbox" style="width:auto" value="${esc(s.nama)}" ${sel.includes(s.nama)?'checked':''}> ${esc(s.nama)}</label></div>`).join('')||'Belum ada siswa'};
+if(E){$('d').value=E.tanggal;$('k').value=E.kelas;$('c').value=E.catatan;$('ke').value=E.ket}fs();E=null;$('k').onchange=fs;
+const rw=r=>[r.tanggal,r.kelas,esc(pj(r.siswa).join(', ')),esc(r.catatan),esc(r.ket)];
+HS('hs',['Tanggal','Kelas','Siswa','Catatan','Ket',''],DB.Catatan.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>[...rw(r),AC('Catatan','Catatan',r.id)]),'Cari tanggal, kelas, nama siswa, atau catatan...');
+$('sv').onclick=async()=>{if(!$('c').value.trim())return toast('Isi catatan');await sv('Catatan',{id:eid,tanggal:$('d').value,kelas:$('k').value,siswa:[...document.querySelectorAll('#s input:checked')].map(o=>o.value),catatan:$('c').value,ket:$('ke').value});go('Catatan')};
+$('pb').onclick=()=>prt('Catatan Khusus',`<p>Periode: ${$('p1').value} s.d. ${$('p2').value}</p>`+TB(['No','Tanggal','Kelas','Siswa','Catatan','Keterangan'],DB.Catatan.filter(inR).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)).map((r,i)=>[i+1,...rw(r)])),1)};
+
+/* ===== GURU WALI KELAS ===== */
+P.Wali=()=>{if(need())return;let E=take(),eid=E?E.id:'';const OR=[['ketua','Ketua'],['wakil','Wakil'],['sek1','Sekretaris 1'],['sek2','Sekretaris 2'],['ben1','Bendahara 1'],['ben2','Bendahara 2']],HR=['Senin','Selasa','Rabu','Kamis','Jumat'],
+isS=r=>r.jenis=='setup'||(!r.jenis&&r.organisator&&r.organisator!='{}'),isC=r=>r.jenis=='catatan'||(!r.jenis&&r.catatan),
+stp=k=>DB.WaliKelas.filter(r=>r.kelas==k&&isS(r)).slice(-1)[0]||null,q=s=>[...document.querySelectorAll(s)];
+const ekChart=ekObj=>{
+  const cnt={};
+  Object.values(ekObj||{}).forEach(val=>String(val||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(nm=>{cnt[nm]=(cnt[nm]||0)+1}));
+  const items=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  if(!items.length)return '';
+  const max=Math.max(...items.map(x=>x[1]),1);
+  const cols=['#4f46e5','#06b6d4','#10b981','#f59e0b','#ec4899','#8b5cf6','#0ea5e9','#14b8a6'];
+  return `<div style="margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;page-break-inside:avoid">
+    <div style="font-weight:700;margin-bottom:8px;color:#1e293b">Grafik Jumlah Peserta Ekskul</div>
+    ${items.map(([nm,n],i)=>{
+      const pct=Math.max(4,Math.round((n/max)*100)),col=cols[i%cols.length];
+      return `<div style="display:flex;align-items:center;gap:8px;margin:5px 0">
+        <div style="width:150px;flex-shrink:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(nm)}">${esc(nm)}</div>
+        <div style="flex:1;background:#e2e8f0;border-radius:6px;height:18px;overflow:hidden">
+          <div style="width:${pct}%;background:${col};height:100%;border-radius:6px"></div>
+        </div>
+        <div style="width:65px;flex-shrink:0;text-align:right;font-weight:700">${n} siswa</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+};
+$('main').innerHTML=`<div class="card"><h3>Guru Wali Kelas</h3><div class="g">${F('Kelas Wali',KS('k'))}</div></div><div class="card"><h3>Data Kelas <small style="font-weight:400;color:#64748b">(tampil satu kali pada cetak)</small></h3><div id="dy"></div><button class="b g2" id="sv1">💾 Simpan Data Kelas</button></div><div class="card"><h3>Catatan Khusus Kelas</h3><div class="g">${F('Tanggal','<input type="date" id="d" value="'+today()+'">')}</div>${F('Pilih siswa yang diberi catatan (boleh lebih dari satu; kosongkan jika seluruh kelas)','<div id="ws" style="max-height:170px;overflow:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px"></div>')}${F('Catatan / Kejadian','<textarea id="cs"></textarea>')}<button class="b g2" id="sv2">💾 Simpan Catatan</button></div><div class="card"><h3>Riwayat Catatan Kelas</h3><div id="hs"></div>${RG()}</div>`;
+const dy=()=>{const L=SIS($('k').value),S0=stp($('k').value),og=S0?pj(S0.organisator,{}):{},pk=S0?pj(S0.piket,{}):{},ek=S0?pj(S0.ekskul,{}):{};
+$('dy').innerHTML=`<h4>Organisasi Kelas</h4><div class="g">${OR.map(([i,l])=>F(l,`<select data-o="${i}"><option value="">-</option>${O(L.map(s=>s.nama),og[i])}</select>`)).join('')}</div><h4>Jadwal Piket</h4><div class="g">${HR.map(h=>F(h,`<div style="max-height:130px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:4px">${L.map(s=>`<div><label style="font-weight:400"><input type="checkbox" style="width:auto" data-p="${h}" value="${esc(s.nama)}" ${(pk[h]||[]).includes(s.nama)?'checked':''}> ${esc(s.nama)}</label></div>`).join('')}</div>`)).join('')}</div><h4>Ekskul yang Diikuti <small style="font-weight:400;color:#64748b">(pisahkan dengan koma; penulisan harus persis sama agar terhitung)</small></h4><div class="tw"><table>${L.map(s=>`<tr><td>${esc(s.nama)}</td><td><input data-e="${esc(s.nama)}" value="${esc(ek[s.nama]||'')}"></td></tr>`).join('')}</table></div><div id="ek_chart">${ekChart(ek)}</div>`;
+q('[data-e]').forEach(inp=>inp.oninput=()=>{const curEk={};q('[data-e]').forEach(i=>{if(i.value.trim())curEk[i.dataset.e]=i.value.trim()});$('ek_chart').innerHTML=ekChart(curEk)})};
+const ws=()=>{const sl=E?pj(E.siswa):[];$('ws').innerHTML=SIS($('k').value).map(s=>`<div><label style="font-weight:400"><input type="checkbox" style="width:auto" value="${esc(s.nama)}" ${sl.includes(s.nama)?'checked':''}> ${esc(s.nama)}</label></div>`).join('')};
+const hs=()=>{HS('hs',['Tanggal','Siswa','Catatan / Kejadian',''],DB.WaliKelas.filter(r=>r.kelas==$('k').value&&isC(r)).sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>[r.tanggal,esc(pj(r.siswa).join(', ')||'Seluruh kelas'),esc(r.catatan),AC('Wali','WaliKelas',r.id)]),'Cari tanggal, nama siswa, atau kejadian...')};
+const ref=()=>{dy();ws();hs()};
+if(E){$('k').value=E.kelas;$('d').value=E.tanggal;$('cs').value=E.catatan}ref();E=null;$('k').onchange=()=>{ref();eid=''};
+$('sv1').onclick=async()=>{const k=$('k').value,S0=stp(k),o={id:S0&&S0.jenis=='setup'?S0.id:'',jenis:'setup',kelas:k,tanggal:today(),catatan:'',siswa:[],organisator:{},piket:{},ekskul:{}};
+q('[data-o]').forEach(i=>o.organisator[i.dataset.o]=i.value);HR.forEach(h=>o.piket[h]=q('[data-p="'+h+'"]:checked').map(i=>i.value));q('[data-e]').forEach(i=>{if(i.value.trim())o.ekskul[i.dataset.e]=i.value.trim()});await sv('WaliKelas',o);ref()};
+$('sv2').onclick=async()=>{if(!$('cs').value.trim())return toast('Isi catatan');await sv('WaliKelas',{id:eid,jenis:'catatan',kelas:$('k').value,tanggal:$('d').value,catatan:$('cs').value.trim(),siswa:q('#ws input:checked').map(i=>i.value),organisator:{},piket:{},ekskul:{}});eid='';$('cs').value='';E=null;ws();q('#ws input').forEach(i=>i.checked=false);hs()};
+$('pb').onclick=()=>{const k=$('k').value,S0=stp(k),og=S0?pj(S0.organisator,{}):{},pk=S0?pj(S0.piket,{}):{},ek=S0?pj(S0.ekskul,{}):{},C=DB.WaliKelas.filter(r=>r.kelas==k&&isC(r)&&inR(r)).sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+prt('Laporan Guru Wali Kelas',`<h3>Kelas ${k}</h3><h4>Organisasi Kelas</h4>`+TB(OR.map(o=>o[1]),[OR.map(([i])=>esc(og[i]||'-'))])+'<h4>Jadwal Piket</h4>'+TB(HR,[HR.map(h=>(pk[h]||[]).map((n,idx)=>`${idx+1}. ${esc(n)}`).join('<br>')||'-')])+'<h4>Ekskul Siswa</h4>'+TB(['No','Nama','Ekskul'],Object.entries(ek).map(([a,b],i)=>[i+1,esc(a),esc(b)]))+ekChart(ek)+`<h4>Catatan Khusus Kelas (${$('p1').value} s.d. ${$('p2').value})</h4>`+TB(['No','Tanggal','Siswa','Catatan / Kejadian'],C.map((r,i)=>[i+1,r.tanggal,esc(pj(r.siswa).join(', ')||'Seluruh kelas'),esc(r.catatan)])),1,'Guru / Wali Kelas')}};
+
+/* ===== GURU WALI ===== */
+P.Pembina=()=>{let E=take(),eid=E?E.id:'';
+const MPS=['PA','PP','BIN','MTK','IPA','IPS','BIG','PJOK','SBP','INF'];
+const ALL_BINA=()=>DB.Pembina.filter(r=>r.jenis=='binaan');
+const BINA=(useFilter=true)=>{
+  const fnm=useFilter&&$('gw_fnm')?$('gw_fnm').value.trim().toLowerCase():'';
+  const fkl=useFilter&&$('gw_fkl')?$('gw_fkl').value:'';
+  const srt=($('gw_srt')&&$('gw_srt').value)||'nama';
+  return ALL_BINA()
+    .filter(r=>(!fkl||r.kelas===fkl)&&(!fnm||r.nama.toLowerCase().includes(fnm)))
+    .sort((a,b)=>srt==='kelas'
+      ?(a.kelas.localeCompare(b.kelas,'id',{numeric:true})||a.nama.localeCompare(b.nama,'id'))
+      :(a.nama.localeCompare(b.nama,'id')||a.kelas.localeCompare(b.kelas,'id',{numeric:true})));
+};
+const JUR=()=>DB.Pembina.filter(r=>r.jenis=='jurnal').sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+const NIL=()=>DB.Pembina.filter(r=>r.jenis=='nilai');
+
+let editBinaan=(E&&E.jenis=='binaan')?E:null;
+let editJurnal=(E&&E.jenis=='jurnal')?E:null;
+let jurnalAbsState={};
+
+$('main').innerHTML=`
+<div class="card">
+  <h3>Guru Wali — Data Siswa Bimbingan</h3>
+  <p style="font-size:12px;color:#64748b;margin-top:0">Input mandiri siswa bimbingan lintas kelas beserta minat/bakat dan catatan deskripsi.</p>
+  <div class="g">
+    ${F('Nama Siswa','<input id="gw_nm" placeholder="Nama lengkap siswa">')}
+    ${F('Jenis Kelamin','<select id="gw_jk">'+O([['L','Laki-laki (L)'],['P','Perempuan (P)']])+'</select>')}
+    ${F('Kelas','<input id="gw_kl" placeholder="mis. 7A / 8B / 9C">')}
+    ${F('Minat / Bakat','<input id="gw_mb" placeholder="mis. Futsal, Menggambar, Olimpiade MTK">')}
+  </div>
+  ${F('Catatan / Deskripsi Siswa','<textarea id="gw_ct" placeholder="Deskripsi karakter, kondisi keluarga, potensi, atau hal khusus siswa..."></textarea>')}
+  <button class="b g2" id="gw_sv1">${editBinaan?'💾 Update Siswa Bimbingan':'💾 Simpan Siswa Bimbingan'}</button>
+  ${editBinaan?'<button class="b o" id="gw_cl1">Batal Edit</button>':''}
+  <div style="border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px">
+    <div class="g">
+      ${F('Filter Nama Siswa','<input id="gw_fnm" placeholder="Ketik nama siswa...">')}
+      ${F('Filter Kelas (Abjad)','<select id="gw_fkl"><option value="">Semua Kelas</option></select>')}
+      ${F('Urutkan Abjad (A–Z)','<select id="gw_srt"><option value="nama">Nama Siswa (A–Z)</option><option value="kelas">Kelas (A–Z) lalu Nama</option></select>')}
+    </div>
+  </div>
+  <div class="tw" id="gw_tb1" style="margin-top:6px"></div>
+</div>
+
+<div class="card">
+  <h3>Jurnal Pertemuan Guru Wali</h3>
+  <div class="g">
+    ${F('Tanggal Pertemuan','<input type="date" id="gw_jd" value="'+today()+'">')}
+    ${F('Materi / Topik Bimbingan','<input id="gw_jm" placeholder="mis. Motivasi Belajar & Kedisiplinan">')}
+  </div>
+  <label>Kehadiran Siswa Bimbingan (klik H / I / S / A pada masing-masing siswa)</label>
+  <div class="st" id="gw_jst"></div>
+  <div class="tw" id="gw_jabs"></div>
+  ${F('Refleksi / Tindak Lanjut','<textarea id="gw_jr" placeholder="Hasil pertemuan, kesepakatan, dan rencana tindak lanjut..."></textarea>')}
+  <button class="b g2" id="gw_sv2">${editJurnal?'💾 Update Jurnal':'💾 Simpan Jurnal Pertemuan'}</button>
+  ${editJurnal?'<button class="b o" id="gw_cl2">Batal Edit</button>':''}
+  <div id="gw_tb2" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+  <h3>Perkembangan Nilai Siswa (Semester 1–6)</h3>
+  <div class="g">
+    ${F('Pilih Siswa Bimbingan','<select id="gw_ns"></select>')}
+  </div>
+  <div class="tw" id="gw_ntb"></div>
+  <button class="b g2" id="gw_sv3">💾 Simpan Perkembangan Nilai</button>
+</div>
+
+<div class="card">
+  <h3>Cetak Laporan Guru Wali (A4 Landscape)</h3>
+  <div class="g">
+    ${F('Pilih Siswa','<select id="gw_ps"></select>')}
+    ${F('Jurnal Dari Tanggal (opsional)','<input type="date" id="gw_p1">')}
+    ${F('Jurnal Sampai Tanggal (opsional)','<input type="date" id="gw_p2">')}
+  </div>
+  <button class="b" id="gw_pb">🖨️ Pratinjau Cetak A4</button>
+</div>`;
+
+const syncFilterKelas=()=>{
+  const curVal=$('gw_fkl').value;
+  const klsList=[...new Set(ALL_BINA().map(r=>r.kelas).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+  $('gw_fkl').innerHTML=O([['','Semua Kelas'],...klsList.map(k=>[k,`Kelas ${k}`])],curVal);
+};
+
+const renderBinaan=()=>{
+  syncFilterKelas();
+  const list=BINA(true);
+  $('gw_tb1').innerHTML=list.length?TB(['No','Nama Siswa','JK','Kelas','Minat / Bakat','Catatan / Deskripsi',''],list.map((r,i)=>[
+    i+1,esc(r.nama),esc(r.jk),esc(r.kelas),esc(r.ekskul),esc(r.catatan),
+    AC('Pembina','Pembina',r.id)
+  ])):'<p style="color:#64748b;font-size:13px">Belum ada data siswa bimbingan yang sesuai filter.</p>';
+  const opts=list.map(r=>[r.id,`${r.nama} (${r.kelas})`]);
+  const prevNs=$('gw_ns').value,prevPs=$('gw_ps').value;
+  $('gw_ns').innerHTML=opts.length?O(opts,prevNs):'<option value="">-- Tidak ada siswa sesuai filter --</option>';
+  $('gw_ps').innerHTML=O([['*','Semua Siswa (Sesuai Filter)'],...opts],prevPs);
+};
+
+const parseJurnalAbs=r=>{
+  const map=pj(r.ket,null);
+  if(map&&typeof map==='object'&&!Array.isArray(map))return map;
+  const legacyCode=({Hadir:'H',Izin:'I',Sakit:'S','Tidak Hadir':'A'}[r.jk]||r.jk||'H');
+  const out={};
+  ALL_BINA().forEach(s=>{if(r.siswaId==='ALL'||r.siswaId===s.id)out[s.id]=legacyCode});
+  return out;
+};
+
+const updJurnalStat=()=>{
+  const c={H:0,I:0,S:0,A:0};
+  document.querySelectorAll('#gw_jabs input[type=radio]:checked').forEach(i=>{
+    jurnalAbsState[i.dataset.sid]=i.value;
+    if(c[i.value]!=null)c[i.value]++;
+  });
+  const C={H:'#10b981',I:'#06b6d4',S:'#f59e0b',A:'#ef4444'},NM={H:'Hadir',I:'Izin',S:'Sakit',A:'Alfa'};
+  $('gw_jst').innerHTML=Object.keys(c).map(x=>`<span style="background:${C[x]}">${NM[x]}: ${c[x]}</span>`).join('');
+};
+
+const renderJurnalAbs=(savedMap=null)=>{
+  if(savedMap)jurnalAbsState=Object.assign({},savedMap);
+  const list=BINA(true);
+  if(!list.length){
+    $('gw_jst').innerHTML='';
+    $('gw_jabs').innerHTML='<p style="color:#64748b;font-size:13px">Tidak ada siswa bimbingan yang sesuai filter.</p>';
+    return;
+  }
+  $('gw_jabs').innerHTML=TB(['No','Nama Siswa','Kelas','Kehadiran'],list.map((s,i)=>{
+    const st=jurnalAbsState[s.id]||'H';
+    jurnalAbsState[s.id]=st;
+    return[
+      i+1,
+      esc(s.nama),
+      esc(s.kelas),
+      '<span class="seg">'+['H','I','S','A'].map(x=>`<label><input type="radio" style="width:auto" name="gw_r_${s.id}" value="${x}" data-sid="${s.id}" ${x===st?'checked':''}> ${x}</label>`).join('')+'</span>'
+    ];
+  }));
+  updJurnalStat();
+};
+
+const fmtJurnalSummary=(r,filterIds=null)=>{
+  const map=parseJurnalAbs(r);
+  const allS=ALL_BINA().filter(s=>!filterIds||filterIds.includes(s.id));
+  const c={H:0,I:0,S:0,A:0};
+  const nonH=[];
+  allS.forEach(s=>{
+    const st=map[s.id];
+    if(st&&c[st]!=null){
+      c[st]++;
+      if(st!=='H')nonH.push(`${s.nama} (${st})`);
+    }
+  });
+  const total=c.H+c.I+c.S+c.A;
+  if(!total)return esc(r.jk||'-');
+  const ringkas=`H:${c.H} · I:${c.I} · S:${c.S} · A:${c.A}`;
+  return nonH.length?`${ringkas}<br><small style="color:#64748b">${esc(nonH.join(', '))}</small>`:ringkas;
+};
+
+const renderJurnal=()=>{
+  const list=JUR();
+  HS('gw_tb2',['No','Tanggal','Materi','Kehadiran','Refleksi',''],list.map((r,i)=>[
+    i+1,esc(r.tanggal),esc(r.ekskul),fmtJurnalSummary(r),esc(r.catatan),
+    AC('Pembina','Pembina',r.id)
+  ]),'Cari tanggal, materi, siswa, atau refleksi...');
+};
+
+const renderNilaiForm=()=>{
+  const sid=$('gw_ns').value;
+  if(!sid){$('gw_ntb').innerHTML='<p style="color:#64748b;font-size:13px">Tidak ada siswa bimbingan yang dipilih.</p>';return}
+  const rec=NIL().find(r=>r.siswaId==sid);
+  const data=rec?pj(rec.ket,{}):{};
+  const sems=[1,2,3,4,5,6];
+  $('gw_ntb').innerHTML=TB(['Semester',...MPS,'Rata-rata'],sems.map(sm=>{
+    const rowObj=data['S'+sm]||{};
+    const vals=MPS.map(mp=>rowObj[mp]).filter(v=>v!==''&&v!=null&&!isNaN(+v)).map(Number);
+    const avg=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'-';
+    return[
+      `<b>Semester ${sm}</b>`,
+      ...MPS.map(mp=>`<input type="number" class="gw-ni" data-sm="S${sm}" data-mp="${mp}" min="0" max="100" step="0.1" style="width:62px;padding:5px" value="${esc(rowObj[mp]??'')}">`),
+      `<b class="gw-navg" data-sm="S${sm}">${avg}</b>`
+    ];
+  }));
+};
+
+const refreshBinaanViews=()=>{
+  renderBinaan();
+  renderJurnalAbs();
+  renderNilaiForm();
+};
+
+if(editBinaan){
+  $('gw_nm').value=editBinaan.nama||'';
+  $('gw_jk').value=editBinaan.jk||'L';
+  $('gw_kl').value=editBinaan.kelas||'';
+  $('gw_mb').value=editBinaan.ekskul||'';
+  $('gw_ct').value=editBinaan.catatan||'';
+}
+renderBinaan();
+renderJurnal();
+if(editJurnal){
+  $('gw_jd').value=editJurnal.tanggal||today();
+  $('gw_jm').value=editJurnal.ekskul||'';
+  $('gw_jr').value=editJurnal.catatan||'';
+  renderJurnalAbs(parseJurnalAbs(editJurnal));
+}else{
+  renderJurnalAbs();
+}
+renderNilaiForm();
+
+$('gw_fnm').oninput=refreshBinaanViews;
+$('gw_fkl').onchange=refreshBinaanViews;
+$('gw_srt').onchange=refreshBinaanViews;
+$('gw_jabs').onchange=updJurnalStat;
+if($('gw_cl1'))$('gw_cl1').onclick=()=>go('Pembina');
+if($('gw_cl2'))$('gw_cl2').onclick=()=>go('Pembina');
+
+$('gw_sv1').onclick=async()=>{
+  const nama=$('gw_nm').value.trim(),kelas=$('gw_kl').value.trim();
+  if(!nama)return toast('Isi Nama Siswa terlebih dahulu');
+  if(!kelas)return toast('Isi Kelas siswa terlebih dahulu');
+  await sv('Pembina',{
+    id:editBinaan?editBinaan.id:'',
+    jenis:'binaan',
+    nama,
+    jk:$('gw_jk').value,
+    kelas,
+    ekskul:$('gw_mb').value.trim(),
+    catatan:$('gw_ct').value.trim(),
+    siswaId:'',tanggal:'',ket:''
+  });
+  go('Pembina');
+};
+
+$('gw_sv2').onclick=async()=>{
+  const materi=$('gw_jm').value.trim();
+  if(!materi)return toast('Isi Materi / Topik bimbingan');
+  const allList=ALL_BINA();
+  if(!allList.length)return toast('Tambahkan siswa bimbingan terlebih dahulu');
+  const absMap={};
+  const c={H:0,I:0,S:0,A:0};
+  allList.forEach(s=>{
+    const chk=document.querySelector(`input[name="gw_r_${s.id}"]:checked`);
+    const st=chk?chk.value:(jurnalAbsState[s.id]||'H');
+    absMap[s.id]=st;
+    if(c[st]!=null)c[st]++;
+  });
+  await sv('Pembina',{
+    id:editJurnal?editJurnal.id:'',
+    jenis:'jurnal',
+    tanggal:$('gw_jd').value,
+    siswaId:'ALL',
+    nama:'Semua Siswa Bimbingan',
+    kelas:'',
+    jk:`H:${c.H}, I:${c.I}, S:${c.S}, A:${c.A}`,
+    ekskul:materi,
+    catatan:$('gw_jr').value.trim(),
+    ket:absMap
+  });
+  go('Pembina');
+};
+
+$('gw_ns').onchange=renderNilaiForm;
+$('gw_ntb').oninput=e=>{
+  if(!e.target.classList.contains('gw-ni'))return;
+  const sm=e.target.dataset.sm;
+  const vals=[...document.querySelectorAll(`.gw-ni[data-sm="${sm}"]`)].map(i=>i.value).filter(v=>v!==''&&!isNaN(+v)).map(Number);
+  const el=document.querySelector(`.gw-navg[data-sm="${sm}"]`);
+  if(el)el.textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'-';
+};
+
+$('gw_sv3').onclick=async()=>{
+  const sid=$('gw_ns').value;
+  if(!sid)return toast('Pilih siswa bimbingan terlebih dahulu');
+  const sObj=ALL_BINA().find(x=>x.id==sid);
+  const rec=NIL().find(r=>r.siswaId==sid);
+  const payload={};
+  [1,2,3,4,5,6].forEach(sm=>{
+    const smObj={};
+    MPS.forEach(mp=>{
+      const inp=document.querySelector(`.gw-ni[data-sm="S${sm}"][data-mp="${mp}"]`);
+      if(inp&&inp.value!=='')smObj[mp]=+inp.value;
+    });
+    payload['S'+sm]=smObj;
+  });
+  await sv('Pembina',{
+    id:rec?rec.id:'',
+    jenis:'nilai',
+    siswaId:sid,
+    nama:sObj?sObj.nama:'',
+    kelas:sObj?sObj.kelas:'',
+    jk:'',ekskul:'',catatan:'',tanggal:'',
+    ket:payload
+  });
+  renderNilaiForm();
+};
+
+$('gw_pb').onclick=()=>{
+  const w=$('gw_ps').value,a=$('gw_p1').value,b=$('gw_p2').value;
+  const S=BINA(true).filter(s=>w=='*'||s.id==w);
+  if(!S.length)return toast('Belum ada data siswa bimbingan');
+  const ids=S.map(s=>s.id);
+  const J=JUR().filter(j=>(j.siswaId=='ALL'||ids.includes(j.siswaId))&&(!a||j.tanggal>=a)&&(!b||j.tanggal<=b)).sort((x,y)=>x.tanggal.localeCompare(y.tanggal));
+  let body=`<h4>1. Data Siswa Bimbingan</h4>`+TB(['No','Nama Siswa','JK','Kelas','Minat / Bakat','Catatan / Deskripsi'],S.map((s,i)=>[i+1,esc(s.nama),esc(s.jk),esc(s.kelas),esc(s.ekskul||'-'),esc(s.catatan||'-')]));
+  if(w==='*'){
+    body+=`<h4>2. Jurnal Pertemuan Guru Wali (${a||'awal'} s.d. ${b||'sekarang'})</h4>`+TB(['No','Tanggal','Materi','Rekap Kehadiran','Refleksi'],J.length?J.map((j,i)=>[i+1,esc(j.tanggal),esc(j.ekskul||'-'),fmtJurnalSummary(j,ids),esc(j.catatan||'-')]):[['-','-','-','Belum ada catatan pertemuan','-']]);
+  }else{
+    const sOne=S[0];
+    body+=`<h4>2. Jurnal Pertemuan Guru Wali — ${esc(sOne.nama)} (${a||'awal'} s.d. ${b||'sekarang'})</h4>`+TB(['No','Tanggal','Materi','Status Kehadiran','Refleksi'],J.length?J.map((j,i)=>{
+      const mp=parseJurnalAbs(j),st=mp[sOne.id]||'-';
+      const lbl={H:'Hadir (H)',I:'Izin (I)',S:'Sakit (S)',A:'Alfa (A)'}[st]||st;
+      return[i+1,esc(j.tanggal),esc(j.ekskul||'-'),esc(lbl),esc(j.catatan||'-')];
+    }):[['-','-','-','Belum ada catatan pertemuan','-']]);
+  }
+  body+=`<h4>3. Perkembangan Nilai Siswa (Semester 1–6)</h4>`;
+  S.forEach(s=>{
+    const rec=NIL().find(r=>r.siswaId==s.id);
+    const data=rec?pj(rec.ket,{}):{};
+    body+=`<p style="margin:8px 0 2px;font-weight:700">${esc(s.nama)} — Kelas ${esc(s.kelas)}</p>`+TB(['Semester',...MPS,'Rata-rata'],[1,2,3,4,5,6].map(sm=>{
+      const r=data['S'+sm]||{};
+      const vals=MPS.map(mp=>r[mp]).filter(v=>v!==''&&v!=null&&!isNaN(+v)).map(Number);
+      const avg=vals.length?(vals.reduce((x,y)=>x+y,0)/vals.length).toFixed(1):'-';
+      return['Semester '+sm,...MPS.map(mp=>r[mp]??'-'),`<b>${avg}</b>`];
+    }));
+  });
+  prt('Laporan Administrasi Guru Wali',body,1,'Guru Wali');
+}};
+
+/* ===== PEMBINA EKSKUL ===== */
+let EKS='';
+const EKJ=j=>(DB.Ekskul||[]).filter(r=>r.jenis==j);
+function imgC(file,max=1200){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.onerror=()=>no(new Error('File bukan gambar yang valid'));im.src=fr.result};fr.onerror=()=>no(new Error('Gagal membaca file'));fr.readAsDataURL(file)})}
+async function upImg(file){const d=await imgC(file),r=await run('api_upload',file.name.replace(/[^\w.]+/g,'_'),'image/jpeg',d.split(',')[1]);return r.url}
+P.Ekskul=()=>{let E=take();let eP=E&&E.jenis=='pelatih'?E:null,eA=E&&E.jenis=='anggota'?E:null;const eL=E&&E.jenis=='latihan'?E:null;
+const names=()=>[...new Set(EKJ('pelatih').map(r=>r.ekskul).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+let absSt=eL?pj(eL.data,{}):{},foto=eL?[eL.foto1||'',eL.foto2||'']:['',''];
+if(E&&E.ekskul)EKS=E.ekskul;
+$('main').innerHTML=`<div class="card"><h3>Pembina Ekskul</h3><div class="g">${F('Pilih Ekskul','<select id="ek"></select>')}</div><p style="font-size:12px;color:#64748b;margin:0">Tambahkan ekskul lewat <b>Data Pelatih</b>. Anggota dan latihan mengikuti ekskul yang dipilih di sini.</p></div>
+<div class="card"><h3>Data Pelatih</h3><div class="g">${F('Nama Ekskul','<input id="pl_ek" placeholder="mis. Futsal / Pramuka">')}${F('Nama Pelatih','<input id="pl_nm">')}${F('No. HP / Kontak','<input id="pl_ct">')}</div>${F('Jadwal / Catatan','<textarea id="pl_cs" placeholder="mis. Latihan Rabu 15.00–16.30, Lapangan"></textarea>')}<button class="b g2" id="pl_sv">${eP?'💾 Update Pelatih':'💾 Simpan Pelatih'}</button>${eP?'<button class="b o" id="pl_cl">Batal Edit</button>':''}<div class="tw" id="pl_tb"></div></div>
+<div class="card"><h3>Anggota Ekskul</h3><div class="g">${F('Nama Siswa','<input id="an_nm">')}${F('Jenis Kelamin','<select id="an_jk">'+O([['L','Laki-laki (L)'],['P','Perempuan (P)']])+'</select>')}${F('Kelas','<input id="an_kl" list="an_kls" placeholder="mis. 8B"><datalist id="an_kls">'+KL().map(k=>'<option value="'+k+'">').join('')+'</datalist>')}</div>${F('Catatan / Deskripsi','<textarea id="an_cs"></textarea>')}<button class="b g2" id="an_sv">${eA?'💾 Update Anggota':'💾 Simpan Anggota'}</button>${eA?'<button class="b o" id="an_cl">Batal Edit</button>':''}
+<div class="g" style="margin-top:10px">${F('Filter Nama','<input id="f_nm" placeholder="Ketik nama...">')}${F('Filter Kelas','<select id="f_kl"></select>')}${F('Urutkan (abjad)','<select id="f_so"><option value="nama">Nama (A–Z)</option><option value="kelas">Kelas (A–Z) lalu Nama</option></select>')}</div><div class="st" id="an_st"></div><div class="tw" id="an_tb"></div></div>
+<div class="card"><h3>Latihan Ekskul</h3><div class="g">${F('Tanggal Latihan','<input type="date" id="lt_d" value="'+today()+'">')}${F('Materi Latihan','<input id="lt_m" placeholder="mis. Passing & dribbling">')}</div><label>Absensi Latihan (default Hadir)</label><div class="st" id="lt_st"></div><div class="tw" id="lt_ab"></div>${F('Catatan / Refleksi Latihan (opsional)','<textarea id="lt_c"></textarea>')}<label>Dokumentasi (maksimal 2 foto)</label><div class="g">${[1,2].map(i=>F('Foto '+i,'<input type="file" id="lt_f'+i+'" accept="image/*"><div id="lt_p'+i+'" style="margin-top:6px"></div>')).join('')}</div><button class="b g2" id="lt_sv">${eL?'💾 Update Latihan':'💾 Simpan Latihan'}</button>${eL?'<button class="b o" id="lt_cl">Batal Edit</button>':''}</div>
+<div class="card"><h3>Riwayat Latihan</h3><div id="lt_tb"></div></div>
+<div class="card"><h3>Cetak Laporan Ekskul (A4 Landscape)</h3><p style="font-size:12px;color:#64748b;margin:0 0 8px">Memuat data pelatih, daftar anggota, rekap kehadiran, jurnal latihan, dan dokumentasi foto untuk ekskul yang dipilih.</p>${RG()}</div>`;
+const cur_=()=>$('ek').value,
+ANG=()=>EKJ('anggota').filter(r=>r.ekskul==cur_()).sort((a,b)=>a.nama.localeCompare(b.nama,'id')),
+CLR={H:'#10b981',I:'#06b6d4',S:'#f59e0b',A:'#ef4444'},LBL={H:'Hadir',I:'Izin',S:'Sakit',A:'Alfa'};
+const rEk=()=>{const n=names();$('ek').innerHTML=n.length?O(n,EKS||n[0]):'<option value="">— isi Data Pelatih dahulu —</option>';EKS=$('ek').value};
+const rPl=()=>{$('pl_tb').innerHTML=TB(['Ekskul','Pelatih','Kontak','Jadwal / Catatan',''],EKJ('pelatih').sort((a,b)=>a.ekskul.localeCompare(b.ekskul,'id')).map(r=>[esc(r.ekskul),esc(r.nama),esc(r.ket),esc(r.catatan),AC('Ekskul','Ekskul',r.id)]))};
+const rAn=()=>{const fn=$('f_nm').value.trim().toLowerCase(),fk=$('f_kl').value,so=$('f_so').value,all=EKJ('anggota').filter(r=>r.ekskul==cur_()),
+kls=[...new Set(all.map(r=>r.kelas).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+$('f_kl').innerHTML=O([['','Semua kelas'],...kls.map(k=>[k,'Kelas '+k])],fk);
+const L=all.filter(r=>(!fn||r.nama.toLowerCase().includes(fn))&&(!$('f_kl').value||r.kelas==$('f_kl').value)).sort((a,b)=>so=='kelas'?(a.kelas.localeCompare(b.kelas,'id',{numeric:true})||a.nama.localeCompare(b.nama,'id')):a.nama.localeCompare(b.nama,'id')),l=L.filter(r=>r.jk=='L').length;
+$('an_st').innerHTML=`<span style="background:#4f46e5">Tampil ${L.length} dari ${all.length}</span><span style="background:#06b6d4">Laki-laki ${l}</span><span style="background:#ec4899">Perempuan ${L.length-l}</span>`;
+$('an_tb').innerHTML=TB(['No','Nama','JK','Kelas','Catatan / Deskripsi',''],L.map((r,i)=>[i+1,esc(r.nama),r.jk,esc(r.kelas),esc(r.catatan),AC('Ekskul','Ekskul',r.id)]))};
+const stat=()=>{const c={H:0,I:0,S:0,A:0};document.querySelectorAll('#lt_ab input[type=radio]:checked').forEach(i=>{absSt[i.dataset.sid]=i.value;c[i.value]++});$('lt_st').innerHTML=Object.keys(c).map(x=>`<span style="background:${CLR[x]}">${LBL[x]}: ${c[x]}</span>`).join('')};
+const rAb=()=>{const L=ANG();$('lt_ab').innerHTML=L.length?TB(['No','Nama','Kelas','Kehadiran'],L.map((s,i)=>{const st=absSt[s.id]||'H';return[i+1,esc(s.nama),esc(s.kelas),'<span class="seg">'+['H','I','S','A'].map(x=>`<label><input type="radio" style="width:auto" name="ab_${s.id}" value="${x}" data-sid="${s.id}" ${x==st?'checked':''}> ${x}</label>`).join('')+'</span>']})):'<p style="color:#64748b;font-size:13px">Belum ada anggota untuk ekskul ini.</p>';stat()};
+const rLt=()=>{HS('lt_tb',['Tanggal','Materi','Kehadiran','Dokumentasi',''],EKJ('latihan').filter(r=>r.ekskul==cur_()).sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).map(r=>{const c={H:0,I:0,S:0,A:0};Object.values(pj(r.data,{})).forEach(v=>{if(c[v]!=null)c[v]++});
+return[r.tanggal,esc(r.materi),`H:${c.H} · I:${c.I} · S:${c.S} · A:${c.A}`,[r.foto1,r.foto2].filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" style="height:52px;border-radius:6px;margin-right:4px"></a>`).join('')||'-',AC('Ekskul','Ekskul',r.id)]}),'Cari tanggal atau materi latihan...')};
+const pv=i=>{$('lt_p'+i).innerHTML=foto[i-1]?`<img src="${esc(foto[i-1])}" style="max-width:100%;max-height:120px;border-radius:8px;border:1px solid #cbd5e1"><br><button type="button" class="b r s" data-rm="${i}">Hapus foto</button>`:'<small style="color:#64748b">Belum ada foto</small>'};
+if(eP){$('pl_ek').value=eP.ekskul;$('pl_nm').value=eP.nama;$('pl_ct').value=eP.ket;$('pl_cs').value=eP.catatan}
+if(eA){$('an_nm').value=eA.nama;$('an_jk').value=eA.jk||'L';$('an_kl').value=eA.kelas;$('an_cs').value=eA.catatan}
+if(eL){$('lt_d').value=eL.tanggal;$('lt_m').value=eL.materi;$('lt_c').value=eL.catatan}
+rEk();rPl();rAn();rAb();rLt();pv(1);pv(2);
+$('ek').onchange=()=>{EKS=cur_();absSt={};rAn();rAb();rLt()};
+['f_nm','f_kl','f_so'].forEach(i=>{$(i).oninput=rAn;$(i).onchange=rAn});
+$('lt_ab').onchange=stat;
+[1,2].forEach(i=>{$('lt_p'+i).onclick=e=>{if(e.target.dataset.rm){foto[i-1]='';$('lt_f'+i).value='';pv(i)}};
+$('lt_f'+i).onchange=()=>{const f=$('lt_f'+i).files[0];if(f)$('lt_p'+i).innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-width:100%;max-height:120px;border-radius:8px;border:1px solid #cbd5e1"><br><small style="color:#64748b">Foto baru (akan diunggah saat disimpan)</small>`}});
+['pl_cl','an_cl','lt_cl'].forEach(i=>{if($(i))$(i).onclick=()=>go('Ekskul')});
+$('pl_sv').onclick=async()=>{const e=$('pl_ek').value.trim(),n=$('pl_nm').value.trim();if(!e||!n)return toast('Isi Nama Ekskul dan Nama Pelatih');await sv('Ekskul',{id:eP?eP.id:'',jenis:'pelatih',ekskul:e,nama:n,ket:$('pl_ct').value.trim(),catatan:$('pl_cs').value.trim()});EKS=e;go('Ekskul')};
+$('an_sv').onclick=async()=>{const n=$('an_nm').value.trim();if(!cur_())return toast('Isi Data Pelatih / pilih ekskul terlebih dahulu');if(!n)return toast('Isi Nama Siswa');
+await sv('Ekskul',{id:eA?eA.id:'',jenis:'anggota',ekskul:cur_(),nama:n,jk:$('an_jk').value,kelas:$('an_kl').value.trim(),catatan:$('an_cs').value.trim()});
+eA=null;eP=null;['an_nm','an_kl','an_cs'].forEach(i=>$(i).value='');$('an_sv').textContent='💾 Simpan Anggota';rAn();rAb()};
+$('pb').onclick=()=>{const e=cur_();if(!e)return toast('Pilih ekskul terlebih dahulu');
+const PL=EKJ('pelatih').filter(r=>r.ekskul==e),AG=ANG(),LT=EKJ('latihan').filter(r=>r.ekskul==e&&inR(r)).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)),DD=LT.map(r=>pj(r.data,{})),lk=AG.filter(s=>s.jk=='L').length,
+cn=m=>{const c={H:0,I:0,S:0,A:0};Object.values(m).forEach(v=>{if(c[v]!=null)c[v]++});return c};
+let h=`<h3>Ekskul ${esc(e)}</h3><p style="text-align:center;margin:2px 0">Periode latihan: ${$('p1').value} s.d. ${$('p2').value}</p>`;
+h+='<h4>1. Data Pelatih</h4>'+TB(['Nama Pelatih','Kontak','Jadwal / Catatan'],PL.length?PL.map(r=>[esc(r.nama),esc(r.ket||'-'),esc(r.catatan||'-')]):[['-','-','-']]);
+h+=`<h4>2. Daftar Anggota (${AG.length} siswa: ${lk} laki-laki, ${AG.length-lk} perempuan)</h4>`+TB(['No','Nama','JK','Kelas','Catatan / Deskripsi'],AG.map((s,i)=>[i+1,esc(s.nama),s.jk,esc(s.kelas),esc(s.catatan||'-')]));
+h+=`<h4>3. Rekap Kehadiran Latihan (${LT.length} pertemuan)</h4>`+(LT.length?TB(['No','Nama','Kelas',...LT.map(r=>r.tanggal.slice(5)),'H','I','S','A','% Hadir'],AG.map((s,i)=>{const st=DD.map(d=>d[s.id]||''),c=cn(st),n=c.H+c.I+c.S+c.A;return[i+1,esc(s.nama),esc(s.kelas),...st,c.H,c.I,c.S,c.A,n?Math.round(c.H/n*100)+'%':'-']})):'<p>Belum ada latihan pada periode ini.</p>');
+h+='<h4>4. Jurnal Latihan</h4>'+TB(['No','Tanggal','Materi Latihan','Kehadiran','Catatan / Refleksi'],LT.length?LT.map((r,i)=>{const c=cn(pj(r.data,{}));return[i+1,r.tanggal,esc(r.materi),`H:${c.H} · I:${c.I} · S:${c.S} · A:${c.A}`,esc(r.catatan||'-')]}):[['-','-','-','-','-']]);
+const ph=LT.flatMap(r=>[r.foto1,r.foto2].filter(Boolean).map(u=>({u,c:r.tanggal+' — '+r.materi})));
+h+='<h4>5. Dokumentasi Kegiatan</h4>'+(ph.length?`<div style="display:flex;flex-wrap:wrap;gap:8px">${ph.map(p=>`<div style="width:48.5%;page-break-inside:avoid;border:1px solid #000;padding:4px"><img src="${esc(p.u)}" style="width:100%;height:230px;object-fit:contain"><div style="text-align:center;margin-top:3px">${esc(p.c)}</div></div>`).join('')}</div>`:'<p>Belum ada dokumentasi pada periode ini.</p>');
+prt('Laporan Pembina Ekskul',h,1,'Pembina Ekskul')};
+$('lt_sv').onclick=async()=>{if(!cur_())return toast('Isi Data Pelatih / pilih ekskul terlebih dahulu');if(!$('lt_m').value.trim())return toast('Isi Materi Latihan');
+const btn=$('lt_sv');btn.disabled=true;btn.textContent='⏳ Menyimpan...';
+try{for(let i=1;i<=2;i++){const f=$('lt_f'+i).files[0];if(f)foto[i-1]=await upImg(f)}
+const d={};ANG().forEach(s=>{d[s.id]=absSt[s.id]||'H'});
+await sv('Ekskul',{id:eL?eL.id:'',jenis:'latihan',ekskul:cur_(),tanggal:$('lt_d').value,materi:$('lt_m').value.trim(),catatan:$('lt_c').value.trim(),data:d,foto1:foto[0],foto2:foto[1]});go('Ekskul')}
+catch(e){toast('Gagal menyimpan: '+(e&&e.message||e));btn.disabled=false;btn.textContent='💾 Simpan Latihan'}}};
+
+/* ===== LINK PENTING ===== */
+function htmlPublicUrl(filePath){
+  if(!filePath||!sb)return '#';
+  const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(filePath);
+  return data ? data.publicUrl : '#';
+}
+P.Link=()=>{const E=take(),eid=E?E.id:'';let gbr=E?E.gambar||'':'';
+$('main').innerHTML=`<div class="card"><h3>Tambah Link / Aplikasi</h3><div class="g">${F('Judul','<input id="ln_j" placeholder="mis. Google Classroom 9A / Kuis Matematika">')}${F('Jenis','<select id="ln_t"><option value="link">Link Web</option><option value="html">Aplikasi HTML Offline (dari perangkat)</option></select>')}${F('Kategori (opsional)','<input id="ln_k" list="ln_kl" placeholder="mis. Pembelajaran"><datalist id="ln_kl"></datalist>')}</div>
+<div id="ln_uw">${F('Alamat Link (URL)','<input id="ln_u" placeholder="https://...">')}</div>
+<div id="ln_hw" style="display:none">${F('File Aplikasi HTML (.html) dari perangkat Anda','<input type="file" id="ln_h" accept=".html,.htm,text/html"><div id="ln_hn" style="font-size:12px;color:#0e7490;margin-top:4px"></div>')}<p style="font-size:12px;color:#64748b;margin:4px 0 0">File disimpan di Supabase Storage Anda dan dibuka dari aplikasi ini lewat tab baru. Paling cocok untuk file HTML mandiri (CSS, JavaScript, dan gambar sudah di dalam satu file). Maksimal 5 MB.</p></div>
+${F('Keterangan (opsional)','<input id="ln_c">')}<label style="margin-top:8px">Gambar / Logo (opsional) — jika gambar diklik, langsung membuka link atau aplikasi</label><input type="file" id="ln_f" accept="image/*"><div id="ln_p" style="margin:6px 0"></div><button class="b g2" id="ln_sv">${E?'💾 Update':'💾 Simpan'}</button>${E?'<button class="b o" id="ln_cl">Batal Edit</button>':''}</div>
+<div class="card"><h3>Kumpulan Link & Aplikasi</h3><div class="g">${F('Cari','<input id="ln_s" placeholder="Cari judul / keterangan...">')}${F('Kategori','<select id="ln_fk"></select>')}</div><div id="ln_g"></div></div>`;
+const L=()=>DB.Link||[],nu=u=>/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u,
+kat=()=>[...new Set(L().map(r=>r.kategori).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')),
+upLink=async f=>{const d=await imgC(f,600),r=await run('api_upload',f.name.replace(/[^\w.]+/g,'_'),'image/jpeg',d.split(',')[1]);return r.url},
+hr=r=>r.tipe=='html'?htmlPublicUrl(r.fileId):nu(r.url||'');
+const tt=()=>{const h=$('ln_t').value=='html';$('ln_uw').style.display=h?'none':'';$('ln_hw').style.display=h?'':'none'};
+const pv=()=>{$('ln_p').innerHTML=gbr?`<img src="${esc(gbr)}" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1"> <button type="button" class="b r s" id="ln_rm">Hapus gambar</button>`:'<small style="color:#64748b">Belum ada gambar</small>'};
+const rg=()=>{const q=$('ln_s').value.trim().toLowerCase(),fk=$('ln_fk').value;
+$('ln_fk').innerHTML=O([['','Semua kategori'],...kat()],fk);$('ln_kl').innerHTML=kat().map(k=>`<option value="${esc(k)}">`).join('');
+const R=L().filter(r=>(!q||((r.judul||'')+' '+(r.ket||'')).toLowerCase().includes(q))&&(!$('ln_fk').value||r.kategori==$('ln_fk').value)).sort((a,b)=>(a.kategori||'').localeCompare(b.kategori||'','id')||a.judul.localeCompare(b.judul,'id'));
+$('ln_g').innerHTML=R.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${R.map(r=>{const h=r.tipe=='html';return`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center;background:#f8fafc"><a href="${esc(hr(r))}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">${r.gambar?`<img src="${esc(r.gambar)}" alt="${esc(r.judul)}" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`:`<div style="height:110px;border-radius:10px;background:linear-gradient(135deg,#e0e7ff,#cffafe);display:flex;align-items:center;justify-content:center;font-size:36px">${h?'🧩':'🔗'}</div>`}<div style="font-weight:700;margin-top:6px;color:#4f46e5;word-break:break-word">${esc(r.judul)}</div>${h?'<div style="font-size:11px;color:#10b981;font-weight:700">APLIKASI HTML</div>':''}${r.kategori?`<div style="font-size:11px;color:#0e7490">${esc(r.kategori)}</div>`:''}${r.ket?`<div style="font-size:12px;color:#64748b">${esc(r.ket)}</div>`:''}</a><div style="margin-top:6px">${AC('Link','Link',r.id)}</div></div>`}).join('')}</div>`:'<p style="color:#64748b;font-size:13px">Belum ada link atau aplikasi yang sesuai.</p>'};
+if(E){$('ln_j').value=E.judul;$('ln_t').value=E.tipe=='html'?'html':'link';$('ln_u').value=E.url||'';$('ln_k').value=E.kategori;$('ln_c').value=E.ket;if(E.tipe=='html')$('ln_hn').textContent=E.fileName?'File saat ini: '+E.fileName+' (pilih file baru untuk mengganti)':''}
+tt();pv();rg();$('ln_t').onchange=tt;$('ln_s').oninput=rg;$('ln_fk').onchange=rg;
+$('ln_f').onchange=()=>{const f=$('ln_f').files[0];if(f)$('ln_p').innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1"> <small style="color:#64748b">Gambar baru (diunggah saat disimpan)</small>`};
+$('ln_p').onclick=e=>{if(e.target.id=='ln_rm'){gbr='';$('ln_f').value='';pv()}};
+if($('ln_cl'))$('ln_cl').onclick=()=>go('Link');
+$('ln_sv').onclick=async()=>{const t=$('ln_t').value,j=$('ln_j').value.trim(),u=$('ln_u').value.trim(),hf=$('ln_h').files[0];
+let fid=E&&E.tipe=='html'?E.fileId||'':'',fn=E&&E.tipe=='html'?E.fileName||'':'';
+if(!j)return toast('Isi Judul');if(t=='link'&&!u)return toast('Isi Alamat Link');if(t=='html'&&!hf&&!fid)return toast('Pilih file HTML dari perangkat Anda');if(hf&&hf.size>5*1024*1024)return toast('Ukuran file HTML maksimal 5 MB');
+const btn=$('ln_sv');btn.disabled=true;btn.textContent='⏳ Menyimpan...';
+try{if(t=='html'&&hf){const r=await run('api_uploadHtml',hf.name,await hf.text(),fid);fid=r.id;fn=hf.name}
+const f=$('ln_f').files[0];if(f)gbr=await upLink(f);
+await sv('Link',{id:eid,judul:j,tipe:t,url:t=='link'?nu(u):'',fileId:t=='html'?fid:'',fileName:t=='html'?fn:'',kategori:$('ln_k').value.trim(),gambar:gbr,ket:$('ln_c').value.trim()});go('Link')}
+catch(err){toast('Gagal menyimpan: '+(err&&err.message||err));btn.disabled=false;btn.textContent=E?'💾 Update':'💾 Simpan'}}};
+
+/* ===== BACKUP & HAPUS DATA ===== */
+P.Backup=()=>{
+  const I=DB.Identitas[0]||{};
+  const tahun=(I.tahun||'Tahun_Pelajaran').trim();
+  const sem=(I.semester||'Semester').trim();
+  const sekolah=(I.sekolah||'').trim();
+  const baseTitle=`Backup_Catatan_Guru_${tahun}_Semester_${sem}`.replace(/[^\w.-]+/g,'_');
+  const displayTitle=`Backup Catatan Guru — TP ${tahun} · Semester ${sem}`;
+
+  const TBL_LABELS={
+    Identitas:'Identitas Sekolah & Guru',
+    Kelas:'Data Kelas',
+    Siswa:'Data Siswa',
+    Absen:'Absen Kelas',
+    Nilai:'Nilai Mata Pelajaran',
+    KonfigNilai:'Pengaturan Template Nilai',
+    MateriTP:'Database Materi & TP',
+    Jurnal:'Jurnal Mengajar',
+    Catatan:'Catatan Khusus Siswa',
+    WaliKelas:'Guru Wali Kelas (Organisasi, Piket, Catatan)',
+    Pembina:'Guru Wali (Binaan, Jurnal, Nilai)',
+    Ekskul:'Pembina Ekskul (Pelatih, Anggota, Latihan)',
+    Link:'Link Penting & Aplikasi'
+  };
+  const ALL_KEYS=Object.keys(TBL_LABELS);
+  const totalAll=ALL_KEYS.reduce((a,k)=>a+(DB[k]||[]).length,0);
+
+  $('main').innerHTML=`
+  <div class="card">
+    <h3>💾 Backup & Restore Data</h3>
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px">
+      <div><b>Judul File Backup:</b> <span style="color:#4f46e5">${esc(displayTitle)}</span></div>
+      <div style="color:#475569;margin-top:2px">Nama File: <code>${esc(baseTitle)}.json</code> / <code>.xlsx</code> · Total seluruh rekaman saat ini: <b>${totalAll}</b> baris data</div>
+    </div>
+    <div class="st">
+      ${ALL_KEYS.map(k=>`<span style="background:${(DB[k]||[]).length?'#4f46e5':'#94a3b8'}">${k}: ${(DB[k]||[]).length}</span>`).join('')}
+    </div>
+    <div style="margin-top:8px">
+      <button class="b g2" id="bk_json">⬇️ Unduh Backup Lengkap (.JSON — Bisa Restore)</button>
+      <button class="b" id="bk_xlsx">📊 Unduh Backup Excel Multi-Sheet (.XLSX)</button>
+    </div>
+    <div style="border-top:1px solid #e2e8f0;margin-top:14px;padding-top:12px">
+      <h4 style="margin-top:0">♻️ Restore / Pulihkan Data dari File Backup (.JSON)</h4>
+      <p style="font-size:12px;color:#64748b;margin:0 0 8px">Memulihkan data dari file <code>.json</code> hasil backup sebelumnya (data dengan ID sama akan diperbarui, data baru akan ditambahkan).</p>
+      <div class="g">
+        ${F('Pilih File Backup (.json)','<input type="file" id="rs_file" accept=".json,application/json">')}
+      </div>
+      <button class="b o" id="rs_btn">⬆️ Pulihkan Data dari Backup</button>
+      <div id="rs_info" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top-color:#ef4444">
+    <h3 style="color:#dc2626">🗑️ Hapus Data dengan Filter</h3>
+    <p style="font-size:12px;color:#64748b;margin-top:0">Pilih kategori data dan filter yang ingin dihapus (misalnya pergantian semester/tahun pelajaran). Penghapusan wajib memasukkan kode verifikasi keamanan.</p>
+    <div class="g">
+      ${F('Target Data yang Dihapus','<select id="dl_tbl"><option value="ALL">⚠️ SEMUA DATA (Reset Seluruh Aplikasi)</option>'+ALL_KEYS.map(k=>`<option value="${k}">${esc(TBL_LABELS[k])} (${(DB[k]||[]).length})</option>`).join('')+'</select>')}
+      ${F('Filter Kelas (opsional)','<select id="dl_kls"></select>')}
+      ${F('Dari Tanggal (opsional)','<input type="date" id="dl_d1">')}
+      ${F('Sampai Tanggal (opsional)','<input type="date" id="dl_d2">')}
+    </div>
+    <div class="g" id="dl_subwrap" style="display:none">
+      ${F('Filter Jenis / Sub-Data','<select id="dl_sub"></select>')}
+      ${F('Kata Kunci Pencarian (opsional)','<input id="dl_kw" placeholder="Cari nama, mapel, materi, topik...">')}
+    </div>
+    <div id="dl_prev" style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px"></div>
+    <button class="b r" id="dl_open">🗑️ Lanjutkan Hapus Data Terpilih</button>
+
+    <div id="dl_auth" style="display:none;margin-top:12px;padding:14px;background:#fff1f2;border:2px solid #ef4444;border-radius:12px">
+      <div style="font-weight:700;color:#b91c1c;font-size:14px;margin-bottom:6px">🔐 Konfirmasi Keamanan Penghapusan Data</div>
+      <p style="font-size:13px;margin:0 0 8px;color:#7f1d1d">Anda akan menghapus <b id="dl_cnt_lbl">0</b> data secara permanen dari database. Untuk melanjutkan, masukkan kode verifikasi berikut: <span style="display:inline-block;background:#dc2626;color:#fff;font-weight:800;letter-spacing:2px;padding:2px 10px;border-radius:6px;font-size:14px">090090</span></p>
+      <div class="g" style="max-width:340px">
+        ${F('Masukkan Kode Verifikasi (090090)','<input type="text" id="dl_code" inputmode="numeric" maxlength="6" placeholder="Ketik 090090">')}
+      </div>
+      <button class="b r" id="dl_exec">⚠️ Konfirmasi & Hapus Permanen</button>
+      <button class="b" style="background:#64748b" id="dl_cancel">Batal</button>
+    </div>
+  </div>`;
+
+  /* --- 1. Handler Backup JSON --- */
+  $('bk_json').onclick=()=>{
+    const payload={
+      app:'CATATAN GURU',
+      judul:displayTitle,
+      sekolah,
+      tahunPelajaran:tahun,
+      semester:sem,
+      exportedAt:new Date().toISOString(),
+      tables:Object.fromEntries(ALL_KEYS.map(k=>[k,DB[k]||[]]))
+    };
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`${baseTitle}.json`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('File backup JSON berhasil diunduh ✔');
+  };
+
+  /* --- 2. Handler Backup Excel Multi-Sheet --- */
+  $('bk_xlsx').onclick=()=>{
+    if(!window.XLSX)return toast('Library Excel belum termuat, periksa koneksi internet');
+    const wb=XLSX.utils.book_new();
+    const infoSheet=XLSX.utils.aoa_to_sheet([
+      ['BACKUP DATA APLIKASI CATATAN GURU'],
+      ['Judul',displayTitle],
+      ['Sekolah',sekolah],
+      ['Tahun Pelajaran',tahun],
+      ['Semester',sem],
+      ['Guru',I.guru||''],
+      ['Waktu Backup',new Date().toLocaleString('id-ID')],
+      [],
+      ['Nama Tabel','Keterangan','Jumlah Data'],
+      ...ALL_KEYS.map(k=>[k,TBL_LABELS[k],(DB[k]||[]).length])
+    ]);
+    XLSX.utils.book_append_sheet(wb,infoSheet,'Info_Backup');
+    ALL_KEYS.forEach(k=>{
+      const rows=DB[k]||[];
+      const ws=rows.length?XLSX.utils.json_to_sheet(rows):XLSX.utils.aoa_to_sheet([['(Tidak ada data)']]);
+      XLSX.utils.book_append_sheet(wb,ws,k.slice(0,31));
+    });
+    XLSX.writeFile(wb,`${baseTitle}.xlsx`);
+    toast('File backup Excel berhasil diunduh ✔');
+  };
+
+  /* --- 3. Handler Restore JSON --- */
+  $('rs_btn').onclick=()=>{
+    const inp=$('rs_file');
+    if(!inp.files||!inp.files[0])return toast('Pilih file backup .json terlebih dahulu');
+    const reader=new FileReader();
+    reader.onload=async e=>{
+      try{
+        const parsed=JSON.parse(e.target.result);
+        const srcTables=parsed.tables||parsed;
+        const validKeys=ALL_KEYS.filter(k=>Array.isArray(srcTables[k])&&srcTables[k].length>0);
+        if(!validKeys.length)return toast('Format file backup tidak valid atau kosong');
+        const btn=$('rs_btn');btn.disabled=true;btn.textContent='⏳ Memulihkan data...';
+        let restoredRows=0;
+        for(const k of validKeys){
+          DB[k]=await run('api_saveMany',k,srcTables[k]);
+          restoredRows+=srcTables[k].length;
+        }
+        toast(`Berhasil memulihkan ${restoredRows} rekaman dari ${validKeys.length} tabel ✔`);
+        go('Backup');
+      }catch(err){
+        toast('Gagal memulihkan backup: '+(err&&err.message||err));
+        $('rs_btn').disabled=false;
+        $('rs_btn').textContent='⬆️ Pulihkan Data dari Backup';
+      }
+    };
+    reader.readAsText(inp.files[0]);
+  };
+
+  /* --- 4. Filter & Penghapusan Data --- */
+  const collectClasses=()=>{
+    const s=new Set(KL());
+    ['Siswa','Absen','Nilai','Grade','Jurnal','Catatan','WaliKelas','Pembina','Ekskul'].forEach(k=>{
+      (DB[k]||[]).forEach(r=>{if(r.kelas)s.add(r.kelas)});
+    });
+    return [...s].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+  };
+  $('dl_kls').innerHTML=O([['','Semua Kelas'],...collectClasses().map(k=>[k,`Kelas ${k}`])]);
+
+  const SUB_OPTS={
+    Nilai:[['','Semua Jenis Nilai'],['T','Tugas (T)'],['PH','Penilaian Harian (PH)'],['RP','Remedial/Pengayaan (RP)'],['PTS','PTS'],['PAS','PAS']],
+    WaliKelas:[['','Semua Data Wali Kelas'],['setup','Data Organisasi, Piket & Ekskul'],['catatan','Catatan Khusus Kelas']],
+    Pembina:[['','Semua Data Guru Wali'],['binaan','Data Siswa Bimbingan'],['jurnal','Jurnal Pertemuan'],['nilai','Perkembangan Nilai']],
+    Ekskul:[['','Semua Data Ekskul'],['pelatih','Data Pelatih'],['anggota','Data Anggota'],['latihan','Jurnal & Absensi Latihan']],
+    Link:[['','Semua Jenis Link'],['link','Link Web'],['html','Aplikasi HTML Offline']]
+  };
+
+  const syncSubOpts=()=>{
+    const tbl=$('dl_tbl').value;
+    if(tbl==='ALL'){
+      $('dl_subwrap').style.display='none';
+      $('dl_sub').innerHTML='<option value="">-</option>';
+      $('dl_kw').value='';
+    }else{
+      $('dl_subwrap').style.display='';
+      const opts=SUB_OPTS[tbl]||[['','Semua Sub-Data']];
+      $('dl_sub').innerHTML=O(opts);
+      $('dl_sub').disabled=!SUB_OPTS[tbl];
+    }
+  };
+
+  const getFilteredTargets=()=>{
+    const tbl=$('dl_tbl').value;
+    const kls=$('dl_kls').value;
+    const d1=$('dl_d1').value;
+    const d2=$('dl_d2').value;
+    const sub=$('dl_sub').value;
+    const kw=$('dl_kw').value.trim().toLowerCase();
+    const targetKeys=tbl==='ALL'?ALL_KEYS:[tbl];
+    const result={};
+    let total=0;
+
+    targetKeys.forEach(k=>{
+      let rows=(DB[k]||[]).slice();
+      if(kls){
+        if(k==='KonfigNilai')rows=rows.filter(r=>kls.startsWith(r.jenjang));
+        else if(k==='MateriTP')rows=rows.filter(r=>kls.startsWith(r.jenjang));
+        else if(['Identitas','Link'].includes(k))rows=[];
+        else rows=rows.filter(r=>r.kelas===kls);
+      }
+      if(d1||d2){
+        if(['Absen','Grade','Jurnal','Catatan','WaliKelas','Pembina','Ekskul'].includes(k)){
+          rows=rows.filter(r=>{
+            if(!r.tanggal)return false;
+            if(d1&&r.tanggal<d1)return false;
+            if(d2&&r.tanggal>d2)return false;
+            return true;
+          });
+        }else{
+          rows=[];
+        }
+      }
+      if(tbl!=='ALL'&&sub){
+        if(k==='WaliKelas'){
+          const isS=r=>r.jenis=='setup'||(!r.jenis&&r.organisator&&r.organisator!='{}');
+          rows=rows.filter(r=>sub==='setup'?isS(r):!isS(r));
+        }else if(k==='Link'){
+          rows=rows.filter(r=>(r.tipe||'link')===sub);
+        }else{
+          rows=rows.filter(r=>r.jenis===sub);
+        }
+      }
+      if(tbl!=='ALL'&&kw){
+        rows=rows.filter(r=>Object.values(r).some(v=>String(v||'').toLowerCase().includes(kw)));
+      }
+      if(rows.length){
+        result[k]=rows;
+        total+=rows.length;
+      }
+    });
+    return{result,total};
+  };
+
+  const updateDelPreview=()=>{
+    const{result,total}=getFilteredTargets();
+    const entries=Object.entries(result);
+    if(!total){
+      $('dl_prev').innerHTML='<span style="color:#64748b">Tidak ada data yang cocok dengan filter saat ini (0 rekaman).</span>';
+      $('dl_open').disabled=true;
+      $('dl_auth').style.display='none';
+    }else{
+      $('dl_open').disabled=false;
+      $('dl_prev').innerHTML=`<b>Data yang akan dihapus: ${total} rekaman</b><br><small style="color:#7f1d1d">${entries.map(([k,rows])=>`${TBL_LABELS[k]}: <b>${rows.length}</b>`).join(' · ')}</small>`;
+      $('dl_cnt_lbl').textContent=`${total} rekaman`;
+    }
+  };
+
+  syncSubOpts();
+  updateDelPreview();
+
+  $('dl_tbl').onchange=()=>{syncSubOpts();$('dl_auth').style.display='none';updateDelPreview()};
+  ['dl_kls','dl_d1','dl_d2','dl_sub'].forEach(id=>$(id).onchange=()=>{$('dl_auth').style.display='none';updateDelPreview()});
+  $('dl_kw').oninput=()=>{$('dl_auth').style.display='none';updateDelPreview()};
+
+  $('dl_open').onclick=()=>{
+    const{total}=getFilteredTargets();
+    if(!total)return toast('Tidak ada data yang dipilih untuk dihapus');
+    $('dl_code').value='';
+    $('dl_auth').style.display='block';
+    $('dl_code').focus();
+  };
+
+  $('dl_cancel').onclick=()=>{
+    $('dl_auth').style.display='none';
+    $('dl_code').value='';
+  };
+
+  $('dl_exec').onclick=async()=>{
+    const code=$('dl_code').value.trim();
+    if(code!=='090090'){
+      toast('Kode verifikasi salah! Ketik 090090 untuk menghapus data.');
+      $('dl_code').focus();
+      return;
+    }
+    const{result,total}=getFilteredTargets();
+    if(!total)return toast('Tidak ada data untuk dihapus');
+    const btn=$('dl_exec');
+    btn.disabled=true;
+    btn.textContent='⏳ Menghapus data...';
+    try{
+      for(const[k,rows]of Object.entries(result)){
+        DB[k]=await run('api_delMany',k,rows.map(r=>r.id));
+      }
+      toast(`Berhasil menghapus ${total} rekaman data ✔`);
+      go('Backup');
+    }catch(err){
+      toast('Gagal menghapus data: '+(err&&err.message||err));
+      btn.disabled=false;
+      btn.textContent='⚠️ Konfirmasi & Hapus Permanen';
+    }
+  };
+};
+
+run('api_all').then(d=>{DB=d;go(DB.Identitas.length?'Kelas':'Identitas')}).catch(e=>{$('main').innerHTML='<div class="card"><b>Data gagal dimuat dari Supabase.</b><br>'+esc(e&&e.message)+'<br><br>Pastikan skrip SQL sudah dijalankan di Supabase dan <code>SUPABASE_URL</code> serta <code>SUPABASE_ANON_KEY</code> sudah diisi dengan benar di file ini.</div>'});
+</script></body></html>
