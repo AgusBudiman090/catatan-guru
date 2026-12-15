@@ -39,150 +39,193 @@ header{padding:8px 16px;display:flex;align-items:center;gap:8px}header svg{flex-
 #burger{display:none;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
 #nbk{display:none}
 @media(max-width:760px){#burger{display:block}nav{display:none;position:fixed;top:46px;left:0;bottom:0;width:78%;max-width:300px;min-height:0;overflow-y:auto;flex-direction:column;z-index:20;padding:10px;box-shadow:4px 0 16px #0004}nav.open{display:flex}nav button{width:100%;white-space:normal;font-size:15px;padding:12px}#nbk.open{display:block;position:fixed;inset:46px 0 0 0;background:#0005;z-index:15}}
+#pin_lock{position:fixed;inset:0;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 45%,#0e7490 100%);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.pin-box{background:#fff;border-radius:20px;padding:26px 22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 45px #0005}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:16px 0 10px}
+.pin-dots span{width:15px;height:15px;border-radius:50%;border:2px solid #94a3b8;transition:.15s}
+.pin-dots span.on{background:var(--p);border-color:var(--p);transform:scale(1.12)}
+.pin-dots.err span{border-color:var(--r);background:#fee2e2}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pin-pad button{border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;font-size:20px;font-weight:700;padding:13px 0;border-radius:12px;cursor:pointer;transition:.12s;user-select:none}
+.pin-pad button:hover{background:#e0e7ff;border-color:var(--p);color:var(--p)}
+.pin-pad button:active{transform:scale(.95)}
+.pin-pad button.fn{font-size:14px;background:#f1f5f9;color:#475569}
+#lock_btn{margin-left:auto;background:#ffffff24;border:1px solid #ffffff44;color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+#lock_btn:hover{background:#ffffff38}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><button id="burger" onclick="tgNav()" aria-label="Menu">☰</button><svg viewBox="0 0 32 32" width="30" height="30" aria-label="Logo Catatan Guru"><rect x="4" y="3" width="17" height="24" rx="2.5" fill="#fff"/><path d="M8 10h9M8 14h9M8 18h6" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(40 22 18)"><rect x="19.5" y="6" width="5" height="17" rx="1" fill="#f59e0b"/><rect x="19.5" y="6" width="5" height="3" fill="#ef4444"/><path d="M19.5 23h5l-2.5 5z" fill="#fde68a"/><path d="M21.2 26.2h1.6L22 28z" fill="#334155"/></g></svg><span>CATATAN GURU</span></header>
+<div id="pin_lock">
+  <div class="pin-box">
+    <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--t));display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px">🔒</div>
+    <div style="font-weight:700;font-size:18px;color:#1e293b">CATATAN GURU</div>
+    <div id="pin_sub" style="font-size:13px;color:#64748b;margin-top:3px">Masukkan PIN Pribadi (6 digit)</div>
+    <div class="pin-dots" id="pin_dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="pin_msg" style="font-size:12px;color:var(--r);min-height:18px;font-weight:600"></div>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:12px;color:#475569;cursor:pointer;margin-top:2px">
+      <input type="checkbox" id="pin_rem" style="width:auto" checked> Ingat perangkat ini
+    </label>
+    <div class="pin-pad" id="pin_pad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" class="fn" data-k="C">Hapus</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="B">⌫</button>
+    </div>
+  </div>
+</div>
+<header><button id="burger" onclick="tgNav()" aria-label="Menu">☰</button><svg viewBox="0 0 32 32" width="30" height="30" aria-label="Logo Catatan Guru"><rect x="4" y="3" width="17" height="24" rx="2.5" fill="#fff"/><path d="M8 10h9M8 14h9M8 18h6" stroke="#4f46e5" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(40 22 18)"><rect x="19.5" y="6" width="5" height="17" rx="1" fill="#f59e0b"/><rect x="19.5" y="6" width="5" height="3" fill="#ef4444"/><path d="M19.5 23h5l-2.5 5z" fill="#fde68a"/><path d="M21.2 26.2h1.6L22 28z" fill="#334155"/></g></svg><span>CATATAN GURU</span><button id="lock_btn" type="button" onclick="lockApp()" title="Kunci Aplikasi">🔒 Kunci</button></header>
 <div class="wrap"><nav id="nav"></nav><main id="main"><div class="card">Memuat data dari Supabase…</div></main></div>
 <div id="toast"></div><div id="nbk" onclick="tgNav(false)"></div>
 <script>
 /* =========================================================================
-   KONFIGURASI SUPABASE
+   KONFIGURASI PIN PRIBADI & SUPABASE
    ========================================================================= */
+const APP_PIN = '090090';
 const SUPABASE_URL = 'https://jghloekbchmqqfbdrbzo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_MRFl_p6UPpOwa0mXhiub-w_w41QKogB';
-const BUCKET_NAME = 'catatan-guru-files';
+const STORAGE_BUCKET = 'catatan-guru-files';
 
-const TABLES = ['Identitas','Grade','Kelas','Siswa','Absen','Nilai','KonfigNilai','MateriTP','Jurnal','Catatan','WaliKelas','Ekskul','Link','Pembina'];
-const sb = (SUPABASE_URL.startsWith('http') && window.supabase)
+const TABLES = {
+  Identitas: ['id', 'sekolah', 'tahun', 'semester', 'guru'],
+  Grade: ['id', 'kelas', 'tanggal', 'aspek', 'topik', 'mapel', 'ket', 'data'],
+  Kelas: ['id', 'kelas'],
+  Siswa: ['id', 'kelas', 'nama', 'jk'],
+  Absen: ['id', 'tanggal', 'kelas', 'siswaId', 'nama', 'status', 'ket'],
+  Nilai: ['id', 'kelas', 'jenis', 'kode', 'bab', 'persen', 'data', 'mapel', 'kodeMapel'],
+  KonfigNilai: ['id', 'jenjang', 'mapel', 'kodeMapel', 'persen', 'materi', 'pts', 'pas'],
+  MateriTP: ['id', 'jenjang', 'materi', 'kodeTP', 'tp'],
+  Jurnal: ['id', 'tanggal', 'kelas', 'dari', 'sampai', 'materi', 'tp', 'kegiatan', 'refleksi', 'ket'],
+  Catatan: ['id', 'tanggal', 'kelas', 'siswa', 'catatan', 'ket'],
+  WaliKelas: ['id', 'kelas', 'tanggal', 'organisator', 'piket', 'ekskul', 'catatan', 'siswa', 'jenis'],
+  Ekskul: ['id', 'jenis', 'ekskul', 'nama', 'jk', 'kelas', 'catatan', 'tanggal', 'materi', 'data', 'ket', 'foto1', 'foto2'],
+  Link: ['id', 'judul', 'url', 'kategori', 'gambar', 'ket', 'tipe', 'fileId', 'fileName'],
+  Pembina: ['id', 'kelas', 'siswaId', 'nama', 'ekskul', 'catatan', 'tanggal', 'jenis', 'ket', 'jk']
+};
+
+const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
-const strObj = o => {
+const genId = () => (crypto && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+const normRow = (k, o) => {
   const r = {};
-  for (const k in o) r[k] = (o[k] !== null && typeof o[k] === 'object') ? JSON.stringify(o[k]) : (o[k] == null ? '' : String(o[k]));
+  (TABLES[k] || Object.keys(o)).forEach(c => {
+    const v = o[c];
+    r[c] = (v !== null && typeof v === 'object') ? JSON.stringify(v) : (v == null ? '' : String(v));
+  });
   return r;
 };
-const b64ToBlob = (b64, mime) => {
-  const bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
-  for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
-  return new Blob([arr], { type: mime });
-};
 
-/* Adapter Backend Pengganti google.script.run -> Supabase */
-const fmtErr = (ctx, e) => `${ctx}: ${e.message}${e.details ? ' (' + e.details + ')' : ''}${e.hint ? ' — ' + e.hint : ''}`;
+async function fetchTable(k) {
+  if (!sb) throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di index.html');
+  const { data, error } = await sb.from(k).select('*');
+  if (error) throw new Error(`Tabel ${k}: ${error.message}`);
+  return (data || []).map(row => normRow(k, row));
+}
+
 const BACKEND = {
-  async fetchTable(k) {
-    const { data, error } = await sb.from(k).select('*');
-    if (error) throw new Error(fmtErr(`Baca ${k}`, error));
-    return (data || []).map(strObj);
-  },
   async api_all() {
-    if (!sb) throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi di dalam file index.html.');
-    const entries = await Promise.all(TABLES.map(async k => [k, await this.fetchTable(k)]));
-    return Object.fromEntries(entries);
+    const out = {};
+    const keys = Object.keys(TABLES);
+    const results = await Promise.all(keys.map(k => fetchTable(k)));
+    keys.forEach((k, idx) => out[k] = results[idx]);
+    return out;
   },
   async api_save(k, o) {
-    const row = strObj(o);
-    if (!row.id) row.id = uid();
+    const row = normRow(k, o);
+    if (!row.id) row.id = genId();
     const { error } = await sb.from(k).upsert(row, { onConflict: 'id' });
-    if (error) throw new Error(fmtErr(`Simpan ${k}`, error));
-    return await this.fetchTable(k);
+    if (error) throw new Error(`Simpan ${k}: ${error.message}`);
+    return await fetchTable(k);
   },
   async api_del(k, id) {
     const { error } = await sb.from(k).delete().eq('id', String(id));
-    if (error) throw new Error(fmtErr(`Hapus ${k}`, error));
-    return await this.fetchTable(k);
+    if (error) throw new Error(`Hapus ${k}: ${error.message}`);
+    return await fetchTable(k);
+  },
+  async api_delMany(k, ids) {
+    if (!ids || !ids.length) return await fetchTable(k);
+    const chunk = 200;
+    for (let i = 0; i < ids.length; i += chunk) {
+      const part = ids.slice(i, i + chunk).map(String);
+      const { error } = await sb.from(k).delete().in('id', part);
+      if (error) throw new Error(`Hapus massal ${k}: ${error.message}`);
+    }
+    return await fetchTable(k);
   },
   async api_bulk(k, list) {
-    if (list && list.length) {
-      const rows = list.map(o => {
-        const r = strObj(o);
-        if (!r.id) r.id = uid();
-        return r;
-      });
-      const { error } = await sb.from(k).insert(rows);
-      if (error) throw new Error(fmtErr(`Simpan massal ${k}`, error));
-    }
-    return await this.fetchTable(k);
+    if (!list || !list.length) return await fetchTable(k);
+    const rows = list.map(o => {
+      const r = normRow(k, o);
+      r.id = genId();
+      return r;
+    });
+    const { error } = await sb.from(k).insert(rows);
+    if (error) throw new Error(`Bulk ${k}: ${error.message}`);
+    return await fetchTable(k);
   },
   async api_saveMany(k, list) {
-    if (list && list.length) {
-      const rows = list.map(o => {
-        const r = strObj(o);
-        if (!r.id) r.id = uid();
-        return r;
-      });
-      const { error } = await sb.from(k).upsert(rows, { onConflict: 'id' });
-      if (error) throw new Error(fmtErr(`Simpan banyak ${k}`, error));
-    }
-    return await this.fetchTable(k);
+    if (!list || !list.length) return await fetchTable(k);
+    const rows = list.map(o => {
+      const r = normRow(k, o);
+      if (!r.id) r.id = genId();
+      return r;
+    });
+    const { error } = await sb.from(k).upsert(rows, { onConflict: 'id' });
+    if (error) throw new Error(`SaveMany ${k}: ${error.message}`);
+    return await fetchTable(k);
+  },
+  async api_saveAbsenRange(kelas, dates, list) {
+    if (!dates || !dates.length) return await fetchTable('Absen');
+    const { error: delErr } = await sb.from('Absen').delete().eq('kelas', kelas).in('tanggal', dates);
+    if (delErr) throw new Error(`Reset Absen Range: ${delErr.message}`);
+    const baru = [];
+    dates.forEach(d => list.forEach(x => baru.push({
+      tanggal: d, kelas, siswaId: x.siswaId, nama: x.nama, status: x.status, ket: ''
+    })));
+    return await this.api_bulk('Absen', baru);
   },
   async api_saveAbsen(tgl, kelas, list) {
     const { error: delErr } = await sb.from('Absen').delete().eq('tanggal', tgl).eq('kelas', kelas);
-    if (delErr) throw new Error(fmtErr('Hapus Absen lama', delErr));
-    if (list && list.length) {
-      const rows = list.map(x => strObj({
-        id: uid(), tanggal: tgl, kelas: kelas,
-        siswaId: x.siswaId, nama: x.nama, status: x.status, ket: x.ket || ''
-      }));
-      const { error: insErr } = await sb.from('Absen').insert(rows);
-      if (insErr) throw new Error(fmtErr('Simpan Absen', insErr));
-    }
-    return await this.fetchTable('Absen');
-  },
-  async api_saveAbsenRange(kelas, dates, list) {
-    if (dates && dates.length) {
-      const { error: delErr } = await sb.from('Absen').delete().eq('kelas', kelas).in('tanggal', dates);
-      if (delErr) throw new Error(delErr.message);
-      const rows = [];
-      dates.forEach(d => list.forEach(x => rows.push(strObj({
-        id: uid(), tanggal: d, kelas: kelas,
-        siswaId: x.siswaId, nama: x.nama, status: x.status, ket: ''
-      }))));
-      if (rows.length) {
-        const { error: insErr } = await sb.from('Absen').insert(rows);
-        if (insErr) throw new Error(insErr.message);
-      }
-    }
-    return await this.fetchTable('Absen');
+    if (delErr) throw new Error(`Reset Absen: ${delErr.message}`);
+    if (!list || !list.length) return await fetchTable('Absen');
+    return await this.api_bulk('Absen', list.map(x => ({
+      tanggal: tgl, kelas, siswaId: x.siswaId, nama: x.nama, status: x.status, ket: x.ket || ''
+    })));
   },
   async api_upload(name, mime, b64) {
-    const path = `dokumentasi/${Date.now()}_${name}`;
-    const blob = b64ToBlob(b64, mime || 'image/jpeg');
-    const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: mime || 'image/jpeg' });
+    const path = `dokumentasi/${Date.now()}_${name.replace(/[^\w.]+/g, '_')}`;
+    const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, {
       contentType: mime || 'image/jpeg', upsert: true
     });
-    if (error) throw new Error(error.message);
-    const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(path);
+    if (error) throw new Error(`Upload foto: ${error.message}`);
+    const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
     return { id: path, url: data.publicUrl };
   },
   async api_uploadHtml(name, text, oldPath) {
     if (oldPath) {
-      try { await sb.storage.from(BUCKET_NAME).remove([oldPath]); } catch (e) {}
+      try { await sb.storage.from(STORAGE_BUCKET).remove([oldPath]); } catch (e) {}
     }
-    const cleanName = name.replace(/[^\w.-]+/g, '_');
-    const path = `apps/${Date.now()}_${cleanName}`;
     const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
-    const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
-      contentType: 'text/html', upsert: true
+    const path = `apps/${Date.now()}_${name.replace(/[^\w.]+/g, '_')}`;
+    const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, {
+      contentType: 'text/html;charset=utf-8', upsert: true
     });
-    if (error) throw new Error(error.message);
-    return { id: path };
+    if (error) throw new Error(`Upload HTML: ${error.message}`);
+    const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+    return { id: path, url: data.publicUrl };
   },
-  async api_delMany(k, ids) {
-    if (ids && ids.length) {
-      const strIds = ids.map(String);
-      for (let i = 0; i < strIds.length; i += 200) {
-        const chunk = strIds.slice(i, i + 200);
-        const { error } = await sb.from(k).delete().in('id', chunk);
-        if (error) throw new Error(fmtErr(`Hapus massal ${k}`, error));
-      }
-    }
-    return await this.fetchTable(k);
+  async api_appUrl() {
+    return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/`;
   }
 };
 
@@ -190,11 +233,11 @@ let DB={},cur='Kelas',EDIT=null,LK='';
 const $=i=>document.getElementById(i),
 esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 pj=(s,d=[])=>{try{return JSON.parse(s)||d}catch(e){return d}},
-run=(f,...a)=>BACKEND[f](...a).catch(e=>{toast('Gagal: '+e.message,7000);throw e}),
+run=async(f,...a)=>{try{return await BACKEND[f](...a)}catch(e){toast('Gagal: '+(e&&e.message||e),7000);throw e}},
 today=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10),
 O=(a,sel)=>a.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${v==sel?'selected':''}>${esc(l)}</option>`}).join(''),
-KL=()=>DB.Kelas.map(k=>k.kelas).sort((a,b)=>a.localeCompare(b,'id',{numeric:true})),
-SIS=k=>DB.Siswa.filter(s=>s.kelas==k).sort((a,b)=>a.nama.localeCompare(b.nama,'id')),
+KL=()=>DB.Kelas.map(k=>k.kelas).sort((a,b)=>a.localeCompare(b)),
+SIS=k=>DB.Siswa.filter(s=>s.kelas==k).sort((a,b)=>a.nama.localeCompare(b.nama)),
 F=(l,h)=>`<div><label>${l}</label>${h}</div>`,
 KS=(id,sel)=>`<select id="${id}">${O(KL(),sel||LK)}</select>`,
 RG=()=>`<div class="g">${F('Dari tanggal','<input type="date" id="p1" value="'+today().slice(0,8)+'01">')}${F('Sampai tanggal','<input type="date" id="p2" value="'+today()+'">')}</div><button class="b" id="pb">🖨️ Pratinjau Cetak A4</button>`,
@@ -258,12 +301,11 @@ function HS(id,h,rows,ph='Cari riwayat input...'){
   inp.onblur=()=>setTimeout(()=>sug.style.display='none',150);
   renderTbl();
 }
-let _toastTmr=null;
-function toast(m,ms=2800){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(_toastTmr);_toastTmr=setTimeout(()=>t.style.display='none',ms)}
+let _toastTmr;
+function toast(m,ms=2600){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(_toastTmr);_toastTmr=setTimeout(()=>t.style.display='none',ms)}
 async function sv(k,o){DB[k]=await run('api_save',k,o);toast('Tersimpan ✔')}
-async function dl(k,id){DB[k]=await run('api_del',k,id);toast('Terhapus ✔');go(cur)}
+async function dl(k,id){if(!confirm('Hapus data ini?'))return;DB[k]=await run('api_del',k,id);toast('Terhapus');go(cur)}
 function ed(p,k,id){EDIT=DB[k].find(x=>x.id==id);go(p);scrollTo(0,0)}
-/* Pindahkan baris judul kolom (semua sel <th>) ke <thead> agar otomatis berulang di setiap halaman cetak */
 function fixT(h){const d=new DOMParser().parseFromString('<body>'+h+'</body>','text/html');d.querySelectorAll('table').forEach(t=>{if(t.tHead)return;const hd=[];for(const r of t.rows){if([...r.cells].every(c=>c.tagName=='TH'))hd.push(r);else break}if(hd.length){const th=t.createTHead();hd.forEach(r=>th.appendChild(r))}});return d.body.innerHTML}
 function prt(title,body,land,sign='Guru Mata Pelajaran'){const I=DB.Identitas[0]||{};const w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser');return}
 body=fixT(body);
@@ -276,9 +318,12 @@ function go(p){tgNav(false);cur=p;$('nav').innerHTML=M.map(m=>`<button class="${
 
 /* ===== IDENTITAS ===== */
 P.Identitas=()=>{const I=DB.Identitas[0]||{};
-$('main').innerHTML=`<div class="card"><h3>Identitas</h3><div class="g">${F('Nama Sekolah','<input id="sk">')}${F('Tahun Pelajaran (mis. 2026/2027)','<input id="th">')}${F('Semester','<select id="sm">'+O(['Ganjil','Genap'],I.semester)+'</select>')}${F('Nama Guru','<input id="gr">')}</div><button class="b g2" id="sv">💾 Simpan</button><p style="font-size:12px;color:#64748b">Identitas ini otomatis tampil pada semua hasil cetak.</p></div>`;
+$('main').innerHTML=`<div class="card"><h3>Identitas</h3><div class="g">${F('Nama Sekolah','<input id="sk">')}${F('Tahun Pelajaran (mis. 2026/2027)','<input id="th">')}${F('Semester','<select id="sm">'+O(['Ganjil','Genap'],I.semester)+'</select>')}${F('Nama Guru','<input id="gr">')}</div><button class="b g2" id="sv">💾 Simpan</button><p style="font-size:12px;color:#64748b">Identitas ini otomatis tampil pada semua hasil cetak dan judul file backup.</p></div>
+<div class="card"><h3>🔐 Ubah PIN Kunci Aplikasi (Perangkat Ini)</h3><div class="g">${F('PIN Baru (6 digit angka)','<input type="password" id="npin" inputmode="numeric" maxlength="6" placeholder="Misal: 123456">')}${F('Ulangi PIN Baru','<input type="password" id="npin2" inputmode="numeric" maxlength="6" placeholder="Ketik ulang 6 digit PIN">')}</div><button class="b o" id="sv_pin">🔑 Simpan PIN Baru</button><button class="b" style="background:#64748b" id="rs_pin">Reset ke PIN Default</button><p style="font-size:12px;color:#64748b;margin-bottom:0">PIN default bawaan file adalah <b>${esc(APP_PIN)}</b>. Anda juga dapat mengubah variabel <code>APP_PIN</code> di dalam file <code>index.html</code>.</p></div>`;
 $('sk').value=I.sekolah||'';$('th').value=I.tahun||'';$('gr').value=I.guru||'';
-$('sv').onclick=async()=>{await sv('Identitas',{id:I.id||'1',sekolah:$('sk').value.trim(),tahun:$('th').value.trim(),semester:$('sm').value,guru:$('gr').value.trim()});go('Identitas')}};
+$('sv').onclick=async()=>{await sv('Identitas',{id:I.id||'1',sekolah:$('sk').value.trim(),tahun:$('th').value.trim(),semester:$('sm').value,guru:$('gr').value.trim()});go('Identitas')};
+$('sv_pin').onclick=()=>{const p1=$('npin').value.trim(),p2=$('npin2').value.trim();if(!/^\d{6}$/.test(p1))return toast('PIN harus terdiri dari 6 digit angka');if(p1!==p2)return toast('Konfirmasi PIN tidak cocok');try{localStorage.setItem('cg_custom_pin',p1)}catch(e){}toast('PIN pribadi berhasil diperbarui ✔');$('npin').value='';$('npin2').value=''};
+$('rs_pin').onclick=()=>{try{localStorage.removeItem('cg_custom_pin')}catch(e){}toast('PIN dikembalikan ke default ('+APP_PIN+')')}};
 
 /* ===== DATA KELAS ===== */
 P.Kelas=()=>{const JJ=new Set(),R=new Set();
@@ -654,7 +699,6 @@ $('u_btn').onclick=()=>{const inp=$('u_file');if(!inp.files||!inp.files[0])retur
   reader.readAsArrayBuffer(inp.files[0]);
 };
 
-/* --- Input Manual, Riwayat & Rekap --- */
 const kd=sel=>{const j=$('j').value;$('kd').innerHTML=(j=='PTS'||j=='PAS')?F('Ada '+j+'?','<label><input type="checkbox" id="ada" style="width:auto" checked> Ada</label>'):F('Kode Nilai','<select id="kode">'+O(Array.from({length:10},(_,i)=>j+(i+1)),sel)+'</select>');$('tb').style.display=''};
 const sc=(d={})=>{$('tb').innerHTML=TB(['No','Nama','Nilai'],SIS($('k').value).map((s,i)=>[i+1,esc(s.nama),`<input type="number" min=0 max=100 style="width:90px" data-id="${s.id}" value="${d[s.id]??''}">`]))};
 $('mp').value=src.mapel||'';$('km').value=src.kodeMapel||'';
@@ -1284,328 +1328,255 @@ await sv('Ekskul',{id:eL?eL.id:'',jenis:'latihan',ekskul:cur_(),tanggal:$('lt_d'
 catch(e){toast('Gagal menyimpan: '+(e&&e.message||e));btn.disabled=false;btn.textContent='💾 Simpan Latihan'}}};
 
 /* ===== LINK PENTING ===== */
-function htmlPublicUrl(filePath){
-  if(!filePath||!sb)return '#';
-  const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(filePath);
-  return data ? data.publicUrl : '#';
-}
+let APPURL='';
+function lnk(ev,id){const r=(DB.Link||[]).find(x=>x.id==id);if(!r||r.tipe!='html')return true;
+if(!r.fileId){ev.preventDefault();toast('File aplikasi tidak ditemukan');return false}return true}
 P.Link=()=>{const E=take(),eid=E?E.id:'';let gbr=E?E.gambar||'':'';
 $('main').innerHTML=`<div class="card"><h3>Tambah Link / Aplikasi</h3><div class="g">${F('Judul','<input id="ln_j" placeholder="mis. Google Classroom 9A / Kuis Matematika">')}${F('Jenis','<select id="ln_t"><option value="link">Link Web</option><option value="html">Aplikasi HTML Offline (dari perangkat)</option></select>')}${F('Kategori (opsional)','<input id="ln_k" list="ln_kl" placeholder="mis. Pembelajaran"><datalist id="ln_kl"></datalist>')}</div>
 <div id="ln_uw">${F('Alamat Link (URL)','<input id="ln_u" placeholder="https://...">')}</div>
-<div id="ln_hw" style="display:none">${F('File Aplikasi HTML (.html) dari perangkat Anda','<input type="file" id="ln_h" accept=".html,.htm,text/html"><div id="ln_hn" style="font-size:12px;color:#0e7490;margin-top:4px"></div>')}<p style="font-size:12px;color:#64748b;margin:4px 0 0">File disimpan di Supabase Storage Anda dan dibuka dari aplikasi ini lewat tab baru. Paling cocok untuk file HTML mandiri (CSS, JavaScript, dan gambar sudah di dalam satu file). Maksimal 5 MB.</p></div>
+<div id="ln_hw" style="display:none">${F('File Aplikasi HTML (.html) dari perangkat Anda','<input type="file" id="ln_h" accept=".html,.htm,text/html"><div id="ln_hn" style="font-size:12px;color:#0e7490;margin-top:4px"></div>')}<p style="font-size:12px;color:#64748b;margin:4px 0 0">File disimpan di Supabase Storage dan dibuka dari aplikasi ini lewat tab baru. Paling cocok untuk file HTML mandiri (CSS, JavaScript, dan gambar sudah di dalam satu file). Maksimal 5 MB.</p></div>
 ${F('Keterangan (opsional)','<input id="ln_c">')}<label style="margin-top:8px">Gambar / Logo (opsional) — jika gambar diklik, langsung membuka link atau aplikasi</label><input type="file" id="ln_f" accept="image/*"><div id="ln_p" style="margin:6px 0"></div><button class="b g2" id="ln_sv">${E?'💾 Update':'💾 Simpan'}</button>${E?'<button class="b o" id="ln_cl">Batal Edit</button>':''}</div>
 <div class="card"><h3>Kumpulan Link & Aplikasi</h3><div class="g">${F('Cari','<input id="ln_s" placeholder="Cari judul / keterangan...">')}${F('Kategori','<select id="ln_fk"></select>')}</div><div id="ln_g"></div></div>`;
 const L=()=>DB.Link||[],nu=u=>/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u,
 kat=()=>[...new Set(L().map(r=>r.kategori).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')),
 upLink=async f=>{const d=await imgC(f,600),r=await run('api_upload',f.name.replace(/[^\w.]+/g,'_'),'image/jpeg',d.split(',')[1]);return r.url},
-hr=r=>r.tipe=='html'?htmlPublicUrl(r.fileId):nu(r.url||'');
+hr=r=>r.tipe=='html'?(r.url||(APPURL?APPURL+r.fileId:'#')):nu(r.url||'');
 const tt=()=>{const h=$('ln_t').value=='html';$('ln_uw').style.display=h?'none':'';$('ln_hw').style.display=h?'':'none'};
 const pv=()=>{$('ln_p').innerHTML=gbr?`<img src="${esc(gbr)}" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1"> <button type="button" class="b r s" id="ln_rm">Hapus gambar</button>`:'<small style="color:#64748b">Belum ada gambar</small>'};
 const rg=()=>{const q=$('ln_s').value.trim().toLowerCase(),fk=$('ln_fk').value;
 $('ln_fk').innerHTML=O([['','Semua kategori'],...kat()],fk);$('ln_kl').innerHTML=kat().map(k=>`<option value="${esc(k)}">`).join('');
 const R=L().filter(r=>(!q||((r.judul||'')+' '+(r.ket||'')).toLowerCase().includes(q))&&(!$('ln_fk').value||r.kategori==$('ln_fk').value)).sort((a,b)=>(a.kategori||'').localeCompare(b.kategori||'','id')||a.judul.localeCompare(b.judul,'id'));
-$('ln_g').innerHTML=R.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${R.map(r=>{const h=r.tipe=='html';return`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center;background:#f8fafc"><a href="${esc(hr(r))}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block">${r.gambar?`<img src="${esc(r.gambar)}" alt="${esc(r.judul)}" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`:`<div style="height:110px;border-radius:10px;background:linear-gradient(135deg,#e0e7ff,#cffafe);display:flex;align-items:center;justify-content:center;font-size:36px">${h?'🧩':'🔗'}</div>`}<div style="font-weight:700;margin-top:6px;color:#4f46e5;word-break:break-word">${esc(r.judul)}</div>${h?'<div style="font-size:11px;color:#10b981;font-weight:700">APLIKASI HTML</div>':''}${r.kategori?`<div style="font-size:11px;color:#0e7490">${esc(r.kategori)}</div>`:''}${r.ket?`<div style="font-size:12px;color:#64748b">${esc(r.ket)}</div>`:''}</a><div style="margin-top:6px">${AC('Link','Link',r.id)}</div></div>`}).join('')}</div>`:'<p style="color:#64748b;font-size:13px">Belum ada link atau aplikasi yang sesuai.</p>'};
+$('ln_g').innerHTML=R.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${R.map(r=>{const h=r.tipe=='html';return`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center;background:#f8fafc"><a href="${esc(hr(r))}" target="_blank" rel="noopener" onclick="return lnk(event,'${r.id}')" style="text-decoration:none;color:inherit;display:block">${r.gambar?`<img src="${esc(r.gambar)}" alt="${esc(r.judul)}" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`:`<div style="height:110px;border-radius:10px;background:linear-gradient(135deg,#e0e7ff,#cffafe);display:flex;align-items:center;justify-content:center;font-size:36px">${h?'🧩':'🔗'}</div>`}<div style="font-weight:700;margin-top:6px;color:#4f46e5;word-break:break-word">${esc(r.judul)}</div>${h?'<div style="font-size:11px;color:#10b981;font-weight:700">APLIKASI HTML</div>':''}${r.kategori?`<div style="font-size:11px;color:#0e7490">${esc(r.kategori)}</div>`:''}${r.ket?`<div style="font-size:12px;color:#64748b">${esc(r.ket)}</div>`:''}</a><div style="margin-top:6px">${AC('Link','Link',r.id)}</div></div>`}).join('')}</div>`:'<p style="color:#64748b;font-size:13px">Belum ada link atau aplikasi yang sesuai.</p>'};
 if(E){$('ln_j').value=E.judul;$('ln_t').value=E.tipe=='html'?'html':'link';$('ln_u').value=E.url||'';$('ln_k').value=E.kategori;$('ln_c').value=E.ket;if(E.tipe=='html')$('ln_hn').textContent=E.fileName?'File saat ini: '+E.fileName+' (pilih file baru untuk mengganti)':''}
 tt();pv();rg();$('ln_t').onchange=tt;$('ln_s').oninput=rg;$('ln_fk').onchange=rg;
+if(!APPURL)run('api_appUrl').then(u=>{APPURL=u||'';rg()}).catch(()=>{});
 $('ln_f').onchange=()=>{const f=$('ln_f').files[0];if(f)$('ln_p').innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1"> <small style="color:#64748b">Gambar baru (diunggah saat disimpan)</small>`};
 $('ln_p').onclick=e=>{if(e.target.id=='ln_rm'){gbr='';$('ln_f').value='';pv()}};
 if($('ln_cl'))$('ln_cl').onclick=()=>go('Link');
 $('ln_sv').onclick=async()=>{const t=$('ln_t').value,j=$('ln_j').value.trim(),u=$('ln_u').value.trim(),hf=$('ln_h').files[0];
-let fid=E&&E.tipe=='html'?E.fileId||'':'',fn=E&&E.tipe=='html'?E.fileName||'':'';
+let fid=E&&E.tipe=='html'?E.fileId||'':'',fn=E&&E.tipe=='html'?E.fileName||'':'',furl=E&&E.tipe=='html'?E.url||'':'';
 if(!j)return toast('Isi Judul');if(t=='link'&&!u)return toast('Isi Alamat Link');if(t=='html'&&!hf&&!fid)return toast('Pilih file HTML dari perangkat Anda');if(hf&&hf.size>5*1024*1024)return toast('Ukuran file HTML maksimal 5 MB');
 const btn=$('ln_sv');btn.disabled=true;btn.textContent='⏳ Menyimpan...';
-try{if(t=='html'&&hf){const r=await run('api_uploadHtml',hf.name,await hf.text(),fid);fid=r.id;fn=hf.name}
+try{if(t=='html'&&hf){const r=await run('api_uploadHtml',hf.name,await hf.text(),fid);fid=r.id;fn=hf.name;furl=r.url}
 const f=$('ln_f').files[0];if(f)gbr=await upLink(f);
-await sv('Link',{id:eid,judul:j,tipe:t,url:t=='link'?nu(u):'',fileId:t=='html'?fid:'',fileName:t=='html'?fn:'',kategori:$('ln_k').value.trim(),gambar:gbr,ket:$('ln_c').value.trim()});go('Link')}
+await sv('Link',{id:eid,judul:j,tipe:t,url:t=='link'?nu(u):furl,fileId:t=='html'?fid:'',fileName:t=='html'?fn:'',kategori:$('ln_k').value.trim(),gambar:gbr,ket:$('ln_c').value.trim()});go('Link')}
 catch(err){toast('Gagal menyimpan: '+(err&&err.message||err));btn.disabled=false;btn.textContent=E?'💾 Update':'💾 Simpan'}}};
 
 /* ===== BACKUP & HAPUS DATA ===== */
 P.Backup=()=>{
   const I=DB.Identitas[0]||{};
-  const tahun=(I.tahun||'Tahun_Pelajaran').trim();
+  const thAjar=(I.tahun||'Tahun_Pelajaran').trim();
   const sem=(I.semester||'Semester').trim();
-  const sekolah=(I.sekolah||'').trim();
-  const baseTitle=`Backup_Catatan_Guru_${tahun}_Semester_${sem}`.replace(/[^\w.-]+/g,'_');
-  const displayTitle=`Backup Catatan Guru — TP ${tahun} · Semester ${sem}`;
-
-  const TBL_LABELS={
-    Identitas:'Identitas Sekolah & Guru',
-    Kelas:'Data Kelas',
-    Siswa:'Data Siswa',
-    Absen:'Absen Kelas',
-    Nilai:'Nilai Mata Pelajaran',
-    KonfigNilai:'Pengaturan Template Nilai',
-    MateriTP:'Database Materi & TP',
-    Jurnal:'Jurnal Mengajar',
-    Catatan:'Catatan Khusus Siswa',
-    WaliKelas:'Guru Wali Kelas (Organisasi, Piket, Catatan)',
-    Pembina:'Guru Wali (Binaan, Jurnal, Nilai)',
-    Ekskul:'Pembina Ekskul (Pelatih, Anggota, Latihan)',
-    Link:'Link Penting & Aplikasi'
-  };
-  const ALL_KEYS=Object.keys(TBL_LABELS);
-  const totalAll=ALL_KEYS.reduce((a,k)=>a+(DB[k]||[]).length,0);
+  const judulDefault=`Backup Catatan Guru - ${thAjar} - Semester ${sem}`;
+  const TBL_LABELS=[
+    ['Identitas','Identitas Sekolah & Guru'],
+    ['Kelas','Data Kelas'],
+    ['Siswa','Data Siswa'],
+    ['Absen','Absen Kelas'],
+    ['Nilai','Nilai Mapel'],
+    ['KonfigNilai','Pengaturan Template Nilai'],
+    ['MateriTP','Database Materi & TP'],
+    ['Jurnal','Jurnal Mengajar'],
+    ['Catatan','Catatan Khusus'],
+    ['WaliKelas','Guru Wali Kelas'],
+    ['Pembina','Guru Wali (Bimbingan)'],
+    ['Ekskul','Pembina Ekskul'],
+    ['Grade','Rubrik Grade A–D'],
+    ['Link','Link Penting & Aplikasi']
+  ];
 
   $('main').innerHTML=`
   <div class="card">
-    <h3>💾 Backup & Restore Data</h3>
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px">
-      <div><b>Judul File Backup:</b> <span style="color:#4f46e5">${esc(displayTitle)}</span></div>
-      <div style="color:#475569;margin-top:2px">Nama File: <code>${esc(baseTitle)}.json</code> / <code>.xlsx</code> · Total seluruh rekaman saat ini: <b>${totalAll}</b> baris data</div>
+    <h3>💾 Backup Data (Cadangkan Database)</h3>
+    <p style="font-size:12px;color:#64748b;margin-top:0">Judul dan nama file otomatis disesuaikan dengan <b>Tahun Pelajaran</b> dan <b>Semester</b> pada menu Identitas.</p>
+    <div class="g">
+      ${F('Judul Backup (Otomatis Tahun Pelajaran & Semester)','<input id="bk_title" value="'+esc(judulDefault)+'">')}
+      ${F('Filter Modul Backup','<select id="bk_scope"><option value="ALL">Semua Data (Lengkap 14 Tabel)</option>'+TBL_LABELS.map(([k,l])=>`<option value="${k}">${esc(l)} (${(DB[k]||[]).length} baris)</option>`).join('')+'</select>')}
     </div>
-    <div class="st">
-      ${ALL_KEYS.map(k=>`<span style="background:${(DB[k]||[]).length?'#4f46e5':'#94a3b8'}">${k}: ${(DB[k]||[]).length}</span>`).join('')}
-    </div>
-    <div style="margin-top:8px">
-      <button class="b g2" id="bk_json">⬇️ Unduh Backup Lengkap (.JSON — Bisa Restore)</button>
-      <button class="b" id="bk_xlsx">📊 Unduh Backup Excel Multi-Sheet (.XLSX)</button>
-    </div>
+    <div class="st">${TBL_LABELS.map(([k,l])=>`<span style="background:#4f46e5;font-size:12px">${esc(l)}: ${(DB[k]||[]).length}</span>`).join('')}</div>
+    <button class="b g2" id="bk_json">⬇️ Unduh Backup Lengkap (.JSON)</button>
+    <button class="b" id="bk_xlsx">📊 Unduh Backup Excel (.XLSX)</button>
     <div style="border-top:1px solid #e2e8f0;margin-top:14px;padding-top:12px">
-      <h4 style="margin-top:0">♻️ Restore / Pulihkan Data dari File Backup (.JSON)</h4>
-      <p style="font-size:12px;color:#64748b;margin:0 0 8px">Memulihkan data dari file <code>.json</code> hasil backup sebelumnya (data dengan ID sama akan diperbarui, data baru akan ditambahkan).</p>
+      <h4>♻️ Pulihkan Data dari File Backup (.JSON)</h4>
       <div class="g">
         ${F('Pilih File Backup (.json)','<input type="file" id="rs_file" accept=".json,application/json">')}
+        ${F('Mode Pemulihan','<select id="rs_mode"><option value="merge">Gabung / Timpa ID yang Sama (Aman)</option><option value="replace">Ganti Total (Hapus data lama di tabel terkait dulu)</option></select>')}
       </div>
-      <button class="b o" id="rs_btn">⬆️ Pulihkan Data dari Backup</button>
-      <div id="rs_info" style="margin-top:6px"></div>
+      <button class="b o" id="rs_btn">⬆️ Pulihkan Data Sekarang</button>
     </div>
   </div>
 
-  <div class="card" style="border-top-color:#ef4444">
-    <h3 style="color:#dc2626">🗑️ Hapus Data dengan Filter</h3>
-    <p style="font-size:12px;color:#64748b;margin-top:0">Pilih kategori data dan filter yang ingin dihapus (misalnya pergantian semester/tahun pelajaran). Penghapusan wajib memasukkan kode verifikasi keamanan.</p>
+  <div class="card" style="border-top-color:var(--r)">
+    <h3 style="color:var(--r)">🗑️ Hapus Data dengan Filter</h3>
+    <p style="font-size:12px;color:#64748b;margin-top:0">Pilih cakupan data yang ingin dihapus. Data yang cocok akan ditampilkan untuk diperiksa terlebih dahulu sebelum penghapusan permanen.</p>
     <div class="g">
-      ${F('Target Data yang Dihapus','<select id="dl_tbl"><option value="ALL">⚠️ SEMUA DATA (Reset Seluruh Aplikasi)</option>'+ALL_KEYS.map(k=>`<option value="${k}">${esc(TBL_LABELS[k])} (${(DB[k]||[]).length})</option>`).join('')+'</select>')}
-      ${F('Filter Kelas (opsional)','<select id="dl_kls"></select>')}
+      ${F('Pilih Cakupan / Tabel Data','<select id="dl_tbl"><option value="ALL">⚠️ SEMUA DATA (Hapus Seluruh Database)</option>'+TBL_LABELS.map(([k,l])=>`<option value="${k}">${esc(l)} (${(DB[k]||[]).length})</option>`).join('')+'</select>')}
+      ${F('Filter Kelas (opsional)','<select id="dl_kls"><option value="">Semua Kelas</option>'+KL().map(k=>`<option value="${esc(k)}">Kelas ${esc(k)}</option>`).join('')+'</select>')}
       ${F('Dari Tanggal (opsional)','<input type="date" id="dl_d1">')}
       ${F('Sampai Tanggal (opsional)','<input type="date" id="dl_d2">')}
     </div>
-    <div class="g" id="dl_subwrap" style="display:none">
-      ${F('Filter Jenis / Sub-Data','<select id="dl_sub"></select>')}
-      ${F('Kata Kunci Pencarian (opsional)','<input id="dl_kw" placeholder="Cari nama, mapel, materi, topik...">')}
+    <div class="g">
+      ${F('Filter Sub-Jenis / Kategori (opsional)','<input id="dl_sub" placeholder="mis. latihan, anggota, binaan, T, PH, setup...">')}
+      ${F('Kata Kunci Pencarian (opsional)','<input id="dl_kw" placeholder="Cari nama, materi, mapel, catatan...">')}
     </div>
-    <div id="dl_prev" style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px"></div>
-    <button class="b r" id="dl_open">🗑️ Lanjutkan Hapus Data Terpilih</button>
-
-    <div id="dl_auth" style="display:none;margin-top:12px;padding:14px;background:#fff1f2;border:2px solid #ef4444;border-radius:12px">
-      <div style="font-weight:700;color:#b91c1c;font-size:14px;margin-bottom:6px">🔐 Konfirmasi Keamanan Penghapusan Data</div>
-      <p style="font-size:13px;margin:0 0 8px;color:#7f1d1d">Anda akan menghapus <b id="dl_cnt_lbl">0</b> data secara permanen dari database. Untuk melanjutkan, masukkan kode verifikasi berikut: <span style="display:inline-block;background:#dc2626;color:#fff;font-weight:800;letter-spacing:2px;padding:2px 10px;border-radius:6px;font-size:14px">090090</span></p>
-      <div class="g" style="max-width:340px">
-        ${F('Masukkan Kode Verifikasi (090090)','<input type="text" id="dl_code" inputmode="numeric" maxlength="6" placeholder="Ketik 090090">')}
+    <button class="b" style="background:#0ea5e9" id="dl_chk">🔍 Cek Data yang Akan Dihapus</button>
+    <div id="dl_prev" style="margin-top:10px"></div>
+    <div id="dl_sec" style="display:none;margin-top:12px;padding:12px;background:#fef2f2;border:1px solid #ef4444;border-radius:10px">
+      <div style="font-weight:700;color:#b91c1c;margin-bottom:6px">🔐 Verifikasi Keamanan Penghapusan Data</div>
+      <div style="font-size:13px;margin-bottom:8px">Untuk melanjutkan penghapusan permanen <b id="dl_cnt_lbl">0</b> data terpilih, ketik kode konfirmasi berikut: <span style="display:inline-block;background:#1e293b;color:#fde047;font-family:monospace;font-size:16px;font-weight:700;padding:3px 10px;border-radius:6px;letter-spacing:2px">090090</span></div>
+      <div class="g">
+        ${F('Masukkan Kode Konfirmasi (090090)','<input type="text" id="dl_code" inputmode="numeric" maxlength="6" placeholder="Ketik 090090 di sini">')}
       </div>
       <button class="b r" id="dl_exec">⚠️ Konfirmasi & Hapus Permanen</button>
-      <button class="b" style="background:#64748b" id="dl_cancel">Batal</button>
     </div>
   </div>`;
 
-  /* --- 1. Handler Backup JSON --- */
+  const safeSlug=s=>s.replace(/[^\w\-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'');
+
   $('bk_json').onclick=()=>{
+    const title=$('bk_title').value.trim()||judulDefault;
+    const scope=$('bk_scope').value;
+    const keys=scope==='ALL'?Object.keys(TABLES):[scope];
+    const tablesObj={};
+    keys.forEach(k=>tablesObj[k]=DB[k]||[]);
     const payload={
       app:'CATATAN GURU',
-      judul:displayTitle,
-      sekolah,
-      tahunPelajaran:tahun,
+      judul:title,
+      tahunPelajaran:thAjar,
       semester:sem,
       exportedAt:new Date().toISOString(),
-      tables:Object.fromEntries(ALL_KEYS.map(k=>[k,DB[k]||[]]))
+      tables:tablesObj
     };
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
     const a=document.createElement('a');
-    a.href=url;
-    a.download=`${baseTitle}.json`;
+    a.href=URL.createObjectURL(blob);
+    a.download=safeSlug(title)+'.json';
     a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
     toast('File backup JSON berhasil diunduh ✔');
   };
 
-  /* --- 2. Handler Backup Excel Multi-Sheet --- */
   $('bk_xlsx').onclick=()=>{
-    if(!window.XLSX)return toast('Library Excel belum termuat, periksa koneksi internet');
+    if(!window.XLSX)return toast('Library Excel belum termuat');
+    const title=$('bk_title').value.trim()||judulDefault;
+    const scope=$('bk_scope').value;
+    const keys=scope==='ALL'?Object.keys(TABLES):[scope];
     const wb=XLSX.utils.book_new();
-    const infoSheet=XLSX.utils.aoa_to_sheet([
-      ['BACKUP DATA APLIKASI CATATAN GURU'],
-      ['Judul',displayTitle],
-      ['Sekolah',sekolah],
-      ['Tahun Pelajaran',tahun],
-      ['Semester',sem],
-      ['Guru',I.guru||''],
-      ['Waktu Backup',new Date().toLocaleString('id-ID')],
+    const infoAoa=[
+      ['JUDUL BACKUP',title],
+      ['SEKOLAH',I.sekolah||''],
+      ['TAHUN PELAJARAN',thAjar],
+      ['SEMESTER',sem],
+      ['GURU',I.guru||''],
+      ['WAKTU BACKUP',new Date().toLocaleString('id-ID')],
       [],
-      ['Nama Tabel','Keterangan','Jumlah Data'],
-      ...ALL_KEYS.map(k=>[k,TBL_LABELS[k],(DB[k]||[]).length])
-    ]);
-    XLSX.utils.book_append_sheet(wb,infoSheet,'Info_Backup');
-    ALL_KEYS.forEach(k=>{
-      const rows=DB[k]||[];
-      const ws=rows.length?XLSX.utils.json_to_sheet(rows):XLSX.utils.aoa_to_sheet([['(Tidak ada data)']]);
-      XLSX.utils.book_append_sheet(wb,ws,k.slice(0,31));
+      ['TABEL','JUMLAH BARIS']
+    ];
+    keys.forEach(k=>infoAoa.push([k,(DB[k]||[]).length]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(infoAoa),'Info_Backup');
+    keys.forEach(k=>{
+      const cols=TABLES[k];
+      const rows=(DB[k]||[]).map(r=>cols.map(c=>r[c]??''));
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([cols,...rows]),k.slice(0,31));
     });
-    XLSX.writeFile(wb,`${baseTitle}.xlsx`);
+    XLSX.writeFile(wb,safeSlug(title)+'.xlsx');
     toast('File backup Excel berhasil diunduh ✔');
   };
 
-  /* --- 3. Handler Restore JSON --- */
   $('rs_btn').onclick=()=>{
     const inp=$('rs_file');
-    if(!inp.files||!inp.files[0])return toast('Pilih file backup .json terlebih dahulu');
-    const reader=new FileReader();
-    reader.onload=async e=>{
+    if(!inp.files||!inp.files[0])return toast('Pilih file backup .JSON terlebih dahulu');
+    const mode=$('rs_mode').value;
+    if(mode==='replace'&&!confirm('Mode Ganti Total akan menghapus data lama pada tabel yang ada di file backup sebelum memulihkan. Lanjutkan?'))return;
+    const fr=new FileReader();
+    fr.onload=async e=>{
+      const btn=$('rs_btn');btn.disabled=true;btn.textContent='⏳ Memulihkan data...';
       try{
         const parsed=JSON.parse(e.target.result);
-        const srcTables=parsed.tables||parsed;
-        const validKeys=ALL_KEYS.filter(k=>Array.isArray(srcTables[k])&&srcTables[k].length>0);
-        if(!validKeys.length)return toast('Format file backup tidak valid atau kosong');
-        const btn=$('rs_btn');btn.disabled=true;btn.textContent='⏳ Memulihkan data...';
-        let restoredRows=0;
-        for(const k of validKeys){
-          DB[k]=await run('api_saveMany',k,srcTables[k]);
-          restoredRows+=srcTables[k].length;
+        const src=parsed.tables||parsed;
+        let restored=0;
+        for(const k of Object.keys(TABLES)){
+          if(!Array.isArray(src[k]))continue;
+          if(mode==='replace'){
+            const oldIds=(DB[k]||[]).map(r=>r.id).filter(Boolean);
+            if(oldIds.length)await run('api_delMany',k,oldIds);
+          }
+          if(src[k].length){
+            DB[k]=await run('api_saveMany',k,src[k]);
+            restored+=src[k].length;
+          }else if(mode==='replace'){
+            DB[k]=[];
+          }
         }
-        toast(`Berhasil memulihkan ${restoredRows} rekaman dari ${validKeys.length} tabel ✔`);
+        toast(`Pemulihan selesai (${restored} rekaman diproses) ✔`);
         go('Backup');
       }catch(err){
-        toast('Gagal memulihkan backup: '+(err&&err.message||err));
-        $('rs_btn').disabled=false;
-        $('rs_btn').textContent='⬆️ Pulihkan Data dari Backup';
+        toast('Gagal memulihkan file backup: '+(err&&err.message||err));
+        btn.disabled=false;btn.textContent='⬆️ Pulihkan Data Sekarang';
       }
     };
-    reader.readAsText(inp.files[0]);
+    fr.readAsText(inp.files[0]);
   };
 
-  /* --- 4. Filter & Penghapusan Data --- */
-  const collectClasses=()=>{
-    const s=new Set(KL());
-    ['Siswa','Absen','Nilai','Grade','Jurnal','Catatan','WaliKelas','Pembina','Ekskul'].forEach(k=>{
-      (DB[k]||[]).forEach(r=>{if(r.kelas)s.add(r.kelas)});
-    });
-    return [...s].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
-  };
-  $('dl_kls').innerHTML=O([['','Semua Kelas'],...collectClasses().map(k=>[k,`Kelas ${k}`])]);
-
-  const SUB_OPTS={
-    Nilai:[['','Semua Jenis Nilai'],['T','Tugas (T)'],['PH','Penilaian Harian (PH)'],['RP','Remedial/Pengayaan (RP)'],['PTS','PTS'],['PAS','PAS']],
-    WaliKelas:[['','Semua Data Wali Kelas'],['setup','Data Organisasi, Piket & Ekskul'],['catatan','Catatan Khusus Kelas']],
-    Pembina:[['','Semua Data Guru Wali'],['binaan','Data Siswa Bimbingan'],['jurnal','Jurnal Pertemuan'],['nilai','Perkembangan Nilai']],
-    Ekskul:[['','Semua Data Ekskul'],['pelatih','Data Pelatih'],['anggota','Data Anggota'],['latihan','Jurnal & Absensi Latihan']],
-    Link:[['','Semua Jenis Link'],['link','Link Web'],['html','Aplikasi HTML Offline']]
-  };
-
-  const syncSubOpts=()=>{
-    const tbl=$('dl_tbl').value;
-    if(tbl==='ALL'){
-      $('dl_subwrap').style.display='none';
-      $('dl_sub').innerHTML='<option value="">-</option>';
-      $('dl_kw').value='';
-    }else{
-      $('dl_subwrap').style.display='';
-      const opts=SUB_OPTS[tbl]||[['','Semua Sub-Data']];
-      $('dl_sub').innerHTML=O(opts);
-      $('dl_sub').disabled=!SUB_OPTS[tbl];
-    }
-  };
-
-  const getFilteredTargets=()=>{
+  let matchedMap={};
+  const computeFiltered=()=>{
     const tbl=$('dl_tbl').value;
     const kls=$('dl_kls').value;
     const d1=$('dl_d1').value;
     const d2=$('dl_d2').value;
-    const sub=$('dl_sub').value;
+    const sub=$('dl_sub').value.trim().toLowerCase();
     const kw=$('dl_kw').value.trim().toLowerCase();
-    const targetKeys=tbl==='ALL'?ALL_KEYS:[tbl];
-    const result={};
-    let total=0;
-
-    targetKeys.forEach(k=>{
-      let rows=(DB[k]||[]).slice();
-      if(kls){
-        if(k==='KonfigNilai')rows=rows.filter(r=>kls.startsWith(r.jenjang));
-        else if(k==='MateriTP')rows=rows.filter(r=>kls.startsWith(r.jenjang));
-        else if(['Identitas','Link'].includes(k))rows=[];
-        else rows=rows.filter(r=>r.kelas===kls);
-      }
-      if(d1||d2){
-        if(['Absen','Grade','Jurnal','Catatan','WaliKelas','Pembina','Ekskul'].includes(k)){
-          rows=rows.filter(r=>{
-            if(!r.tanggal)return false;
-            if(d1&&r.tanggal<d1)return false;
-            if(d2&&r.tanggal>d2)return false;
-            return true;
-          });
-        }else{
-          rows=[];
+    const targetTables=tbl==='ALL'?Object.keys(TABLES):[tbl];
+    const map={};
+    targetTables.forEach(k=>{
+      const rows=(DB[k]||[]).filter(r=>{
+        if(kls&&(r.kelas||'')!==kls)return false;
+        if(d1&&(!r.tanggal||r.tanggal<d1))return false;
+        if(d2&&(!r.tanggal||r.tanggal>d2))return false;
+        if(sub){
+          const sv=((r.jenis||'')+' '+(r.kategori||'')+' '+(r.tipe||'')).toLowerCase();
+          if(!sv.includes(sub))return false;
         }
-      }
-      if(tbl!=='ALL'&&sub){
-        if(k==='WaliKelas'){
-          const isS=r=>r.jenis=='setup'||(!r.jenis&&r.organisator&&r.organisator!='{}');
-          rows=rows.filter(r=>sub==='setup'?isS(r):!isS(r));
-        }else if(k==='Link'){
-          rows=rows.filter(r=>(r.tipe||'link')===sub);
-        }else{
-          rows=rows.filter(r=>r.jenis===sub);
+        if(kw){
+          const allText=Object.values(r).join(' ').toLowerCase();
+          if(!allText.includes(kw))return false;
         }
-      }
-      if(tbl!=='ALL'&&kw){
-        rows=rows.filter(r=>Object.values(r).some(v=>String(v||'').toLowerCase().includes(kw)));
-      }
-      if(rows.length){
-        result[k]=rows;
-        total+=rows.length;
-      }
+        return true;
+      });
+      if(rows.length)map[k]=rows;
     });
-    return{result,total};
+    return map;
   };
 
-  const updateDelPreview=()=>{
-    const{result,total}=getFilteredTargets();
-    const entries=Object.entries(result);
+  $('dl_chk').onclick=()=>{
+    matchedMap=computeFiltered();
+    const entries=Object.entries(matchedMap);
+    const total=entries.reduce((a,[,rows])=>a+rows.length,0);
     if(!total){
-      $('dl_prev').innerHTML='<span style="color:#64748b">Tidak ada data yang cocok dengan filter saat ini (0 rekaman).</span>';
-      $('dl_open').disabled=true;
-      $('dl_auth').style.display='none';
-    }else{
-      $('dl_open').disabled=false;
-      $('dl_prev').innerHTML=`<b>Data yang akan dihapus: ${total} rekaman</b><br><small style="color:#7f1d1d">${entries.map(([k,rows])=>`${TBL_LABELS[k]}: <b>${rows.length}</b>`).join(' · ')}</small>`;
-      $('dl_cnt_lbl').textContent=`${total} rekaman`;
+      $('dl_prev').innerHTML='<p style="color:#64748b;font-size:13px">Tidak ada data yang cocok dengan filter tersebut.</p>';
+      $('dl_sec').style.display='none';
+      return;
     }
-  };
-
-  syncSubOpts();
-  updateDelPreview();
-
-  $('dl_tbl').onchange=()=>{syncSubOpts();$('dl_auth').style.display='none';updateDelPreview()};
-  ['dl_kls','dl_d1','dl_d2','dl_sub'].forEach(id=>$(id).onchange=()=>{$('dl_auth').style.display='none';updateDelPreview()});
-  $('dl_kw').oninput=()=>{$('dl_auth').style.display='none';updateDelPreview()};
-
-  $('dl_open').onclick=()=>{
-    const{total}=getFilteredTargets();
-    if(!total)return toast('Tidak ada data yang dipilih untuk dihapus');
+    const lblMap=Object.fromEntries(TBL_LABELS);
+    $('dl_prev').innerHTML=TB(['Modul / Tabel','Jumlah Data Cocok','Contoh Data'],entries.map(([k,rows])=>{
+      const sample=rows.slice(0,2).map(r=>r.nama||r.kelas||r.materi||r.topik||r.judul||r.catatan||r.tanggal||r.id).join(', ');
+      return[`<b>${esc(lblMap[k]||k)}</b>`,`${rows.length} baris`,esc(sample.slice(0,80))];
+    }));
+    $('dl_cnt_lbl').textContent=total;
     $('dl_code').value='';
-    $('dl_auth').style.display='block';
-    $('dl_code').focus();
-  };
-
-  $('dl_cancel').onclick=()=>{
-    $('dl_auth').style.display='none';
-    $('dl_code').value='';
+    $('dl_sec').style.display='block';
   };
 
   $('dl_exec').onclick=async()=>{
-    const code=$('dl_code').value.trim();
-    if(code!=='090090'){
-      toast('Kode verifikasi salah! Ketik 090090 untuk menghapus data.');
-      $('dl_code').focus();
-      return;
-    }
-    const{result,total}=getFilteredTargets();
-    if(!total)return toast('Tidak ada data untuk dihapus');
-    const btn=$('dl_exec');
-    btn.disabled=true;
-    btn.textContent='⏳ Menghapus data...';
+    const kode=$('dl_code').value.trim();
+    if(kode!=='090090')return toast('Kode verifikasi salah! Ketik 090090 untuk menghapus data.');
+    const entries=Object.entries(matchedMap);
+    const total=entries.reduce((a,[,rows])=>a+rows.length,0);
+    if(!total)return toast('Tidak ada data terpilih');
+    const btn=$('dl_exec');btn.disabled=true;btn.textContent='⏳ Menghapus data...';
     try{
-      for(const[k,rows]of Object.entries(result)){
-        DB[k]=await run('api_delMany',k,rows.map(r=>r.id));
+      for(const [k,rows] of entries){
+        const ids=rows.map(r=>r.id).filter(Boolean);
+        if(ids.length)DB[k]=await run('api_delMany',k,ids);
       }
       toast(`Berhasil menghapus ${total} rekaman data ✔`);
       go('Backup');
@@ -1617,5 +1588,55 @@ P.Backup=()=>{
   };
 };
 
-run('api_all').then(d=>{DB=d;go(DB.Identitas.length?'Kelas':'Identitas')}).catch(e=>{$('main').innerHTML='<div class="card"><b>Data gagal dimuat dari Supabase.</b><br>'+esc(e&&e.message)+'<br><br>Pastikan skrip SQL sudah dijalankan di Supabase dan <code>SUPABASE_URL</code> serta <code>SUPABASE_ANON_KEY</code> sudah diisi dengan benar di file ini.</div>'});
+/* ===== LAYAR KUNCI PIN PRIBADI ===== */
+let _pinBuf='',_appStarted=false;
+const getActivePin=()=>{try{return localStorage.getItem('cg_custom_pin')||APP_PIN}catch(e){return APP_PIN}};
+const isUnlocked=()=>{try{return sessionStorage.getItem('cg_unlocked')==='1'||localStorage.getItem('cg_unlocked_perm')==='1'}catch(e){return false}};
+function startApp(){
+  $('pin_lock').style.display='none';
+  if(_appStarted)return;
+  _appStarted=true;
+  run('api_all').then(d=>{DB=d;go(DB.Identitas.length?'Kelas':'Identitas')}).catch(e=>{$('main').innerHTML='<div class="card"><b>Data gagal dimuat dari Supabase.</b><br>'+esc(e&&e.message)+'<br><br>Pastikan skrip SQL sudah dijalankan di Supabase dan <code>SUPABASE_URL</code> serta <code>SUPABASE_ANON_KEY</code> sudah diisi dengan benar di file ini.</div>'});
+}
+function lockApp(){
+  try{sessionStorage.removeItem('cg_unlocked');localStorage.removeItem('cg_unlocked_perm')}catch(e){}
+  _pinBuf='';renderPinDots();$('pin_msg').textContent='';
+  $('pin_lock').style.display='flex';
+}
+function renderPinDots(err=false){
+  const box=$('pin_dots');if(!box)return;
+  box.classList.toggle('err',err);
+  [...box.children].forEach((s,i)=>s.classList.toggle('on',i<_pinBuf.length));
+}
+function pressPin(k){
+  if($('pin_lock').style.display==='none')return;
+  $('pin_msg').textContent='';
+  if(k==='C')_pinBuf='';
+  else if(k==='B')_pinBuf=_pinBuf.slice(0,-1);
+  else if(/^\d$/.test(k)&&_pinBuf.length<6)_pinBuf+=k;
+  renderPinDots(false);
+  if(_pinBuf.length===6){
+    if(_pinBuf===getActivePin()){
+      try{
+        sessionStorage.setItem('cg_unlocked','1');
+        if($('pin_rem').checked)localStorage.setItem('cg_unlocked_perm','1');
+        else localStorage.removeItem('cg_unlocked_perm');
+      }catch(e){}
+      _pinBuf='';
+      startApp();
+    }else{
+      renderPinDots(true);
+      $('pin_msg').textContent='PIN salah! Silakan coba lagi.';
+      setTimeout(()=>{_pinBuf='';renderPinDots(false)},450);
+    }
+  }
+}
+$('pin_pad').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)pressPin(b.dataset.k)};
+document.addEventListener('keydown',e=>{
+  if($('pin_lock').style.display==='none')return;
+  if(/^\d$/.test(e.key))pressPin(e.key);
+  else if(e.key==='Backspace')pressPin('B');
+  else if(e.key==='Escape')pressPin('C');
+});
+if(isUnlocked())startApp();
 </script></body></html>
