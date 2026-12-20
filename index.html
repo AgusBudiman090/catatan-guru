@@ -1284,6 +1284,16 @@ if(E&&E.ekskul)EKS=E.ekskul;
 $('main').innerHTML=`<div class="card"><h3>Pembina Ekskul</h3><div class="g">${F('Pilih Ekskul','<select id="ek"></select>')}</div><p style="font-size:12px;color:#64748b;margin:0">Tambahkan ekskul lewat <b>Data Pelatih</b>. Anggota dan latihan mengikuti ekskul yang dipilih di sini.</p></div>
 <div class="card"><h3>Data Pelatih</h3><div class="g">${F('Nama Ekskul','<input id="pl_ek" placeholder="mis. Futsal / Pramuka">')}${F('Nama Pelatih','<input id="pl_nm">')}${F('No. HP / Kontak','<input id="pl_ct">')}</div>${F('Jadwal / Catatan','<textarea id="pl_cs" placeholder="mis. Latihan Rabu 15.00–16.30, Lapangan"></textarea>')}<button class="b g2" id="pl_sv">${eP?'💾 Update Pelatih':'💾 Simpan Pelatih'}</button>${eP?'<button class="b o" id="pl_cl">Batal Edit</button>':''}<div class="tw" id="pl_tb"></div></div>
 <div class="card"><h3>Anggota Ekskul</h3><div class="g">${F('Nama Siswa','<input id="an_nm">')}${F('Jenis Kelamin','<select id="an_jk">'+O([['L','Laki-laki (L)'],['P','Perempuan (P)']])+'</select>')}${F('Kelas','<input id="an_kl" list="an_kls" placeholder="mis. 8B"><datalist id="an_kls">'+KL().map(k=>'<option value="'+k+'">').join('')+'</datalist>')}</div>${F('Catatan / Deskripsi','<textarea id="an_cs"></textarea>')}<button class="b g2" id="an_sv">${eA?'💾 Update Anggota':'💾 Simpan Anggota'}</button>${eA?'<button class="b o" id="an_cl">Batal Edit</button>':''}
+<div style="border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px">
+  <h4>Import Anggota Massal (Excel)</h4>
+  <p style="font-size:12px;color:#64748b;margin:0 0 6px">Unduh template Excel, isi daftar anggota (Nama Siswa, JK L/P, Kelas, Catatan), lalu unggah untuk menambahkan sekaligus ke ekskul yang sedang dipilih.</p>
+  <div class="g" style="align-items:end">
+    <div><button type="button" class="b" id="an_tpl" style="margin:0">⬇️ Unduh Template Excel (.xlsx)</button></div>
+    ${F('Pilih File Excel (.xlsx / .xls)','<input type="file" id="an_imp_f" accept=".xlsx,.xls">')}
+    <div><button type="button" class="b g2" id="an_imp_btn" style="margin:0">⬆️ Upload Anggota Massal</button></div>
+  </div>
+  <div id="an_imp_res"></div>
+</div>
 <div class="g" style="margin-top:10px">${F('Filter Nama','<input id="f_nm" placeholder="Ketik nama...">')}${F('Filter Kelas','<select id="f_kl"></select>')}${F('Urutkan (abjad)','<select id="f_so"><option value="nama">Nama (A–Z)</option><option value="kelas">Kelas (A–Z) lalu Nama</option></select>')}</div><div class="st" id="an_st"></div><div class="tw" id="an_tb"></div></div>
 <div class="card"><h3>Latihan Ekskul</h3><div class="g">${F('Tanggal Latihan','<input type="date" id="lt_d" value="'+today()+'">')}${F('Materi Latihan','<input id="lt_m" placeholder="mis. Passing & dribbling">')}</div><label>Absensi Latihan (default Hadir)</label><div class="st" id="lt_st"></div><div class="tw" id="lt_ab"></div>${F('Catatan / Refleksi Latihan (opsional)','<textarea id="lt_c"></textarea>')}<label>Dokumentasi (maksimal 2 foto)</label><div class="g">${[1,2].map(i=>F('Foto '+i,'<input type="file" id="lt_f'+i+'" accept="image/*"><div id="lt_p'+i+'" style="margin-top:6px"></div>')).join('')}</div><button class="b g2" id="lt_sv">${eL?'💾 Update Latihan':'💾 Simpan Latihan'}</button>${eL?'<button class="b o" id="lt_cl">Batal Edit</button>':''}</div>
 <div class="card"><h3>Riwayat Latihan</h3><div id="lt_tb"></div></div>
@@ -1318,6 +1328,74 @@ $('pl_sv').onclick=async()=>{const e=$('pl_ek').value.trim(),n=$('pl_nm').value.
 $('an_sv').onclick=async()=>{const n=$('an_nm').value.trim();if(!cur_())return toast('Isi Data Pelatih / pilih ekskul terlebih dahulu');if(!n)return toast('Isi Nama Siswa');
 await sv('Ekskul',{id:eA?eA.id:'',jenis:'anggota',ekskul:cur_(),nama:n,jk:$('an_jk').value,kelas:$('an_kl').value.trim(),catatan:$('an_cs').value.trim()});
 eA=null;eP=null;['an_nm','an_kl','an_cs'].forEach(i=>$(i).value='');$('an_sv').textContent='💾 Simpan Anggota';rAn();rAb()};
+$('an_tpl').onclick=()=>{
+  if(!window.XLSX)return toast('Library Excel belum termuat, periksa koneksi internet');
+  const ek=cur_()||'Ekskul';
+  const wb=XLSX.utils.book_new();
+  const aoa=[
+    ['Nama Siswa','JK (L/P)','Kelas','Catatan / Deskripsi']
+  ];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:28},{wch:10},{wch:10},{wch:30}];
+  XLSX.utils.book_append_sheet(wb,ws,'Anggota');
+  XLSX.writeFile(wb,`Template_Anggota_${ek.replace(/[^\w]+/g,'_')}.xlsx`);
+  toast('Template Excel anggota berhasil diunduh ✔');
+};
+$('an_imp_btn').onclick=()=>{
+  if(!cur_())return toast('Isi Data Pelatih / pilih ekskul terlebih dahulu');
+  const inp=$('an_imp_f');
+  if(!inp.files||!inp.files[0])return toast('Pilih file Excel terlebih dahulu');
+  if(!window.XLSX)return toast('Library Excel belum termuat');
+  const btn=$('an_imp_btn');
+  const fr=new FileReader();
+  fr.onload=async e=>{
+    btn.disabled=true;btn.textContent='⏳ Mengunggah...';
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+      let hdr=-1,cNama=0,cJk=1,cKls=2,cCat=3;
+      for(let r=0;r<Math.min(10,aoa.length);r++){
+        const low=aoa[r].map(x=>String(x??'').trim().toLowerCase());
+        const iN=low.findIndex(x=>x.includes('nama'));
+        if(iN>=0){
+          hdr=r;cNama=iN;
+          const iJ=low.findIndex(x=>x==='jk'||x.includes('jk')||x.includes('kelamin'));
+          const iK=low.findIndex(x=>x.includes('kelas'));
+          const iC=low.findIndex(x=>x.includes('catatan')||x.includes('deskripsi')||x.includes('ket'));
+          cJk=iJ>=0?iJ:-1;cKls=iK>=0?iK:-1;cCat=iC>=0?iC:-1;
+          break;
+        }
+      }
+      const start=hdr>=0?hdr+1:0;
+      const toAdd=[];
+      for(let r=start;r<aoa.length;r++){
+        const row=aoa[r];
+        const nama=String(row[cNama]??'').trim();
+        if(!nama)continue;
+        const rawJk=cJk>=0?String(row[cJk]??'').trim():'';
+        const jk=/^p/i.test(rawJk)?'P':'L';
+        const kelas=cKls>=0?String(row[cKls]??'').trim():'';
+        const catatan=cCat>=0?String(row[cCat]??'').trim():'';
+        toAdd.push({jenis:'anggota',ekskul:cur_(),nama,jk,kelas,catatan});
+      }
+      if(!toAdd.length){
+        $('an_imp_res').innerHTML='<div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border:1px solid #ef4444;border-radius:8px;font-size:13px">⚠️ Tidak ada baris nama siswa yang terbaca dari file Excel.</div>';
+        return toast('Data anggota tidak ditemukan');
+      }
+      DB.Ekskul=await run('api_bulk','Ekskul',toAdd);
+      inp.value='';
+      $('an_imp_res').innerHTML=`<div style="margin-top:8px;padding:8px 10px;background:#ecfdf5;border:1px solid #10b981;border-radius:8px;font-size:13px">✅ Berhasil menambahkan <b>${toAdd.length}</b> anggota ke ekskul <b>${esc(cur_())}</b>.</div>`;
+      toast(toAdd.length+' anggota berhasil ditambahkan ✔');
+      rAn();rAb();
+    }catch(err){
+      toast('Gagal membaca Excel: '+(err&&err.message||err));
+    }finally{
+      btn.disabled=false;btn.textContent='⬆️ Upload Anggota Massal';
+    }
+  };
+  fr.readAsArrayBuffer(inp.files[0]);
+};
 $('pb').onclick=()=>{const e=cur_();if(!e)return toast('Pilih ekskul terlebih dahulu');
 const PL=EKJ('pelatih').filter(r=>r.ekskul==e),AG=ANG(),LT=EKJ('latihan').filter(r=>r.ekskul==e&&inR(r)).sort((a,b)=>a.tanggal.localeCompare(b.tanggal)),DD=LT.map(r=>pj(r.data,{})),lk=AG.filter(s=>s.jk=='L').length,
 cn=m=>{const c={H:0,I:0,S:0,A:0};Object.values(m).forEach(v=>{if(c[v]!=null)c[v]++});return c};
