@@ -983,6 +983,16 @@ $('main').innerHTML=`
   <button class="b g2" id="gw_sv1">${editBinaan?'💾 Update Siswa Bimbingan':'💾 Simpan Siswa Bimbingan'}</button>
   ${editBinaan?'<button class="b o" id="gw_cl1">Batal Edit</button>':''}
   <div style="border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px">
+    <h4>Import Siswa Bimbingan Massal (Excel)</h4>
+    <p style="font-size:12px;color:#64748b;margin:0 0 6px">Unduh template Excel, isi daftar siswa bimbingan (Nama Siswa, JK L/P, Kelas, Minat / Bakat, Catatan / Deskripsi), lalu unggah untuk menambahkan sekaligus.</p>
+    <div class="g" style="align-items:end">
+      <div><button type="button" class="b" id="gw_tpl" style="margin:0">⬇️ Unduh Template Excel (.xlsx)</button></div>
+      ${F('Pilih File Excel (.xlsx / .xls)','<input type="file" id="gw_imp_f" accept=".xlsx,.xls">')}
+      <div><button type="button" class="b g2" id="gw_imp_btn" style="margin:0">⬆️ Upload Siswa Massal</button></div>
+    </div>
+    <div id="gw_imp_res"></div>
+  </div>
+  <div style="border-top:1px solid #e2e8f0;margin-top:12px;padding-top:10px">
     <div class="g">
       ${F('Filter Nama Siswa','<input id="gw_fnm" placeholder="Ketik nama siswa...">')}
       ${F('Filter Kelas (Abjad)','<select id="gw_fkl"><option value="">Semua Kelas</option></select>')}
@@ -1176,6 +1186,76 @@ $('gw_sv1').onclick=async()=>{
     siswaId:'',tanggal:'',ket:''
   });
   go('Pembina');
+};
+
+$('gw_tpl').onclick=()=>{
+  if(!window.XLSX)return toast('Library Excel belum termuat, periksa koneksi internet');
+  const wb=XLSX.utils.book_new();
+  const aoa=[
+    ['Nama Siswa','JK (L/P)','Kelas','Minat / Bakat','Catatan / Deskripsi']
+  ];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:28},{wch:10},{wch:10},{wch:24},{wch:32}];
+  XLSX.utils.book_append_sheet(wb,ws,'Siswa_Bimbingan');
+  XLSX.writeFile(wb,'Template_Siswa_Bimbingan_Guru_Wali.xlsx');
+  toast('Template Excel siswa bimbingan berhasil diunduh ✔');
+};
+
+$('gw_imp_btn').onclick=()=>{
+  const inp=$('gw_imp_f');
+  if(!inp.files||!inp.files[0])return toast('Pilih file Excel terlebih dahulu');
+  if(!window.XLSX)return toast('Library Excel belum termuat');
+  const btn=$('gw_imp_btn');
+  const fr=new FileReader();
+  fr.onload=async e=>{
+    btn.disabled=true;btn.textContent='⏳ Mengunggah...';
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+      let hdr=-1,cNama=0,cJk=1,cKls=2,cMb=3,cCat=4;
+      for(let r=0;r<Math.min(10,aoa.length);r++){
+        const low=aoa[r].map(x=>String(x??'').trim().toLowerCase());
+        const iN=low.findIndex(x=>x.includes('nama'));
+        if(iN>=0){
+          hdr=r;cNama=iN;
+          const iJ=low.findIndex(x=>x==='jk'||x.includes('jk')||x.includes('kelamin'));
+          const iK=low.findIndex(x=>x.includes('kelas'));
+          const iM=low.findIndex(x=>x.includes('minat')||x.includes('bakat'));
+          const iC=low.findIndex(x=>x.includes('catatan')||x.includes('deskripsi')||x.includes('ket'));
+          cJk=iJ>=0?iJ:-1;cKls=iK>=0?iK:-1;cMb=iM>=0?iM:-1;cCat=iC>=0?iC:-1;
+          break;
+        }
+      }
+      const start=hdr>=0?hdr+1:0;
+      const toAdd=[];
+      for(let r=start;r<aoa.length;r++){
+        const row=aoa[r];
+        const nama=String(row[cNama]??'').trim();
+        if(!nama)continue;
+        const rawJk=cJk>=0?String(row[cJk]??'').trim():'';
+        const jk=/^p/i.test(rawJk)?'P':'L';
+        const kelas=cKls>=0?String(row[cKls]??'').trim():'';
+        const ekskul=cMb>=0?String(row[cMb]??'').trim():'';
+        const catatan=cCat>=0?String(row[cCat]??'').trim():'';
+        toAdd.push({jenis:'binaan',nama,jk,kelas,ekskul,catatan,siswaId:'',tanggal:'',ket:''});
+      }
+      if(!toAdd.length){
+        $('gw_imp_res').innerHTML='<div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border:1px solid #ef4444;border-radius:8px;font-size:13px">⚠️ Tidak ada baris nama siswa yang terbaca dari file Excel.</div>';
+        return toast('Data siswa bimbingan tidak ditemukan');
+      }
+      DB.Pembina=await run('api_bulk','Pembina',toAdd);
+      inp.value='';
+      $('gw_imp_res').innerHTML=`<div style="margin-top:8px;padding:8px 10px;background:#ecfdf5;border:1px solid #10b981;border-radius:8px;font-size:13px">✅ Berhasil menambahkan <b>${toAdd.length}</b> siswa bimbingan.</div>`;
+      toast(toAdd.length+' siswa bimbingan berhasil ditambahkan ✔');
+      refreshBinaanViews();
+    }catch(err){
+      toast('Gagal membaca Excel: '+(err&&err.message||err));
+    }finally{
+      btn.disabled=false;btn.textContent='⬆️ Upload Siswa Massal';
+    }
+  };
+  fr.readAsArrayBuffer(inp.files[0]);
 };
 
 $('gw_sv2').onclick=async()=>{
