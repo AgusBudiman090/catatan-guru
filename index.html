@@ -1338,18 +1338,41 @@ catch(e){toast('Gagal menyimpan: '+(e&&e.message||e));btn.disabled=false;btn.tex
 
 /* ===== LINK PENTING ===== */
 let APPURL='';
-function lnk(ev,id){const r=(DB.Link||[]).find(x=>x.id==id);if(!r||r.tipe!='html')return true;
-if(!r.fileId){ev.preventDefault();toast('File aplikasi tidak ditemukan');return false}return true}
+function lnk(ev,id){
+  const r=(DB.Link||[]).find(x=>x.id==id);
+  if(!r||r.tipe!='html')return true;
+  ev.preventDefault();
+  const src=r.url||(APPURL?APPURL+r.fileId:'');
+  if(!src){toast('File aplikasi tidak ditemukan');return false}
+  const w=window.open('','_blank');
+  if(!w){toast('Izinkan pop-up browser untuk membuka aplikasi HTML');return false}
+  w.document.open();
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memuat '+esc(r.judul)+'...</title></head><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f0f7ff;color:#4f46e5"><h3>⏳ Memuat aplikasi '+esc(r.judul)+'…</h3></body></html>');
+  w.document.close();
+  fetch(src).then(res=>{
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.text();
+  }).then(html=>{
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  }).catch(err=>{
+    w.document.open();
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:sans-serif;padding:24px;color:#b91c1c"><h3>Gagal memuat aplikasi HTML</h3><p>'+esc(err&&err.message||err)+'</p></body></html>');
+    w.document.close();
+  });
+  return false;
+}
 P.Link=()=>{const E=take(),eid=E?E.id:'';let gbr=E?E.gambar||'':'';
 $('main').innerHTML=`<div class="card"><h3>Tambah Link / Aplikasi</h3><div class="g">${F('Judul','<input id="ln_j" placeholder="mis. Google Classroom 9A / Kuis Matematika">')}${F('Jenis','<select id="ln_t"><option value="link">Link Web</option><option value="html">Aplikasi HTML Offline (dari perangkat)</option></select>')}${F('Kategori (opsional)','<input id="ln_k" list="ln_kl" placeholder="mis. Pembelajaran"><datalist id="ln_kl"></datalist>')}</div>
 <div id="ln_uw">${F('Alamat Link (URL)','<input id="ln_u" placeholder="https://...">')}</div>
-<div id="ln_hw" style="display:none">${F('File Aplikasi HTML (.html) dari perangkat Anda','<input type="file" id="ln_h" accept=".html,.htm,text/html"><div id="ln_hn" style="font-size:12px;color:#0e7490;margin-top:4px"></div>')}<p style="font-size:12px;color:#64748b;margin:4px 0 0">File disimpan di Supabase Storage dan dibuka dari aplikasi ini lewat tab baru. Paling cocok untuk file HTML mandiri (CSS, JavaScript, dan gambar sudah di dalam satu file). Maksimal 5 MB.</p></div>
+<div id="ln_hw" style="display:none">${F('File Aplikasi HTML (.html) dari perangkat Anda','<input type="file" id="ln_h" accept=".html,.htm,text/html"><div id="ln_hn" style="font-size:12px;color:#0e7490;margin-top:4px"></div>')}<p style="font-size:12px;color:#64748b;margin:4px 0 0">File disimpan di Supabase Storage dan otomatis dirender sebagai aplikasi web di tab baru. Paling cocok untuk file HTML mandiri (CSS, JavaScript, dan gambar sudah di dalam satu file). Maksimal 5 MB.</p></div>
 ${F('Keterangan (opsional)','<input id="ln_c">')}<label style="margin-top:8px">Gambar / Logo (opsional) — jika gambar diklik, langsung membuka link atau aplikasi</label><input type="file" id="ln_f" accept="image/*"><div id="ln_p" style="margin:6px 0"></div><button class="b g2" id="ln_sv">${E?'💾 Update':'💾 Simpan'}</button>${E?'<button class="b o" id="ln_cl">Batal Edit</button>':''}</div>
 <div class="card"><h3>Kumpulan Link & Aplikasi</h3><div class="g">${F('Cari','<input id="ln_s" placeholder="Cari judul / keterangan...">')}${F('Kategori','<select id="ln_fk"></select>')}</div><div id="ln_g"></div></div>`;
 const L=()=>DB.Link||[],nu=u=>/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u,
 kat=()=>[...new Set(L().map(r=>r.kategori).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')),
 upLink=async f=>{const d=await imgC(f,600),r=await run('api_upload',f.name.replace(/[^\w.]+/g,'_'),'image/jpeg',d.split(',')[1]);return r.url},
-hr=r=>r.tipe=='html'?(r.url||(APPURL?APPURL+r.fileId:'#')):nu(r.url||'');
+hr=r=>r.tipe=='html'?'#':nu(r.url||'');
 const tt=()=>{const h=$('ln_t').value=='html';$('ln_uw').style.display=h?'none':'';$('ln_hw').style.display=h?'':'none'};
 const pv=()=>{$('ln_p').innerHTML=gbr?`<img src="${esc(gbr)}" style="max-height:90px;border-radius:8px;border:1px solid #cbd5e1"> <button type="button" class="b r s" id="ln_rm">Hapus gambar</button>`:'<small style="color:#64748b">Belum ada gambar</small>'};
 const rg=()=>{const q=$('ln_s').value.trim().toLowerCase(),fk=$('ln_fk').value;
